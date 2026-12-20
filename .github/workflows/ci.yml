@@ -37,3 +37,14 @@ jobs:
             dotnet test --project $project --configuration Release --no-restore
             if ($LASTEXITCODE -ne 0) { throw "Falha nos testes de $project" }
           }
+      - name: Gerar SBOM portátil
+        shell: pwsh
+        run: ./scripts/Generate-Sbom.ps1 -Scope Portable
+
+      - name: Armazenar SBOM portátil
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sbom-portable
+          path: artifacts/sbom/portable.cdx.json
+          if-no-files-found: error
+          retention-days: 14
