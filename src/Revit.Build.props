@@ -1,0 +1,27 @@
+<Project>
+  <PropertyGroup>
+    <RevitInstallDir Condition="'$(RevitInstallDir)' == ''">$(ProgramW6432)\Autodesk\Revit 2026</RevitInstallDir>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="RevitAPI" HintPath="$(RevitInstallDir)\RevitAPI.dll" Private="false" />
+    <Reference Include="RevitAPIUI" HintPath="$(RevitInstallDir)\RevitAPIUI.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="ValidateRevitInputs" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(RevitInstallDir)\RevitAPI.dll') Or !Exists('$(RevitInstallDir)\RevitAPIUI.dll')"
+           Text="Bibliotecas do Revit ausentes. Confira RevitInstallDir." />
+    <Error Condition="'$(TargetFramework)' != 'net10.0-windows' Or '$(PlatformTarget)' != 'x64'"
+           Text="A integração Revit 2026.5.1 exige net10.0-windows x64." />
+  </Target>
+  <Target Name="CheckRevitOutput" AfterTargets="Build;Publish">
+    <ItemGroup>
+      <_AutodeskCopies Include="$(TargetDir)**/RevitAPI.dll;$(TargetDir)**/RevitAPIUI.dll" />
+      <_AutodeskCopies Condition="'$(PublishDir)' != ''" Include="$(PublishDir)**/RevitAPI.dll;$(PublishDir)**/RevitAPIUI.dll" />
+    </ItemGroup>
+    <Error Condition="'@(_AutodeskCopies)' != ''" Text="Remova as cópias das bibliotecas Autodesk da saída: @(_AutodeskCopies)" />
+  </Target>
+</Project>

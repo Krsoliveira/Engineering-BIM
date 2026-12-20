@@ -1,0 +1,2193 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "engineering-bim",
+  "entries": [
+    {
+      "id": "EBIM-ERR-0001",
+      "type": "error",
+      "path": "errors/EBIM-ERR-0001.md",
+      "status": "FIXED",
+      "title": "CS1705 ao compilar para .NET 8 com as DLLs do Revit 2026.5.1",
+      "stage": "FND-004.C",
+      "category": "compatibilidade",
+      "context": "Projeto experimental com net8.0-windows e Revit 2026.5.1",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "dotnet",
+        "CS1705"
+      ],
+      "evidence": [
+        "../documentation/CHANGELOG.md",
+        "../documentation/Matriz-Compatibilidade.md"
+      ],
+      "relatedDecisions": [
+        "ADR-004"
+      ],
+      "relatedRecords": [],
+      "relatedErrors": [],
+      "relatedLessons": [
+        "EBIM-LES-0001"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0001"
+      ],
+      "severity": "HIGH",
+      "nonObvious": true
+    },
+    {
+      "id": "EBIM-ERR-0002",
+      "type": "error",
+      "path": "errors/EBIM-ERR-0002.md",
+      "status": "INVESTIGATING",
+      "title": "Leitura dos documentos de continuidade rejeitada no Codex CLI",
+      "stage": "FND-006.C.3",
+      "category": "continuidade",
+      "context": "Codex CLI em sessão não interativa, AGT-VAL-007",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "codex-cli",
+        "continuidade"
+      ],
+      "evidence": [
+        "../documentation/CHANGELOG.md",
+        "../documentation/PROJECT-STATUS.md",
+        "../documentation/ROADMAP.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [],
+      "relatedLessons": [
+        "EBIM-LES-0002"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0002"
+      ],
+      "severity": "MEDIUM",
+      "nonObvious": true
+    },
+    {
+      "id": "EBIM-ERR-0003",
+      "type": "error",
+      "path": "errors/EBIM-ERR-0003.md",
+      "status": "REPRODUCED",
+      "title": "O esquema aceita encerrar um erro não óbvio com regressão pendente",
+      "stage": "MEM-003.C.4",
+      "category": "integridade documental",
+      "context": "IA Memory do Engineering-BIM, índice 1.0, AUD-001",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "ia-memory",
+        "integridade",
+        "encerramento"
+      ],
+      "evidence": [
+        "schemas/memory-index.schema.json",
+        "../documentation/ROADMAP.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [],
+      "relatedLessons": [
+        "EBIM-LES-0003"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0003"
+      ],
+      "severity": "HIGH",
+      "nonObvious": true
+    },
+    {
+      "id": "EBIM-KNW-0001",
+      "type": "knowledge",
+      "path": "knowledge/EBIM-KNW-0001.md",
+      "status": "DRAFT",
+      "title": "Clean Architecture e separação de responsabilidades",
+      "stage": "MEM-003.C.3.A",
+      "category": "arquitetura",
+      "context": "Engineering-BIM, Model Inspector, C# 14 e .NET 10",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "csharp",
+        "arquitetura",
+        "clean-architecture"
+      ],
+      "evidence": [
+        "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures",
+        "../src/EngineeringBim.Application/Features/ModelInspection/GetModelInfoHandler.cs",
+        "../src/EngineeringBim.Revit/Readers/RevitModelInfoReader.cs",
+        "../src/EngineeringBim.Revit.Host/Commands/InspectModelCommand.cs",
+        "../tests/EngineeringBim.Application.Tests/GetModelInfoHandlerTests.cs",
+        "../governance/decisions/ADR-001-015.md"
+      ],
+      "relatedDecisions": [
+        "ADR-001",
+        "ADR-006"
+      ],
+      "relatedRecords": [],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-KNW-0002",
+      "type": "knowledge",
+      "path": "knowledge/EBIM-KNW-0002.md",
+      "status": "DRAFT",
+      "title": "Monólito modular e organização por funcionalidade",
+      "stage": "MEM-003.C.3.A",
+      "category": "arquitetura",
+      "context": "Engineering-BIM, Model Inspector, C# 14 e .NET 10",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "csharp",
+        "arquitetura",
+        "monolito-modular"
+      ],
+      "evidence": [
+        "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures",
+        "../EngineeringBim.slnx",
+        "../src/EngineeringBim.Application/Features/ModelInspection/GetModelInfoHandler.cs",
+        "../src/EngineeringBim.Revit/Readers/RevitModelInfoReader.cs",
+        "../src/EngineeringBim.Revit.Host/Commands/InspectModelCommand.cs",
+        "../governance/decisions/ADR-001-015.md"
+      ],
+      "relatedDecisions": [
+        "ADR-002"
+      ],
+      "relatedRecords": [],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-KNW-0003",
+      "type": "knowledge",
+      "path": "knowledge/EBIM-KNW-0003.md",
+      "status": "DRAFT",
+      "title": "Ports and Adapters e independência do domínio",
+      "stage": "MEM-003.C.3.A",
+      "category": "arquitetura",
+      "context": "Engineering-BIM, Model Inspector, C# 14 e .NET 10",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "csharp",
+        "arquitetura",
+        "ports-and-adapters"
+      ],
+      "evidence": [
+        "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures",
+        "../src/EngineeringBim.Application/Features/ModelInspection/IModelInfoReader.cs",
+        "../src/EngineeringBim.Application/Features/ModelInspection/ModelInfo.cs",
+        "../src/EngineeringBim.Revit/Readers/RevitModelInfoReader.cs",
+        "../src/EngineeringBim.Application/Features/ModelInspection/GetModelInfoHandler.cs",
+        "../tests/EngineeringBim.Application.Tests/GetModelInfoHandlerTests.cs",
+        "../governance/decisions/ADR-001-015.md"
+      ],
+      "relatedDecisions": [
+        "ADR-003",
+        "ADR-006"
+      ],
+      "relatedRecords": [],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-KNW-0004",
+      "type": "knowledge",
+      "path": "knowledge/EBIM-KNW-0004.md",
+      "status": "DRAFT",
+      "title": "Injeção por construtor e composição manual no Host",
+      "stage": "MEM-003.C.3.A",
+      "category": "arquitetura",
+      "context": "Engineering-BIM, Model Inspector, C# 14 e .NET 10",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "csharp",
+        "arquitetura",
+        "injecao-de-dependencias"
+      ],
+      "evidence": [
+        "https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview",
+        "../src/EngineeringBim.Revit.Host/Bootstrap/CompositionRoot.cs",
+        "../src/EngineeringBim.Revit.Host/Commands/InspectModelCommand.cs",
+        "../src/EngineeringBim.Application/Features/ModelInspection/GetModelInfoHandler.cs",
+        "../tests/EngineeringBim.Application.Tests/GetModelInfoHandlerTests.cs",
+        "../governance/decisions/ADR-001-015.md",
+        "../governance/decisions/ADR-016-025.md"
+      ],
+      "relatedDecisions": [
+        "ADR-007",
+        "ADR-021"
+      ],
+      "relatedRecords": [],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-KNW-0005",
+      "type": "knowledge",
+      "path": "knowledge/EBIM-KNW-0005.md",
+      "status": "DRAFT",
+      "title": "Compatibilidade entre a build do Revit, as DLLs da API e o .NET",
+      "stage": "MEM-003.C.3.B",
+      "category": "integração Revit",
+      "context": "Engineering-BIM, Revit 2026.5.1, build 26.5.10.38, .NET 10",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "dotnet",
+        "compatibilidade"
+      ],
+      "evidence": [
+        "https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API/files/Revit_API_Developers_Guide/Introduction/Getting_Started/Welcome_to_the_Revit_Platform_API/Revit_API_Revit_API_Developers_Guide_Introduction_Getting_Started_Welcome_to_the_Revit_Platform_API_Development_Requirements_html.html",
+        "https://help.autodesk.com/view/RVT/2026/ENU/?guid=RevitReleaseNotes_2026updates_2026_5_1_html",
+        "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/compiler-messages/cs1705",
+        "../documentation/Matriz-Compatibilidade.md",
+        "../src/Revit.Build.props",
+        "../governance/decisions/ADR-001-015.md"
+      ],
+      "relatedDecisions": [
+        "ADR-004",
+        "ADR-011"
+      ],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0001"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0001"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0001"
+      ]
+    },
+    {
+      "id": "EBIM-KNW-0006",
+      "type": "knowledge",
+      "path": "knowledge/EBIM-KNW-0006.md",
+      "status": "DRAFT",
+      "title": "Separação entre o adaptador do Revit e o Host",
+      "stage": "MEM-003.C.3.B",
+      "category": "integração Revit",
+      "context": "Engineering-BIM, Revit 2026.5.1, build 26.5.10.38, .NET 10",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "dotnet",
+        "arquitetura"
+      ],
+      "evidence": [
+        "https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API/files/Revit_API_Developers_Guide/Introduction/Add_In_Integration/Revit_API_Revit_API_Developers_Guide_Introduction_Add_In_Integration_External_Commands_html.html",
+        "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures",
+        "../governance/decisions/ADR-016-025.md",
+        "../src/EngineeringBim.Revit.Host/Commands/InspectModelCommand.cs",
+        "../src/EngineeringBim.Revit/Readers/RevitModelInfoReader.cs",
+        "../src/EngineeringBim.Revit.Host/Bootstrap/CompositionRoot.cs",
+        "../src/EngineeringBim.Application/Features/ModelInspection/IModelInfoReader.cs"
+      ],
+      "relatedDecisions": [
+        "ADR-003",
+        "ADR-016",
+        "ADR-021"
+      ],
+      "relatedRecords": [],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-KNW-0007",
+      "type": "knowledge",
+      "path": "knowledge/EBIM-KNW-0007.md",
+      "status": "DRAFT",
+      "title": "Isolamento de dependências entre complementos do Revit",
+      "stage": "MEM-003.C.3.B",
+      "category": "integração Revit",
+      "context": "Engineering-BIM, Revit 2026.5.1, build 26.5.10.38, .NET 10",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "dotnet",
+        "dependencias"
+      ],
+      "evidence": [
+        "https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API/files/Revit_API_Developers_Guide/Introduction/Add_In_Integration/Revit_API_Revit_API_Developers_Guide_Introduction_Add_In_Integration_Add_in_Dependency_Isolation_html.html",
+        "https://learn.microsoft.com/en-us/dotnet/core/dependency-loading/understanding-assemblyloadcontext",
+        "../governance/decisions/ADR-016-025.md",
+        "../documentation/PROJECT-STATUS.md",
+        "../src/Revit.Build.props"
+      ],
+      "relatedDecisions": [
+        "ADR-017",
+        "ADR-019",
+        "ADR-024"
+      ],
+      "relatedRecords": [],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-KNW-0008",
+      "type": "knowledge",
+      "path": "knowledge/EBIM-KNW-0008.md",
+      "status": "DRAFT",
+      "title": "Documento ativo, contexto da API e comandos somente leitura",
+      "stage": "MEM-003.C.3.B",
+      "category": "integração Revit",
+      "context": "Engineering-BIM, Revit 2026.5.1, build 26.5.10.38, .NET 10",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "dotnet",
+        "documento-ativo"
+      ],
+      "evidence": [
+        "https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API/files/Revit_API_Developers_Guide/Introduction/Add_In_Integration/Revit_API_Revit_API_Developers_Guide_Introduction_Add_In_Integration_External_Commands_html.html",
+        "https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API-MainReference/files/html/84254a1f-7bba-885a-ce65-e68fc238fddb.htm",
+        "../governance/decisions/ADR-016-025.md",
+        "../src/EngineeringBim.Revit.Host/Commands/InspectModelCommand.cs",
+        "../src/EngineeringBim.Revit/Readers/RevitModelInfoReader.cs"
+      ],
+      "relatedDecisions": [
+        "ADR-012",
+        "ADR-020",
+        "ADR-022"
+      ],
+      "relatedRecords": [],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-KNW-0009",
+      "type": "knowledge",
+      "path": "knowledge/EBIM-KNW-0009.md",
+      "status": "DRAFT",
+      "title": "Testes unitários, fronteiras arquiteturais e integração com o Revit",
+      "stage": "MEM-003.C.3.C",
+      "category": "qualidade",
+      "context": "Engineering-BIM, .NET 10 e Revit 2026.5.1",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "xunit",
+        "mtp",
+        "arquitetura"
+      ],
+      "evidence": [
+        "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-test-mtp",
+        "https://xunit.net/docs/getting-started/v3/microsoft-testing-platform",
+        "../global.json",
+        "../Directory.Packages.props",
+        "../tests/EngineeringBim.Application.Tests/GetModelInfoHandlerTests.cs",
+        "../tests/EngineeringBim.Architecture.Tests/ArchitectureTests.cs",
+        "../governance/decisions/ADR-016-025.md",
+        "../documentation/PROJECT-STATUS.md"
+      ],
+      "relatedDecisions": [
+        "ADR-008",
+        "ADR-025"
+      ],
+      "relatedRecords": [
+        "EBIM-SUC-0004",
+        "EBIM-SUC-0007"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-KNW-0010",
+      "type": "knowledge",
+      "path": "knowledge/EBIM-KNW-0010.md",
+      "status": "DRAFT",
+      "title": "Distribuição, manifesto e preservação dos complementos existentes",
+      "stage": "MEM-003.C.3.C",
+      "category": "distribuição",
+      "context": "Engineering-BIM, .NET 10 e Revit 2026.5.1",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "manifesto",
+        "sha256"
+      ],
+      "evidence": [
+        "https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API/files/Revit_API_Developers_Guide/Introduction/Add_In_Integration/Revit_API_Revit_API_Developers_Guide_Introduction_Add_In_Integration_Add_in_Registration_html.html",
+        "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash?view=powershell-7.5",
+        "../src/EngineeringBim.Revit.Host/App.cs",
+        "../src/Revit.Build.props",
+        "../governance/decisions/ADR-016-025.md",
+        "../documentation/CHANGELOG.md",
+        "../documentation/PROJECT-STATUS.md"
+      ],
+      "relatedDecisions": [
+        "ADR-018",
+        "ADR-019",
+        "ADR-024"
+      ],
+      "relatedRecords": [
+        "EBIM-SUC-0005",
+        "EBIM-SUC-0006"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-KNW-0011",
+      "type": "knowledge",
+      "path": "knowledge/EBIM-KNW-0011.md",
+      "status": "DRAFT",
+      "title": "Isolamento do SDK .NET, dos caches e das variáveis de ambiente",
+      "stage": "MEM-003.C.3.D",
+      "category": "ambiente",
+      "context": "Engineering-BIM, Windows, SDK .NET 10.0.405 e NuGet",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "dotnet",
+        "nuget",
+        "powershell"
+      ],
+      "evidence": [
+        "https://learn.microsoft.com/en-us/dotnet/core/tools/global-json",
+        "https://learn.microsoft.com/en-us/nuget/consume-packages/managing-the-global-packages-and-cache-folders",
+        "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables?view=powershell-7.5",
+        "../scripts/Activate-EngineeringBIM.ps1",
+        "../global.json",
+        "../NuGet.Config",
+        "../governance/decisions/ADR-001-015.md",
+        "../AGENTS.md"
+      ],
+      "relatedDecisions": [
+        "ADR-010"
+      ],
+      "relatedRecords": [
+        "EBIM-SUC-0001"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-KNW-0012",
+      "type": "knowledge",
+      "path": "knowledge/EBIM-KNW-0012.md",
+      "status": "DRAFT",
+      "title": "Governança de agentes e retomada documental no Codex",
+      "stage": "MEM-003.C.3.D",
+      "category": "governança",
+      "context": "Codex CLI e continuidade do Engineering-BIM no Windows",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "codex",
+        "agentes",
+        "continuidade"
+      ],
+      "evidence": [
+        "https://developers.openai.com/codex/guides/agents-md/",
+        "https://developers.openai.com/codex/agent-approvals-security/",
+        "../AGENTS.md",
+        "../documentation/PROJECT-OVERVIEW.md",
+        "../documentation/PROJECT-STATUS.md",
+        "../documentation/ROADMAP.md",
+        "../documentation/CHANGELOG.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-SUC-0008"
+      ],
+      "relatedErrors": [
+        "EBIM-ERR-0002"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0002"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0002"
+      ]
+    },
+    {
+      "id": "EBIM-LES-0001",
+      "type": "lesson",
+      "path": "lessons/EBIM-LES-0001.md",
+      "status": "DRAFT",
+      "title": "Conferir as dependências das DLLs do Revit antes de escolher o alvo .NET",
+      "stage": "FND-004.C",
+      "category": "compatibilidade",
+      "context": "Revit 2026.5.1, RevitAPI.dll e RevitAPIUI.dll",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "dotnet",
+        "CS1705"
+      ],
+      "evidence": [
+        "errors/EBIM-ERR-0001.md"
+      ],
+      "relatedDecisions": [
+        "ADR-004"
+      ],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0001"
+      ],
+      "relatedLessons": [],
+      "relatedRegressions": [
+        "EBIM-REG-0001"
+      ]
+    },
+    {
+      "id": "EBIM-LES-0002",
+      "type": "lesson",
+      "path": "lessons/EBIM-LES-0002.md",
+      "status": "DRAFT",
+      "title": "Verificar separadamente a descoberta das instruções e a leitura dos documentos",
+      "stage": "FND-006.C.3",
+      "category": "continuidade",
+      "context": "Codex CLI em modo não interativo, AGT-VAL-007",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "codex-cli",
+        "continuidade"
+      ],
+      "evidence": [
+        "errors/EBIM-ERR-0002.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0002"
+      ],
+      "relatedLessons": [],
+      "relatedRegressions": [
+        "EBIM-REG-0002"
+      ]
+    },
+    {
+      "id": "EBIM-LES-0003",
+      "type": "lesson",
+      "path": "lessons/EBIM-LES-0003.md",
+      "status": "DRAFT",
+      "title": "Conferir o resultado da regressão antes de aceitar o encerramento",
+      "stage": "MEM-003.C.4",
+      "category": "integridade documental",
+      "context": "IA Memory do Engineering-BIM, índice 1.0, AUD-001",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "ia-memory",
+        "integridade",
+        "encerramento"
+      ],
+      "evidence": [
+        "errors/EBIM-ERR-0003.md",
+        "schemas/memory-index.schema.json"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0003"
+      ],
+      "relatedLessons": [],
+      "relatedRegressions": [
+        "EBIM-REG-0003"
+      ]
+    },
+    {
+      "id": "EBIM-OBS-0001",
+      "type": "observation",
+      "path": "observations/EBIM-OBS-0001.md",
+      "status": "DRAFT",
+      "title": "Requisitos gerais do Revit 2026 e referências da build 26.5.10.38",
+      "stage": "MEM-003.D.2.A",
+      "category": "compatibilidade",
+      "context": "Revit 2026.5.1, API 26.5.10.0",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "dotnet"
+      ],
+      "evidence": [
+        "../documentation/Matriz-Compatibilidade.md",
+        "knowledge/EBIM-KNW-0005.md",
+        "successes/EBIM-SUC-0002.md"
+      ],
+      "relatedDecisions": [
+        "ADR-004",
+        "ADR-011"
+      ],
+      "relatedRecords": [
+        "EBIM-KNW-0005",
+        "EBIM-SUC-0002"
+      ],
+      "relatedErrors": [
+        "EBIM-ERR-0001"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0001"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0001"
+      ]
+    },
+    {
+      "id": "EBIM-OBS-0002",
+      "type": "observation",
+      "path": "observations/EBIM-OBS-0002.md",
+      "status": "DRAFT",
+      "title": "Redirecionamento de APPDATA e LOCALAPPDATA no ambiente dedicado",
+      "stage": "MEM-003.D.2.A",
+      "category": "ambiente",
+      "context": "PowerShell dedicado no disco D e perfil Windows do Revit",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "powershell",
+        "perfil"
+      ],
+      "evidence": [
+        "../scripts/Activate-EngineeringBIM.ps1",
+        "../AGENTS.md",
+        "knowledge/EBIM-KNW-0011.md",
+        "successes/EBIM-SUC-0001.md"
+      ],
+      "relatedDecisions": [
+        "ADR-010",
+        "ADR-018"
+      ],
+      "relatedRecords": [
+        "EBIM-KNW-0011",
+        "EBIM-SUC-0001"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-OBS-0003",
+      "type": "observation",
+      "path": "observations/EBIM-OBS-0003.md",
+      "status": "DRAFT",
+      "title": "Alcance do isolamento de dependências e do acesso por outros agentes",
+      "stage": "MEM-003.D.2.A",
+      "category": "isolamento",
+      "context": "EngineeringBim.Revit2026, pyRevit e processos do mesmo usuário",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "plugins",
+        "agentes"
+      ],
+      "evidence": [
+        "../documentation/PROJECT-STATUS.md",
+        "../AGENTS.md",
+        "knowledge/EBIM-KNW-0007.md",
+        "knowledge/EBIM-KNW-0011.md",
+        "successes/EBIM-SUC-0006.md"
+      ],
+      "relatedDecisions": [
+        "ADR-010",
+        "ADR-017",
+        "ADR-024"
+      ],
+      "relatedRecords": [
+        "EBIM-KNW-0007",
+        "EBIM-KNW-0011",
+        "EBIM-SUC-0006"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-OBS-0004",
+      "type": "observation",
+      "path": "observations/EBIM-OBS-0004.md",
+      "status": "DRAFT",
+      "title": "Alcance da validação funcional do Model Inspector",
+      "stage": "MEM-003.D.2.A",
+      "category": "validação funcional",
+      "context": "Revit 2026.5.1, projeto temporário métrico",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "model-inspector"
+      ],
+      "evidence": [
+        "../documentation/PROJECT-STATUS.md",
+        "../src/EngineeringBim.Revit/Readers/RevitModelInfoReader.cs",
+        "knowledge/EBIM-KNW-0008.md",
+        "successes/EBIM-SUC-0007.md"
+      ],
+      "relatedDecisions": [
+        "ADR-012",
+        "ADR-015",
+        "ADR-020"
+      ],
+      "relatedRecords": [
+        "EBIM-KNW-0008",
+        "EBIM-SUC-0007"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-OBS-0005",
+      "type": "observation",
+      "path": "observations/EBIM-OBS-0005.md",
+      "status": "DRAFT",
+      "title": "Portabilidade dos testes em outra máquina sem Revit",
+      "stage": "MEM-003.D.2.B",
+      "category": "qualidade",
+      "context": "SDK .NET 10, projetos de teste do núcleo e da arquitetura",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "testes",
+        "portabilidade"
+      ],
+      "evidence": [
+        "../governance/decisions/ADR-016-025.md",
+        "../EngineeringBim.slnx",
+        "../tests/EngineeringBim.Domain.Tests/EngineeringBim.Domain.Tests.csproj",
+        "../tests/EngineeringBim.Application.Tests/EngineeringBim.Application.Tests.csproj",
+        "../tests/EngineeringBim.Architecture.Tests/EngineeringBim.Architecture.Tests.csproj",
+        "knowledge/EBIM-KNW-0009.md",
+        "successes/EBIM-SUC-0004.md"
+      ],
+      "relatedDecisions": [
+        "ADR-025"
+      ],
+      "relatedRecords": [
+        "EBIM-KNW-0009",
+        "EBIM-SUC-0004"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-OBS-0006",
+      "type": "observation",
+      "path": "observations/EBIM-OBS-0006.md",
+      "status": "DRAFT",
+      "title": "Diferença entre a pasta ilustrada no guia e o registro local do manifesto",
+      "stage": "MEM-003.D.2.B",
+      "category": "distribuição",
+      "context": "Revit 2026.5.1, manifesto por usuário no perfil real",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "manifesto"
+      ],
+      "evidence": [
+        "../documentation/PROJECT-STATUS.md",
+        "../documentation/CHANGELOG.md",
+        "../governance/decisions/ADR-016-025.md",
+        "observations/EBIM-OBS-0002.md",
+        "knowledge/EBIM-KNW-0010.md",
+        "successes/EBIM-SUC-0006.md"
+      ],
+      "relatedDecisions": [
+        "ADR-018",
+        "ADR-024"
+      ],
+      "relatedRecords": [
+        "EBIM-KNW-0010",
+        "EBIM-SUC-0006",
+        "EBIM-OBS-0002"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-OBS-0007",
+      "type": "observation",
+      "path": "observations/EBIM-OBS-0007.md",
+      "status": "DRAFT",
+      "title": "Documentos de continuidade anteriores às entregas do IA Memory",
+      "stage": "MEM-003.D.2.B",
+      "category": "continuidade",
+      "context": "Retomada após FND-006.C.4 e evolução da memória local",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "documentacao",
+        "continuidade"
+      ],
+      "evidence": [
+        "../documentation/PROJECT-STATUS.md",
+        "../documentation/ROADMAP.md",
+        "../documentation/CHANGELOG.md",
+        "errors/EBIM-ERR-0001.md",
+        "knowledge/EBIM-KNW-0012.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-KNW-0012"
+      ],
+      "relatedErrors": [
+        "EBIM-ERR-0001"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0001"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0001"
+      ]
+    },
+    {
+      "id": "EBIM-OBS-0008",
+      "type": "observation",
+      "path": "observations/EBIM-OBS-0008.md",
+      "status": "DRAFT",
+      "title": "Decisões marcadas como planejadas com evidências posteriores de implementação",
+      "stage": "MEM-003.D.2.B",
+      "category": "arquitetura",
+      "context": "ADR-018, ADR-020 e ADR-021 no Model Inspector",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "arquitetura",
+        "decisoes"
+      ],
+      "evidence": [
+        "../governance/decisions/ADR-016-025.md",
+        "../documentation/PROJECT-STATUS.md",
+        "../src/EngineeringBim.Revit/Readers/RevitModelInfoReader.cs",
+        "../src/EngineeringBim.Revit.Host/Commands/InspectModelCommand.cs",
+        "../src/EngineeringBim.Revit.Host/Bootstrap/CompositionRoot.cs",
+        "knowledge/EBIM-KNW-0004.md",
+        "knowledge/EBIM-KNW-0008.md",
+        "successes/EBIM-SUC-0006.md"
+      ],
+      "relatedDecisions": [
+        "ADR-018",
+        "ADR-020",
+        "ADR-021"
+      ],
+      "relatedRecords": [
+        "EBIM-KNW-0004",
+        "EBIM-KNW-0008",
+        "EBIM-SUC-0006"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-REG-0001",
+      "type": "regression",
+      "path": "regressions/EBIM-REG-0001.md",
+      "status": "PLANNED",
+      "title": "Compatibilidade das DLLs do Revit 2026.5.1 com o alvo .NET",
+      "stage": "MEM-003.B.3",
+      "category": "compatibilidade",
+      "context": "FND-004.C e FND-004.C.1, Revit 2026.5.1, x64",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "dotnet",
+        "CS1705"
+      ],
+      "evidence": [],
+      "relatedDecisions": [
+        "ADR-004"
+      ],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0001"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0001"
+      ],
+      "relatedRegressions": [],
+      "mode": "MANUAL",
+      "testRef": "EBIM-REG-0001 — Compatibilidade das DLLs do Revit 2026.5.1 com o alvo .NET"
+    },
+    {
+      "id": "EBIM-REG-0002",
+      "type": "regression",
+      "path": "regressions/EBIM-REG-0002.md",
+      "status": "PLANNED",
+      "title": "Retomada documental no Codex CLI não interativo",
+      "stage": "MEM-003.B.3",
+      "category": "continuidade",
+      "context": "FND-006.C.3, AGT-VAL-007, CLI não interativo",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "codex-cli",
+        "continuidade"
+      ],
+      "evidence": [],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0002"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0002"
+      ],
+      "relatedRegressions": [],
+      "mode": "MANUAL",
+      "testRef": "EBIM-REG-0002 — Retomada documental no Codex CLI não interativo"
+    },
+    {
+      "id": "EBIM-REG-0003",
+      "type": "regression",
+      "path": "regressions/EBIM-REG-0003.md",
+      "status": "PLANNED",
+      "title": "Bloquear encerramento sem regressão aprovada e comprovada",
+      "stage": "MEM-003.C.5.B.2",
+      "category": "integridade documental",
+      "context": "IA Memory do Engineering-BIM, índice 1.0, AUD-001",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "ia-memory",
+        "integridade",
+        "encerramento"
+      ],
+      "evidence": [],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0003"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0003"
+      ],
+      "relatedRegressions": [],
+      "mode": "MANUAL",
+      "testRef": "EBIM-REG-0003 — casos A a E"
+    },
+    {
+      "id": "EBIM-SES-0001",
+      "type": "session",
+      "path": "sessions/EBIM-SES-0001.md",
+      "status": "COMPLETED",
+      "title": "Diagnóstico inicial e planejamento do ambiente dedicado",
+      "stage": "FND-001 a FND-003",
+      "category": "fundação",
+      "context": "Diagnóstico do ambiente Windows para desenvolvimento em C# com Revit",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "diagnostico",
+        "ambiente"
+      ],
+      "evidence": [
+        "../documentation/ROADMAP.md",
+        "../documentation/CHANGELOG.md",
+        "../documentation/Matriz-Compatibilidade.md",
+        "../governance/decisions/ADR-001-015.md",
+        "observations/EBIM-OBS-0003.md",
+        "knowledge/EBIM-KNW-0011.md"
+      ],
+      "relatedDecisions": [
+        "ADR-010",
+        "ADR-011"
+      ],
+      "relatedRecords": [
+        "EBIM-OBS-0003",
+        "EBIM-KNW-0011"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-SES-0002",
+      "type": "session",
+      "path": "sessions/EBIM-SES-0002.md",
+      "status": "COMPLETED",
+      "title": "Estrutura de diretórios e instalação local do SDK",
+      "stage": "FND-004.A e FND-004.B",
+      "category": "fundação",
+      "context": "Ambiente dedicado em D:\\Engineering-BIM, SDK .NET local",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "dotnet",
+        "ambiente"
+      ],
+      "evidence": [
+        "../documentation/ROADMAP.md",
+        "../documentation/CHANGELOG.md",
+        "../documentation/PROJECT-STATUS.md",
+        "../governance/decisions/ADR-001-015.md",
+        "../global.json",
+        "../scripts/Activate-EngineeringBIM.ps1",
+        "successes/EBIM-SUC-0001.md",
+        "knowledge/EBIM-KNW-0011.md",
+        "observations/EBIM-OBS-0002.md"
+      ],
+      "relatedDecisions": [
+        "ADR-010"
+      ],
+      "relatedRecords": [
+        "EBIM-SUC-0001",
+        "EBIM-KNW-0011",
+        "EBIM-OBS-0002"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-SES-0003",
+      "type": "session",
+      "path": "sessions/EBIM-SES-0003.md",
+      "status": "COMPLETED",
+      "title": "Configuração do ambiente e correção da incompatibilidade com o Revit",
+      "stage": "FND-004.C e FND-004.C.1",
+      "category": "fundação",
+      "context": "RevitApiProbe, Revit 2026.5.1, build 26.5.10.38",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "dotnet",
+        "CS1705"
+      ],
+      "evidence": [
+        "../documentation/Matriz-Compatibilidade.md",
+        "../documentation/CHANGELOG.md",
+        "../documentation/PROJECT-STATUS.md",
+        "../governance/decisions/ADR-001-015.md",
+        "../scripts/Activate-EngineeringBIM.ps1",
+        "successes/EBIM-SUC-0002.md",
+        "observations/EBIM-OBS-0001.md",
+        "knowledge/EBIM-KNW-0005.md",
+        "errors/EBIM-ERR-0001.md",
+        "lessons/EBIM-LES-0001.md",
+        "regressions/EBIM-REG-0001.md"
+      ],
+      "relatedDecisions": [
+        "ADR-004",
+        "ADR-010",
+        "ADR-011"
+      ],
+      "relatedRecords": [
+        "EBIM-SUC-0002",
+        "EBIM-OBS-0001",
+        "EBIM-KNW-0005"
+      ],
+      "relatedErrors": [
+        "EBIM-ERR-0001"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0001"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0001"
+      ]
+    },
+    {
+      "id": "EBIM-SES-0004",
+      "type": "session",
+      "path": "sessions/EBIM-SES-0004.md",
+      "status": "COMPLETED",
+      "title": "Arquitetura inicial e criação do núcleo",
+      "stage": "FND-005.A e FND-005.B.1",
+      "category": "arquitetura e desenvolvimento",
+      "context": "Núcleo portátil de Domain e Application",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "arquitetura",
+        "csharp"
+      ],
+      "evidence": [
+        "../documentation/CHANGELOG.md",
+        "../documentation/ROADMAP.md",
+        "../governance/decisions/ADR-001-015.md",
+        "../EngineeringBim.slnx",
+        "../src/EngineeringBim.Domain/EngineeringBim.Domain.csproj",
+        "../src/EngineeringBim.Application/EngineeringBim.Application.csproj",
+        "successes/EBIM-SUC-0003.md",
+        "knowledge/EBIM-KNW-0001.md",
+        "knowledge/EBIM-KNW-0002.md"
+      ],
+      "relatedDecisions": [
+        "ADR-001",
+        "ADR-002",
+        "ADR-006"
+      ],
+      "relatedRecords": [
+        "EBIM-SUC-0003",
+        "EBIM-KNW-0001",
+        "EBIM-KNW-0002"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-SES-0005",
+      "type": "session",
+      "path": "sessions/EBIM-SES-0005.md",
+      "status": "COMPLETED",
+      "title": "Estruturação dos testes automatizados",
+      "stage": "FND-005.B.2.A e FND-005.B.2.B",
+      "category": "arquitetura e desenvolvimento",
+      "context": "Testes de Domain, Application e arquitetura",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "testes",
+        "xunit"
+      ],
+      "evidence": [
+        "../documentation/CHANGELOG.md",
+        "../documentation/ROADMAP.md",
+        "../governance/decisions/ADR-001-015.md",
+        "../governance/decisions/ADR-016-025.md",
+        "../EngineeringBim.slnx",
+        "../global.json",
+        "../Directory.Packages.props",
+        "successes/EBIM-SUC-0004.md",
+        "knowledge/EBIM-KNW-0009.md",
+        "observations/EBIM-OBS-0005.md"
+      ],
+      "relatedDecisions": [
+        "ADR-008",
+        "ADR-025"
+      ],
+      "relatedRecords": [
+        "EBIM-SUC-0004",
+        "EBIM-KNW-0009",
+        "EBIM-OBS-0005"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-SES-0006",
+      "type": "session",
+      "path": "sessions/EBIM-SES-0006.md",
+      "status": "COMPLETED",
+      "title": "Integração Autodesk e implementação do Model Inspector",
+      "stage": "FND-005.B.3.A, FND-005.B.3.B.1 e FND-005.B.3.B.2",
+      "category": "arquitetura e desenvolvimento",
+      "context": "Adaptador e Host para Revit 2026.5.1",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "model-inspector"
+      ],
+      "evidence": [
+        "../documentation/CHANGELOG.md",
+        "../documentation/ROADMAP.md",
+        "../governance/decisions/ADR-001-015.md",
+        "../governance/decisions/ADR-016-025.md",
+        "../src/Revit.Build.props",
+        "../src/EngineeringBim.Revit/Readers/RevitModelInfoReader.cs",
+        "../src/EngineeringBim.Revit.Host/Bootstrap/CompositionRoot.cs",
+        "../src/EngineeringBim.Revit.Host/Commands/InspectModelCommand.cs",
+        "knowledge/EBIM-KNW-0003.md",
+        "knowledge/EBIM-KNW-0004.md",
+        "knowledge/EBIM-KNW-0006.md",
+        "knowledge/EBIM-KNW-0008.md",
+        "observations/EBIM-OBS-0008.md"
+      ],
+      "relatedDecisions": [
+        "ADR-012",
+        "ADR-015",
+        "ADR-016",
+        "ADR-020",
+        "ADR-021"
+      ],
+      "relatedRecords": [
+        "EBIM-KNW-0003",
+        "EBIM-KNW-0004",
+        "EBIM-KNW-0006",
+        "EBIM-KNW-0008",
+        "EBIM-OBS-0008"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-SES-0007",
+      "type": "session",
+      "path": "sessions/EBIM-SES-0007.md",
+      "status": "COMPLETED",
+      "title": "Distribuição, conferência de integridade e registro do complemento",
+      "stage": "FND-005.B.3.C.1 a FND-005.B.3.C.3",
+      "category": "arquitetura e desenvolvimento",
+      "context": "Entrega Release para Revit 2026 e manifesto por usuário",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "distribuicao",
+        "manifesto"
+      ],
+      "evidence": [
+        "../documentation/CHANGELOG.md",
+        "../documentation/ROADMAP.md",
+        "../governance/decisions/ADR-016-025.md",
+        "../documentation/PROJECT-STATUS.md",
+        "../src/EngineeringBim.Revit.Host/App.cs",
+        "successes/EBIM-SUC-0004.md",
+        "successes/EBIM-SUC-0005.md",
+        "successes/EBIM-SUC-0006.md",
+        "knowledge/EBIM-KNW-0010.md",
+        "observations/EBIM-OBS-0002.md",
+        "observations/EBIM-OBS-0006.md"
+      ],
+      "relatedDecisions": [
+        "ADR-018",
+        "ADR-019",
+        "ADR-024"
+      ],
+      "relatedRecords": [
+        "EBIM-SUC-0004",
+        "EBIM-SUC-0005",
+        "EBIM-SUC-0006",
+        "EBIM-KNW-0010",
+        "EBIM-OBS-0002",
+        "EBIM-OBS-0006"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-SES-0008",
+      "type": "session",
+      "path": "sessions/EBIM-SES-0008.md",
+      "status": "COMPLETED",
+      "title": "Carregamento e primeira validação funcional do Model Inspector",
+      "stage": "FND-005.B.3.C.4.A e FND-005.B.3.C.4.B",
+      "category": "arquitetura e desenvolvimento",
+      "context": "Revit 2026.5.10, build 26.5.10.38, projeto temporário",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "validacao"
+      ],
+      "evidence": [
+        "../documentation/CHANGELOG.md",
+        "../documentation/ROADMAP.md",
+        "../governance/decisions/ADR-001-015.md",
+        "../governance/decisions/ADR-016-025.md",
+        "../documentation/PROJECT-STATUS.md",
+        "../documentation/PROJECT-OVERVIEW.md",
+        "successes/EBIM-SUC-0006.md",
+        "successes/EBIM-SUC-0007.md",
+        "knowledge/EBIM-KNW-0007.md",
+        "knowledge/EBIM-KNW-0008.md",
+        "observations/EBIM-OBS-0003.md",
+        "observations/EBIM-OBS-0004.md"
+      ],
+      "relatedDecisions": [
+        "ADR-012",
+        "ADR-015",
+        "ADR-017",
+        "ADR-024"
+      ],
+      "relatedRecords": [
+        "EBIM-SUC-0006",
+        "EBIM-SUC-0007",
+        "EBIM-KNW-0007",
+        "EBIM-KNW-0008",
+        "EBIM-OBS-0003",
+        "EBIM-OBS-0004"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-SES-0009",
+      "type": "session",
+      "path": "sessions/EBIM-SES-0009.md",
+      "status": "COMPLETED",
+      "title": "Planejamento e criação do AGENTS.md principal",
+      "stage": "FND-006.A e FND-006.B",
+      "category": "governança e continuidade",
+      "context": "Instruções do workspace Engineering-BIM",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "governanca",
+        "agentes"
+      ],
+      "evidence": [
+        "../AGENTS.md",
+        "../documentation/CHANGELOG.md",
+        "../documentation/ROADMAP.md",
+        "../documentation/PROJECT-STATUS.md",
+        "../documentation/PROJECT-OVERVIEW.md",
+        "../governance/decisions/ADR-001-015.md",
+        "knowledge/EBIM-KNW-0012.md"
+      ],
+      "relatedDecisions": [
+        "ADR-010",
+        "ADR-013"
+      ],
+      "relatedRecords": [
+        "EBIM-KNW-0012"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-SES-0010",
+      "type": "session",
+      "path": "sessions/EBIM-SES-0010.md",
+      "status": "COMPLETED",
+      "title": "Diagnóstico de descoberta e criação dos documentos de continuidade",
+      "stage": "FND-006.C.1 e FND-006.D",
+      "category": "governança e continuidade",
+      "context": "Integridade do AGENTS.md e preparação da retomada independente",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "continuidade",
+        "documentacao"
+      ],
+      "evidence": [
+        "../AGENTS.md",
+        "../documentation/CHANGELOG.md",
+        "../documentation/ROADMAP.md",
+        "../documentation/PROJECT-STATUS.md",
+        "../documentation/PROJECT-OVERVIEW.md",
+        "knowledge/EBIM-KNW-0012.md",
+        "observations/EBIM-OBS-0007.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-KNW-0012",
+        "EBIM-OBS-0007"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-SES-0011",
+      "type": "session",
+      "path": "sessions/EBIM-SES-0011.md",
+      "status": "COMPLETED",
+      "title": "Descoberta no CLI, diagnóstico da leitura bloqueada e atualização documental",
+      "stage": "FND-006.C.2 a FND-006.C.4",
+      "category": "governança e continuidade",
+      "context": "Diagnóstico concluído e entrega documental realizada. AGT-VAL-007 em aberto",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "codex-cli",
+        "continuidade"
+      ],
+      "evidence": [
+        "../AGENTS.md",
+        "../documentation/CHANGELOG.md",
+        "../documentation/ROADMAP.md",
+        "../documentation/PROJECT-STATUS.md",
+        "../documentation/PROJECT-OVERVIEW.md",
+        "successes/EBIM-SUC-0008.md",
+        "knowledge/EBIM-KNW-0012.md",
+        "observations/EBIM-OBS-0007.md",
+        "errors/EBIM-ERR-0002.md",
+        "lessons/EBIM-LES-0002.md",
+        "regressions/EBIM-REG-0002.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-SUC-0008",
+        "EBIM-KNW-0012",
+        "EBIM-OBS-0007"
+      ],
+      "relatedErrors": [
+        "EBIM-ERR-0002"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0002"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0002"
+      ]
+    },
+    {
+      "id": "EBIM-SES-0012",
+      "type": "session",
+      "path": "sessions/EBIM-SES-0012.md",
+      "status": "COMPLETED",
+      "title": "Planejamento e estruturação do IA Memory",
+      "stage": "MEM-001 a MEM-002.C",
+      "category": "IA Memory",
+      "context": "Memória local exclusiva do Engineering-BIM, índice 1.0",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "estrutura",
+        "memoria"
+      ],
+      "evidence": [
+        "../documentation/ROADMAP.md",
+        "schemas/memory-index.schema.json",
+        "index/memory-index.json",
+        "templates/ERROR.template.md",
+        "templates/LESSON.template.md",
+        "templates/REGRESSION.template.md",
+        "templates/SUCCESS.template.md",
+        "templates/KNOWLEDGE.template.md",
+        "templates/OBSERVATION.template.md",
+        "templates/SESSION.template.md",
+        "sessions/EBIM-SES-0011.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-SES-0011"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-SES-0013",
+      "type": "session",
+      "path": "sessions/EBIM-SES-0013.md",
+      "status": "COMPLETED",
+      "title": "Recuperação dos dois primeiros erros, lições e protocolos de regressão",
+      "stage": "MEM-003.A a MEM-003.B.3",
+      "category": "IA Memory",
+      "context": "Histórico de compatibilidade e continuidade documental",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "erros",
+        "regressoes"
+      ],
+      "evidence": [
+        "../documentation/CHANGELOG.md",
+        "../documentation/Matriz-Compatibilidade.md",
+        "errors/EBIM-ERR-0001.md",
+        "errors/EBIM-ERR-0002.md",
+        "lessons/EBIM-LES-0001.md",
+        "lessons/EBIM-LES-0002.md",
+        "regressions/EBIM-REG-0001.md",
+        "regressions/EBIM-REG-0002.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0001",
+        "EBIM-ERR-0002"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0001",
+        "EBIM-LES-0002"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0001",
+        "EBIM-REG-0002"
+      ]
+    },
+    {
+      "id": "EBIM-SES-0014",
+      "type": "session",
+      "path": "sessions/EBIM-SES-0014.md",
+      "status": "COMPLETED",
+      "title": "Recuperação de oito acertos históricos",
+      "stage": "MEM-003.C.1 a MEM-003.C.2.B",
+      "category": "IA Memory",
+      "context": "Acertos do ambiente, desenvolvimento, integração e governança",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "acertos",
+        "evidencias"
+      ],
+      "evidence": [
+        "../documentation/CHANGELOG.md",
+        "../documentation/PROJECT-STATUS.md",
+        "successes/EBIM-SUC-0001.md",
+        "successes/EBIM-SUC-0002.md",
+        "successes/EBIM-SUC-0003.md",
+        "successes/EBIM-SUC-0004.md",
+        "successes/EBIM-SUC-0005.md",
+        "successes/EBIM-SUC-0006.md",
+        "successes/EBIM-SUC-0007.md",
+        "successes/EBIM-SUC-0008.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-SUC-0001",
+        "EBIM-SUC-0002",
+        "EBIM-SUC-0003",
+        "EBIM-SUC-0004",
+        "EBIM-SUC-0005",
+        "EBIM-SUC-0006",
+        "EBIM-SUC-0007",
+        "EBIM-SUC-0008"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-SES-0015",
+      "type": "session",
+      "path": "sessions/EBIM-SES-0015.md",
+      "status": "COMPLETED",
+      "title": "Consolidação de doze conhecimentos técnicos",
+      "stage": "MEM-003.C.3.A a MEM-003.C.3.D",
+      "category": "IA Memory",
+      "context": "Aprendizado de C#, Revit, qualidade, ambiente e governança",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "conhecimento",
+        "aprendizagem"
+      ],
+      "evidence": [
+        "knowledge/EBIM-KNW-0001.md",
+        "knowledge/EBIM-KNW-0002.md",
+        "knowledge/EBIM-KNW-0003.md",
+        "knowledge/EBIM-KNW-0004.md",
+        "knowledge/EBIM-KNW-0005.md",
+        "knowledge/EBIM-KNW-0006.md",
+        "knowledge/EBIM-KNW-0007.md",
+        "knowledge/EBIM-KNW-0008.md",
+        "knowledge/EBIM-KNW-0009.md",
+        "knowledge/EBIM-KNW-0010.md",
+        "knowledge/EBIM-KNW-0011.md",
+        "knowledge/EBIM-KNW-0012.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-KNW-0001",
+        "EBIM-KNW-0002",
+        "EBIM-KNW-0003",
+        "EBIM-KNW-0004",
+        "EBIM-KNW-0005",
+        "EBIM-KNW-0006",
+        "EBIM-KNW-0007",
+        "EBIM-KNW-0008",
+        "EBIM-KNW-0009",
+        "EBIM-KNW-0010",
+        "EBIM-KNW-0011",
+        "EBIM-KNW-0012"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-SES-0016",
+      "type": "session",
+      "path": "sessions/EBIM-SES-0016.md",
+      "status": "COMPLETED",
+      "title": "Auditorias, correção dos vínculos e registro do terceiro erro",
+      "stage": "MEM-003.C.4 a MEM-003.C.5.C",
+      "category": "IA Memory",
+      "context": "Integridade estrutural e referencial do IA Memory",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "auditoria",
+        "integridade"
+      ],
+      "evidence": [
+        "schemas/memory-index.schema.json",
+        "../documentation/ROADMAP.md",
+        "errors/EBIM-ERR-0001.md",
+        "errors/EBIM-ERR-0002.md",
+        "errors/EBIM-ERR-0003.md",
+        "lessons/EBIM-LES-0001.md",
+        "lessons/EBIM-LES-0002.md",
+        "lessons/EBIM-LES-0003.md",
+        "regressions/EBIM-REG-0001.md",
+        "regressions/EBIM-REG-0002.md",
+        "regressions/EBIM-REG-0003.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0001",
+        "EBIM-ERR-0002",
+        "EBIM-ERR-0003"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0001",
+        "EBIM-LES-0002",
+        "EBIM-LES-0003"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0001",
+        "EBIM-REG-0002",
+        "EBIM-REG-0003"
+      ]
+    },
+    {
+      "id": "EBIM-SUC-0001",
+      "type": "success",
+      "path": "successes/EBIM-SUC-0001.md",
+      "status": "DRAFT",
+      "title": "SDK e cache NuGet dedicados ao Engineering-BIM no disco D",
+      "stage": "FND-004",
+      "category": "ambiente",
+      "context": "PowerShell dedicado, SDK 10.0.405 e NuGet",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "dotnet",
+        "nuget"
+      ],
+      "evidence": [
+        "../scripts/Activate-EngineeringBIM.ps1",
+        "../governance/decisions/ADR-001-015.md"
+      ],
+      "relatedDecisions": [
+        "ADR-010"
+      ],
+      "relatedRecords": [],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-SUC-0002",
+      "type": "success",
+      "path": "successes/EBIM-SUC-0002.md",
+      "status": "DRAFT",
+      "title": "Compilação do experimento com as DLLs do Revit 2026.5.1",
+      "stage": "FND-004.C.1",
+      "category": "compatibilidade",
+      "context": "RevitApiProbe, build 26.5.10.38, x64",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "dotnet",
+        "CS1705"
+      ],
+      "evidence": [
+        "../documentation/Matriz-Compatibilidade.md",
+        "../documentation/CHANGELOG.md"
+      ],
+      "relatedDecisions": [
+        "ADR-004",
+        "ADR-011"
+      ],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0001"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0001"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0001"
+      ]
+    },
+    {
+      "id": "EBIM-SUC-0003",
+      "type": "success",
+      "path": "successes/EBIM-SUC-0003.md",
+      "status": "DRAFT",
+      "title": "Separação inicial entre Domain e Application",
+      "stage": "FND-005.B.1",
+      "category": "arquitetura",
+      "context": "Núcleo portátil em net10.0",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "csharp",
+        "arquitetura"
+      ],
+      "evidence": [
+        "../documentation/CHANGELOG.md",
+        "../src/EngineeringBim.Domain/EngineeringBim.Domain.csproj",
+        "../src/EngineeringBim.Application/EngineeringBim.Application.csproj"
+      ],
+      "relatedDecisions": [
+        "ADR-001",
+        "ADR-002",
+        "ADR-003",
+        "ADR-006"
+      ],
+      "relatedRecords": [],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-SUC-0004",
+      "type": "success",
+      "path": "successes/EBIM-SUC-0004.md",
+      "status": "DRAFT",
+      "title": "Evolução da suíte de 11 para 17 e depois 26 testes",
+      "stage": "FND-005.B.3.C.2",
+      "category": "testes",
+      "context": "FND-005.B.2 a FND-005.B.3.C.2, xUnit v3 e Microsoft Testing Platform",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "testes",
+        "arquitetura"
+      ],
+      "evidence": [
+        "../documentation/CHANGELOG.md",
+        "../documentation/PROJECT-STATUS.md",
+        "../EngineeringBim.slnx"
+      ],
+      "relatedDecisions": [
+        "ADR-008",
+        "ADR-025"
+      ],
+      "relatedRecords": [],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-SUC-0005",
+      "type": "success",
+      "path": "successes/EBIM-SUC-0005.md",
+      "status": "DRAFT",
+      "title": "Distribuição de nove artefatos Release com conferência SHA-256",
+      "stage": "FND-005.B.3.C.2",
+      "category": "distribuição",
+      "context": "Engineering BIM para Revit 2026.5.1, distribuição no disco D",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "release",
+        "sha256"
+      ],
+      "evidence": [
+        "../documentation/CHANGELOG.md",
+        "../documentation/PROJECT-STATUS.md"
+      ],
+      "relatedDecisions": [
+        "ADR-019"
+      ],
+      "relatedRecords": [],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-SUC-0006",
+      "type": "success",
+      "path": "successes/EBIM-SUC-0006.md",
+      "status": "DRAFT",
+      "title": "Registro por usuário e carregamento do complemento com preservação dos manifestos",
+      "stage": "FND-005.B.3.C.4.A",
+      "category": "integração",
+      "context": "FND-005.B.3.C.3 e C.4.A, Revit 2026 e pyRevit",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "manifesto"
+      ],
+      "evidence": [
+        "../documentation/CHANGELOG.md",
+        "../documentation/PROJECT-STATUS.md"
+      ],
+      "relatedDecisions": [
+        "ADR-017",
+        "ADR-018",
+        "ADR-019",
+        "ADR-024"
+      ],
+      "relatedRecords": [],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-SUC-0007",
+      "type": "success",
+      "path": "successes/EBIM-SUC-0007.md",
+      "status": "DRAFT",
+      "title": "Consulta do Model Inspector em projeto temporário vazio",
+      "stage": "FND-005.B.3.C.4.B",
+      "category": "validação funcional",
+      "context": "Revit 2026.5.10, build 26.5.10.38, projeto métrico",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "model-inspector"
+      ],
+      "evidence": [
+        "../documentation/CHANGELOG.md",
+        "../documentation/PROJECT-STATUS.md"
+      ],
+      "relatedDecisions": [
+        "ADR-012",
+        "ADR-015",
+        "ADR-020"
+      ],
+      "relatedRecords": [],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-SUC-0008",
+      "type": "success",
+      "path": "successes/EBIM-SUC-0008.md",
+      "status": "DRAFT",
+      "title": "Descoberta automática do AGENTS.md na raiz do workspace pelo Codex CLI",
+      "stage": "FND-006.C.2",
+      "category": "continuidade",
+      "context": "Codex CLI em sessão efêmera iniciada na raiz do workspace",
+      "createdOn": "2026-12-18",
+      "updatedOn": "2026-12-18",
+      "validity": "DRAFT",
+      "tags": [
+        "codex-cli",
+        "governanca"
+      ],
+      "evidence": [
+        "../documentation/CHANGELOG.md",
+        "../documentation/PROJECT-STATUS.md",
+        "../documentation/ROADMAP.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0002"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0002"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0002"
+      ]
+    },
+    {
+      "stage": "VIS-001 / VIS-002 / RES-001",
+      "category": "visualização BIM",
+      "context": "Piloto residencial em cópia de trabalho no Revit 2026",
+      "createdOn": "2026-12-20",
+      "updatedOn": "2026-12-20",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "visualizacao",
+        "res-001"
+      ],
+      "evidence": [
+        "../documentation/Visualizacao-3D.md",
+        "../documentation/PROJECT-STATUS.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-SUC-0009",
+        "EBIM-OBS-0009"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": [],
+      "id": "EBIM-SES-0017",
+      "type": "session",
+      "path": "sessions/EBIM-SES-0017.md",
+      "status": "COMPLETED",
+      "title": "Piloto residencial com V01 e V02"
+    },
+    {
+      "stage": "VIS-001 / VIS-002 / RES-001",
+      "category": "visualização BIM",
+      "context": "Piloto residencial em cópia de trabalho no Revit 2026",
+      "createdOn": "2026-12-20",
+      "updatedOn": "2026-12-20",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "visualizacao",
+        "res-001"
+      ],
+      "evidence": [
+        "../documentation/Visualizacao-3D.md",
+        "../documentation/PROJECT-STATUS.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-SES-0017",
+        "EBIM-OBS-0009"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": [],
+      "id": "EBIM-SUC-0009",
+      "type": "success",
+      "path": "successes/EBIM-SUC-0009.md",
+      "status": "DRAFT",
+      "title": "V01 e V02 produzidas na cópia residencial"
+    },
+    {
+      "stage": "VIS-001 / VIS-002 / RES-001",
+      "category": "visualização BIM",
+      "context": "Piloto residencial em cópia de trabalho no Revit 2026",
+      "createdOn": "2026-12-20",
+      "updatedOn": "2026-12-20",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "visualizacao",
+        "res-001"
+      ],
+      "evidence": [
+        "../documentation/Visualizacao-3D.md",
+        "../documentation/PROJECT-STATUS.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-SES-0017",
+        "EBIM-SUC-0009"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": [],
+      "id": "EBIM-OBS-0009",
+      "type": "observation",
+      "path": "observations/EBIM-OBS-0009.md",
+      "status": "DRAFT",
+      "title": "Premissas visuais e seleção do documento no piloto"
+    },
+    {
+      "stage": "FND-007 / FND-009 / FND-010 / MEM-003",
+      "category": "governança",
+      "context": "Documentação local, GitHub privado e testes portáteis",
+      "createdOn": "2026-12-20",
+      "updatedOn": "2026-12-20",
+      "validity": "DRAFT",
+      "tags": [
+        "governanca",
+        "ia-memory"
+      ],
+      "evidence": [
+        "../documentation/GitHub-Governanca.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-SUC-0010"
+      ],
+      "relatedErrors": [
+        "EBIM-ERR-0004"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0004"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0004"
+      ],
+      "id": "EBIM-SES-0018",
+      "type": "session",
+      "path": "sessions/EBIM-SES-0018.md",
+      "status": "COMPLETED",
+      "title": "Consolidação da governança local e do backlog"
+    },
+    {
+      "stage": "FND-007 / FND-009 / FND-010 / MEM-003",
+      "category": "governança",
+      "context": "Documentação local, GitHub privado e testes portáteis",
+      "createdOn": "2026-12-20",
+      "updatedOn": "2026-12-20",
+      "validity": "DRAFT",
+      "tags": [
+        "governanca",
+        "ia-memory"
+      ],
+      "evidence": [
+        "../documentation/GitHub-Governanca.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-SES-0018"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": [],
+      "id": "EBIM-SUC-0010",
+      "type": "success",
+      "path": "successes/EBIM-SUC-0010.md",
+      "status": "DRAFT",
+      "title": "Testes portáteis aprovados em Release no ambiente local"
+    },
+    {
+      "stage": "FND-007 / FND-009 / FND-010 / MEM-003",
+      "category": "acesso a arquivos",
+      "context": "RVT de trabalho aberto durante a consolidação documental",
+      "createdOn": "2026-12-20",
+      "updatedOn": "2026-12-20",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "arquivo",
+        "sha256"
+      ],
+      "evidence": [
+        "sessions/EBIM-SES-0018.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [],
+      "relatedLessons": [
+        "EBIM-LES-0004"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0004"
+      ],
+      "id": "EBIM-ERR-0004",
+      "type": "error",
+      "path": "errors/EBIM-ERR-0004.md",
+      "status": "INVESTIGATING",
+      "title": "Leitura do hash do RVT bloqueada enquanto o arquivo estava em uso",
+      "severity": "LOW",
+      "nonObvious": true
+    },
+    {
+      "stage": "FND-007 / FND-009 / FND-010 / MEM-003",
+      "category": "acesso a arquivos",
+      "context": "Arquivos BIM em uso por outro processo",
+      "createdOn": "2026-12-20",
+      "updatedOn": "2026-12-20",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "arquivo",
+        "sha256"
+      ],
+      "evidence": [
+        "errors/EBIM-ERR-0004.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0004"
+      ],
+      "relatedLessons": [],
+      "relatedRegressions": [
+        "EBIM-REG-0004"
+      ],
+      "id": "EBIM-LES-0004",
+      "type": "lesson",
+      "path": "lessons/EBIM-LES-0004.md",
+      "status": "DRAFT",
+      "title": "Verificar disponibilidade do arquivo antes de calcular o hash"
+    },
+    {
+      "stage": "FND-007 / FND-009 / FND-010 / MEM-003",
+      "category": "acesso a arquivos",
+      "context": "Protocolo manual com arquivo sintético bloqueado",
+      "createdOn": "2026-12-20",
+      "updatedOn": "2026-12-20",
+      "validity": "DRAFT",
+      "tags": [
+        "arquivo",
+        "sha256",
+        "regressao"
+      ],
+      "evidence": [],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0004"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0004"
+      ],
+      "relatedRegressions": [],
+      "id": "EBIM-REG-0004",
+      "type": "regression",
+      "path": "regressions/EBIM-REG-0004.md",
+      "status": "PLANNED",
+      "title": "Relatar bloqueio de leitura sem forçar o acesso ao arquivo",
+      "mode": "MANUAL",
+      "testRef": "Protocolo EBIM-REG-0004"
+    }
+  ]
+}

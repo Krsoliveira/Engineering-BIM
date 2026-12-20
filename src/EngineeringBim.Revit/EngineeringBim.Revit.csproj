@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Revit.Build.props" />
+  <ItemGroup>
+    <ProjectReference Include="../EngineeringBim.Application/EngineeringBim.Application.csproj" />
+  </ItemGroup>
+</Project>

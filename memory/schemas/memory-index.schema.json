@@ -1,0 +1,892 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Índice da memória técnica do Engineering-BIM",
+  "description": "Caminhos relativos a memory/. Verificar separadamente a unicidade por ID, a correspondência entre ID e arquivo, a existência dos vínculos e o resultado dos testes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "projectId",
+    "entries"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "projectId": {
+      "const": "engineering-bim"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "stage",
+          "category",
+          "context",
+          "createdOn",
+          "updatedOn",
+          "validity",
+          "tags",
+          "evidence",
+          "relatedDecisions",
+          "relatedRecords",
+          "relatedErrors",
+          "relatedLessons",
+          "relatedRegressions"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "stage": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "category": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "context": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "createdOn": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "updatedOn": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "validity": {
+            "enum": [
+              "DRAFT",
+              "VERIFIED",
+              "REVIEW_REQUIRED",
+              "SUPERSEDED",
+              "ARCHIVED"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "uniqueItems": true,
+            "minItems": 0
+          },
+          "relatedDecisions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^ADR-[0-9]{3,}$"
+            },
+            "uniqueItems": true,
+            "minItems": 0
+          },
+          "relatedRecords": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^EBIM-(?:ERR|LES|SUC|OBS|SES|KNW|REG)-(?!0000)[0-9]{4}$"
+            },
+            "uniqueItems": true,
+            "minItems": 0
+          },
+          "relatedErrors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^EBIM-ERR-(?!0000)[0-9]{4}$"
+            },
+            "uniqueItems": true,
+            "minItems": 0
+          },
+          "relatedLessons": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^EBIM-LES-(?!0000)[0-9]{4}$"
+            },
+            "uniqueItems": true,
+            "minItems": 0
+          },
+          "relatedRegressions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^EBIM-REG-(?!0000)[0-9]{4}$"
+            },
+            "uniqueItems": true,
+            "minItems": 0
+          }
+        },
+        "oneOf": [
+          {
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^EBIM-ERR-(?!0000)[0-9]{4}$"
+              },
+              "type": {
+                "const": "error"
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^errors/(?:[a-z0-9_-]+/)*EBIM-ERR-(?!0000)[0-9]{4}\\.md$"
+              },
+              "status": {
+                "enum": [
+                  "OPEN",
+                  "INVESTIGATING",
+                  "REPRODUCED",
+                  "FIXED",
+                  "VALIDATED",
+                  "CLOSED",
+                  "REOPENED",
+                  "BLOCKED"
+                ]
+              },
+              "severity": {
+                "enum": [
+                  "LOW",
+                  "MEDIUM",
+                  "HIGH",
+                  "CRITICAL"
+                ]
+              },
+              "nonObvious": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "path",
+              "status",
+              "severity",
+              "nonObvious"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "validity": {
+                      "const": "VERIFIED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "evidence": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "CLOSED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "evidence": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "CLOSED"
+                    },
+                    "nonObvious": {
+                      "const": true
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "relatedLessons": {
+                      "minItems": 1
+                    },
+                    "relatedRegressions": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^EBIM-LES-(?!0000)[0-9]{4}$"
+              },
+              "type": {
+                "const": "lesson"
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^lessons/(?:[a-z0-9_-]+/)*EBIM-LES-(?!0000)[0-9]{4}\\.md$"
+              },
+              "status": {
+                "enum": [
+                  "DRAFT",
+                  "VERIFIED",
+                  "REVIEW_REQUIRED",
+                  "SUPERSEDED",
+                  "ARCHIVED"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "path",
+              "status"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "validity": {
+                      "const": "VERIFIED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "evidence": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "DRAFT"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "validity": {
+                      "const": "DRAFT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "VERIFIED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "validity": {
+                      "const": "VERIFIED"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "REVIEW_REQUIRED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "validity": {
+                      "const": "REVIEW_REQUIRED"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "SUPERSEDED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "validity": {
+                      "const": "SUPERSEDED"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "ARCHIVED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "validity": {
+                      "const": "ARCHIVED"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^EBIM-SUC-(?!0000)[0-9]{4}$"
+              },
+              "type": {
+                "const": "success"
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^successes/(?:[a-z0-9_-]+/)*EBIM-SUC-(?!0000)[0-9]{4}\\.md$"
+              },
+              "status": {
+                "enum": [
+                  "DRAFT",
+                  "VERIFIED",
+                  "REVIEW_REQUIRED",
+                  "SUPERSEDED",
+                  "ARCHIVED"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "path",
+              "status"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "validity": {
+                      "const": "VERIFIED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "evidence": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "DRAFT"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "validity": {
+                      "const": "DRAFT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "VERIFIED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "validity": {
+                      "const": "VERIFIED"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "REVIEW_REQUIRED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "validity": {
+                      "const": "REVIEW_REQUIRED"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "SUPERSEDED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "validity": {
+                      "const": "SUPERSEDED"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "ARCHIVED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "validity": {
+                      "const": "ARCHIVED"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^EBIM-OBS-(?!0000)[0-9]{4}$"
+              },
+              "type": {
+                "const": "observation"
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^observations/(?:[a-z0-9_-]+/)*EBIM-OBS-(?!0000)[0-9]{4}\\.md$"
+              },
+              "status": {
+                "enum": [
+                  "DRAFT",
+                  "VERIFIED",
+                  "REVIEW_REQUIRED",
+                  "SUPERSEDED",
+                  "ARCHIVED"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "path",
+              "status"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "validity": {
+                      "const": "VERIFIED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "evidence": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "DRAFT"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "validity": {
+                      "const": "DRAFT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "VERIFIED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "validity": {
+                      "const": "VERIFIED"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "REVIEW_REQUIRED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "validity": {
+                      "const": "REVIEW_REQUIRED"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "SUPERSEDED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "validity": {
+                      "const": "SUPERSEDED"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "ARCHIVED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "validity": {
+                      "const": "ARCHIVED"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^EBIM-SES-(?!0000)[0-9]{4}$"
+              },
+              "type": {
+                "const": "session"
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^sessions/(?:[a-z0-9_-]+/)*EBIM-SES-(?!0000)[0-9]{4}\\.md$"
+              },
+              "status": {
+                "enum": [
+                  "OPEN",
+                  "BLOCKED",
+                  "COMPLETED"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "path",
+              "status"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "validity": {
+                      "const": "VERIFIED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "evidence": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^EBIM-KNW-(?!0000)[0-9]{4}$"
+              },
+              "type": {
+                "const": "knowledge"
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^knowledge/(?:[a-z0-9_-]+/)*EBIM-KNW-(?!0000)[0-9]{4}\\.md$"
+              },
+              "status": {
+                "enum": [
+                  "DRAFT",
+                  "VERIFIED",
+                  "REVIEW_REQUIRED",
+                  "SUPERSEDED",
+                  "ARCHIVED"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "path",
+              "status"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "validity": {
+                      "const": "VERIFIED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "evidence": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "DRAFT"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "validity": {
+                      "const": "DRAFT"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "VERIFIED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "validity": {
+                      "const": "VERIFIED"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "REVIEW_REQUIRED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "validity": {
+                      "const": "REVIEW_REQUIRED"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "SUPERSEDED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "validity": {
+                      "const": "SUPERSEDED"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "ARCHIVED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "validity": {
+                      "const": "ARCHIVED"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^EBIM-REG-(?!0000)[0-9]{4}$"
+              },
+              "type": {
+                "const": "regression"
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^regressions/(?:[a-z0-9_-]+/)*EBIM-REG-(?!0000)[0-9]{4}\\.md$"
+              },
+              "status": {
+                "enum": [
+                  "PLANNED",
+                  "BLOCKED",
+                  "FAILED",
+                  "PASSED"
+                ]
+              },
+              "mode": {
+                "enum": [
+                  "MANUAL",
+                  "AUTOMATED"
+                ]
+              },
+              "testRef": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "relatedErrors": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^EBIM-ERR-(?!0000)[0-9]{4}$"
+                },
+                "uniqueItems": true,
+                "minItems": 1
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "path",
+              "status",
+              "mode",
+              "testRef",
+              "relatedErrors"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "validity": {
+                      "const": "VERIFIED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "evidence": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "PASSED"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "evidence": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "unevaluatedProperties": false
+      },
+      "uniqueItems": true,
+      "minItems": 0
+    }
+  }
+}

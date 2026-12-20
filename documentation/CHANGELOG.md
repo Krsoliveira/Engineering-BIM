@@ -1,0 +1,62 @@
+# Engineering-BIM | Histórico de entregas
+
+## Consolidação do piloto e governança local
+
+- VIS-001 / VIS-002 e RES-001 — Piloto com V01 axonométrica e V02 superior mobiliada no RVT de trabalho. A V02 foi conferida visualmente. O DWG e o template foram preservados. As medidas visuais adotadas são provisórias.
+- Atualizados o estado, o roadmap e a orientação do piloto. Criados registros de sessão, acerto e observação no IA Memory.
+- FND-007 — Definido o agente local de documentação. A descoberta pelo cliente ainda não foi validada.
+- FND-009 / FND-010 — Git local vinculado ao repositório privado Engineering-BIM. Criadas dez labels específicas, três milestones e quatorze issues. Preparados modelos de issues e workflow. Os 26 testes portáteis passaram localmente em Release. Primeiro envio e execução no GitHub permanecem pendentes.
+- IA Memory — Acrescentados registros da governança, do resultado dos testes e da limitação de leitura do RVT. A regressão correspondente permanece planejada.
+
+
+[Estado atual](PROJECT-STATUS.md) · [Roadmap](ROADMAP.md) · [Visão geral](PROJECT-OVERVIEW.md)
+
+Consolidação em 18/12/2026, organizada por etapa em ordem inversa. Os resultados abaixo pertencem às respectivas execuções. Os identificadores FND representam marcos do projeto.
+
+## FND-006.C.4 — Atualização de continuidade
+
+Atualizados PROJECT-STATUS.md, ROADMAP.md e CHANGELOG.md. A próxima decisão é autorizar uma validação interativa no Codex Desktop. O IA Memory exclusivo do Engineering-BIM e o agente de documentação entraram no planejamento. Nenhum deles foi criado nesta etapa.
+
+### Casos iniciais para o IA Memory
+
+| Erro não óbvio | Lição | Teste de regressão proposto e estado |
+|---|---|---|
+| FND-004.C — CS1705 ao compilar para .NET 8 | Conferir o runtime exigido pelas DLLs da build instalada antes de escolher o alvo pelo ano do Revit | Conferir System.Runtime das duas DLLs, comparar com o alvo e compilar o projeto experimental. A correção para .NET 10 já teve build bem-sucedido. Vinculação ao IA Memory pendente |
+| FND-006.C.3 — Instruções disponíveis, leitura de documentos rejeitada | Validar separadamente descoberta e acesso aos arquivos. Uma sessão iniciada com sucesso pode falhar ao executar comandos | Repetir AGT-VAL-007 conforme o roadmap, registrar a modalidade de execução e conferir as quatro leituras. Teste no Desktop pendente. A causa no CLI continua em investigação |
+
+## FND-006.C.3 — Diagnóstico aprovado, AGT-VAL-007 em aberto
+
+O CLI não interativo rejeitou quatro comandos individuais de leitura antes de iniciar o PowerShell, com a mensagem `approval request failed`. A sessão principal conseguiu ler os quatro arquivos. Não houve concessão de confiança permanente nem desativação do sandbox. A validação no Desktop avaliará outra modalidade de uso e não comprovará uma correção do CLI.
+
+## FND-006.C.2 — Descoberta automática aprovada
+
+Na raiz do workspace, a primeira resposta da sessão efêmera do CLI identificou origem e conteúdo das instruções antes da primeira chamada de ferramenta. AGT-VAL-001 a 006 confirmados. A recuperação do estado ficou para C.3.
+
+## FND-006.D — Continuidade aprovada
+
+Criação de PROJECT-OVERVIEW.md, PROJECT-STATUS.md, ROADMAP.md e CHANGELOG.md. A documentação foi antecipada para preservar o contexto antes da validação independente. Naquele momento, a abertura da sessão ainda aguardava aprovação.
+
+## FND-006.A a C.1 — Instruções
+
+Planejamento e criação do [AGENTS.md](../AGENTS.md) com 16 seções. Integridade conferida no diagnóstico. O diretório da conversa de origem fica fora da hierarquia do workspace. A descoberta automática foi verificada posteriormente em FND-006.C.2.
+
+Após a prova funcional, o usuário priorizou agentes, skills, governança, DevSecOps, trilha de aprendizagem e projeto residencial. WPF/MVVM e infraestrutura adicional passaram a depender de demanda.
+
+## FND-005.B.3.C — Distribuição e primeira execução
+
+- **C.4.B** — O botão Model Inspector abriu o TaskDialog no Projeto1 métrico. A consulta identificou projeto sem compartilhamento e build 26.5.10.38. O documento temporário foi fechado sem salvar.
+- **C.4.A** — O Revit carregou o Host em contexto separado após autorização pontual. O journal registrou a criação do botão e a inicialização do pyRevit.
+- **C.3** — Registro do manifesto por usuário apontando para as DLLs no D:. Os sete manifestos preexistentes permaneceram iguais na comparação feita naquela etapa.
+- **C.1 e C.2** — Inventário, recompilação Release, 26 testes aprovados e cópia de nove artefatos com conferência SHA-256. A distribuição não incluiu DLLs Autodesk.
+
+## FND-005.B.3.A e B — Model Inspector
+
+O Adapter e o Host centralizaram as referências em [Revit.Build.props](../src/Revit.Build.props). A suíte chegou a 17 testes. A implementação do leitor, contrato, handler, composição, comando somente leitura, Ribbon e TaskDialog elevou o total para 26. A validação posterior em Revit cobriu o cenário de projeto vazio.
+
+## FND-005.A a B.2 — Arquitetura e testes
+
+A solução começou com Domain e Application. O gerenciamento centralizado, os lock files e três projetos de testes introduziram xUnit v3, Microsoft Testing Platform e ArchUnitNET. Na primeira execução, 11 testes passaram. As decisões foram registradas nos [ADRs 001–015](../governance/decisions/ADR-001-015.md) e nos [ADRs 016–025](../governance/decisions/ADR-016-025.md).
+
+## FND-001 a 004 — Diagnóstico e correção de compatibilidade
+
+O diagnóstico motivou o SDK local e a separação dos caches. O primeiro experimento com net8.0-windows falhou com CS1705. As DLLs do Revit 2026.5.1 exigiam System.Runtime 10. A revisão FND-004.C.1 adotou net10.0-windows, C# 14 e x64 na integração. Consultar a [matriz](Matriz-Compatibilidade.md) antes de comparar builds.

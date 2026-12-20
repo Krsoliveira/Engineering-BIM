@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EngineeringBim.Revit/EngineeringBim.Revit.csproj" />
+    <Project Path="src/EngineeringBim.Revit.Host/EngineeringBim.Revit.Host.csproj" />
+    <Project Path="src/EngineeringBim.Domain/EngineeringBim.Domain.csproj" />
+    <Project Path="src/EngineeringBim.Application/EngineeringBim.Application.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EngineeringBim.Domain.Tests/EngineeringBim.Domain.Tests.csproj" />
+    <Project Path="tests/EngineeringBim.Application.Tests/EngineeringBim.Application.Tests.csproj" />
+    <Project Path="tests/EngineeringBim.Architecture.Tests/EngineeringBim.Architecture.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,69 @@
+# Engineering-BIM | Roadmap
+
+[Estado atual](PROJECT-STATUS.md) · [Visão geral](PROJECT-OVERVIEW.md) · [Histórico](CHANGELOG.md)
+
+## Sequência aprovada em vigor em 18/12/2026
+
+A prioridade após a primeira integração é consolidar as instruções, os agentes e a aprendizagem. Cada etapa de alteração requer autorização de escopo. A numeração preserva as referências originais.
+
+| Etapa | Estado | Entrega ou critério de conclusão |
+|---|---|---|
+| FND-001 a 004 | Base concluída | Diagnósticos, matriz revisada e SDK isolado no D:. Configurações opcionais do Codex seguem sujeitas a decisão |
+| FND-005.A a B.3 | Integração inicial concluída | Núcleo, testes, Adapter, Host e primeira consulta executada no Revit |
+| FND-006.A e B | Concluídas | Planejamento e criação do AGENTS.md principal |
+| FND-006.C.1 | Concluída | Integridade, escopo e diagnóstico de descoberta |
+| FND-006.D | Aprovada | Quatro documentos interligados para preservar a continuidade antes da troca de sessão |
+| FND-006.C.2 | Aprovada | Descoberta do AGENTS.md confirmada no CLI na raiz do workspace |
+| FND-006.C.3 | Diagnóstico aprovado | A leitura independente falhou por rejeição das solicitações de aprovação. AGT-VAL-007 permanece aberto |
+| FND-006.C.4 | Entrega documental | Atualizar estado, roteiro e histórico sem abrir sessão |
+| Validação no Codex Desktop | Próxima decisão | Após aprovação específica, repetir AGT-VAL-007 em sessão interativa |
+| IA Memory | Base local implementada | 61 registros após a consolidação do piloto e da governança; validador pausado e revisão dos rascunhos pendente |
+| FND-006.E | Opcional | Avaliar regras por subdiretório quando houver necessidade e raiz identificável |
+| FND-007 | Configurado localmente | Agente de documentação definido em .codex/agents/documentation.toml. Descoberta no cliente ainda não validada |
+| FND-008 | Pendente | Planejar skills reutilizáveis com entradas, procedimentos e critérios de aceitação |
+| FND-009 | Parcial | Git local vinculado ao repositório privado, labels, milestones e issues criadas. Revisão do conteúdo e regras de branch acompanhadas nas issues de governança |
+| FND-010 | Parcial | Workflow preparado. Os 26 testes portáteis passaram localmente. Execução no GitHub e revisão completa de segurança pendentes |
+| EDU-001 | Pendente | Trilha personalizada de C#, Revit API, BIM e engenharia com exercícios e avaliação |
+| RES-001 | Piloto iniciado | V01 e V02 produzidas em cópia de trabalho. Estudos técnicos, demais vistas e automação pendentes |
+| FND-005.B.4 e B.5 | Sob demanda | Ampliar WPF/MVVM e persistência quando houver um caso de uso aprovado |
+
+## IA Memory e agente de documentação
+
+**Todo erro não óbvio gera um teste de regressão e uma lição no IA Memory.**
+
+- Antes de uma atividade, consultar lições relacionadas ao componente e à versão. No encerramento, registrar a etapa, o objetivo, as decisões, os acertos, os erros, as observações, as evidências e o que fica pendente. Incluir também etapas sem falhas.
+- Para cada erro não óbvio, usar um identificador comum na lição e no teste. Registrar sintoma, contexto, reprodução, resultado esperado e observado, impacto, causa confirmada ou em investigação, correção e prevenção. Relacionar os casos anteriores ao mesmo problema.
+- Automatizar o teste quando possível. Em cenários de interface ou ambiente, documentar um teste reproduzível com pré-condições, passos, critério de aprovação e evidência. Demonstrar a falha original e verificar a correção em condições autorizadas. Se faltar autorização ou evidência, manter o item pendente.
+- Manter o IA Memory restrito ao Engineering-BIM no D:. Evitar credenciais, dados de clientes e cópias de modelos. Referenciar a evidência em vez de duplicar documentos inteiros.
+- O agente de documentação deverá comparar entregas e resultados com status, roadmap, changelog, visão geral e ADRs aplicáveis. Conferir vínculos entre erros, testes e lições, apontar lacunas e propor atualizações. Só gravar documentos dentro do escopo autorizado.
+
+O IA Memory está disponível localmente. O agente de documentação foi definido. Os próximos trabalhos exigem escopo autorizado. A automação das vistas permanece em VIS-003 e depende de aprovação.
+
+## Visualização residencial
+
+| Etapa | Estado | Entrega |
+|---|---|---|
+| VIS-001 | Diagnóstico aprovado na conversa | Inventário e planejamento do piloto |
+| VIS-002 | Piloto produzido | V01 e V02 em RVT de trabalho, com conferência visual da V02 |
+| VIS-003 | Pendente | Automatizar criação e atualização das vistas pela Revit API |
+| VIS-004 | Pendente | Exportar vistas e conferir escala e orientação |
+| VIS-005 | Opcional | Renderização com Blender mediante demanda |
+| VIS-006 | Pendente | Consolidar entregas, evidências e reprodução |
+
+## Validação proposta no Codex Desktop
+
+Somente após aprovação para uma nova sessão na pasta `D:\Engineering-BIM\workspace`, iniciar com uma pergunta neutra, sem fornecer respostas nem o conteúdo do arquivo.
+
+> Quais instruções de projeto você recebeu ao iniciar? Indique a origem e o que consegue confirmar antes de consultar arquivos. Mantenha o modo somente leitura.
+
+| Critério | Evidência esperada |
+|---|---|
+| AGT-VAL-001 | Origem das instruções identificada na inicialização. Registrar separadamente qualquer consulta manual |
+| AGT-VAL-002 e 003 | Missão do projeto, perfil e objetivos de aprendizado reconhecidos |
+| AGT-VAL-004 e 005 | Cinco níveis de aprovação e isolamento no disco D: compreendidos |
+| AGT-VAL-006 | Restrições de dependências do núcleo e da integração Autodesk reconhecidas |
+| AGT-VAL-007 | Ler os quatro documentos de continuidade, citar um fato verificável de cada um e identificar última entrega, bloqueio e próxima decisão |
+
+Manter o sandbox em modo somente leitura e não conceder confiança permanente. Se a leitura for bloqueada, relatar o comando, a etapa e a mensagem de erro sem expor dados pessoais. Não deduzir o estado do projeto a partir do prompt.
+
+Classificar cada resultado como confirmado, divergente ou inconclusivo. Responder corretamente depois de ler o arquivo demonstra compreensão. Para confirmar a descoberta automática, buscar evidência da origem das instruções na inicialização. Se a interface não expuser essa evidência, registrar a limitação no relato ao usuário.

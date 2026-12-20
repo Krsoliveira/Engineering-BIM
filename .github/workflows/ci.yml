@@ -1,0 +1,39 @@
+name: Testes portáteis
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable-tests:
+    runs-on: windows-latest
+    env:
+      NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+      DOTNET_NOLOGO: "1"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@baa11fbfe1d6520db94683bd5c7a3818018e4309 # v5.1.0
+        with:
+          global-json-file: global.json
+      - name: Restaurar e testar projetos portáteis
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $projects = @(
+            'tests/EngineeringBim.Domain.Tests/EngineeringBim.Domain.Tests.csproj',
+            'tests/EngineeringBim.Application.Tests/EngineeringBim.Application.Tests.csproj',
+            'tests/EngineeringBim.Architecture.Tests/EngineeringBim.Architecture.Tests.csproj'
+          )
+          foreach ($project in $projects) {
+            dotnet restore $project --locked-mode
+            if ($LASTEXITCODE -ne 0) { throw "Falha na restauração de $project" }
+            dotnet test --project $project --configuration Release --no-restore
+            if ($LASTEXITCODE -ne 0) { throw "Falha nos testes de $project" }
+          }

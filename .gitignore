@@ -1,0 +1,52 @@
+# Saídas de compilação e testes
+**/bin/
+**/obj/
+**/TestResults/
+*.trx
+*.coverage
+*.coveragexml
+*.log
+
+# Ferramentas, caches e artefatos locais
+/.cache/
+/.tools/
+/artifacts/
+/logs/
+/sandbox/
+/projects/
+.nuget/
+.vs/
+.idea/
+*.user
+*.suo
+*.tmp
+*.bak
+
+# Modelos e referências de engenharia
+*.rvt
+*.rte
+*.rfa
+*.dwg
+*.dxf
+*.ifc
+*.skp
+*.nwc
+*.nwd
+*.nwf
+
+# Binários e pacotes gerados
+*.dll
+*.pdb
+*.exe
+*.nupkg
+*.snupkg
+
+# Credenciais e configuração privada
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.pem
+*.key
+*.secrets.json
