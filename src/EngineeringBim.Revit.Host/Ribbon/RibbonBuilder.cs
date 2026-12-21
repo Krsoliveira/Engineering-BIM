@@ -27,6 +27,17 @@ internal static class RibbonBuilder
             });
         }
 
+        const string levelsId = "EngineeringBim.InspectLevels";
+        if (!diagnostic.GetItems().Any(item => item.Name == levelsId))
+        {
+            var command = typeof(InspectLevelsCommand);
+            diagnostic.AddItem(new PushButtonData(levelsId, "Inventário de níveis",
+                command.Assembly.Location, command.FullName!)
+            {
+                ToolTip = "Consulte níveis, plantas e restrições de paredes sem alterar o modelo."
+            });
+        }
+
         var visual = app.GetRibbonPanels(tab).FirstOrDefault(p => p.Name == "Visualização")
             ?? app.CreateRibbonPanel(tab, "Visualização");
         const string visualId = "EngineeringBim.GenerateVisualViews";
