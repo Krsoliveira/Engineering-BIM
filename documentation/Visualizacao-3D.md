@@ -12,6 +12,24 @@ Use as regras de escopo, aprovações, arquitetura, segurança, testes e coorden
 - Use IFC com IfcOpenShell ou Bonsai quando o intercâmbio exigir informações BIM. Avalie FBX ou outro formato suportado para geometria visual. Confira perdas de materiais e propriedades na transferência.
 - Considere Blender e Python com `bpy` para visualização avançada. Dynamo pode servir à prototipagem e Twinmotion à apresentação rápida. Avalie Rhino, Unreal ou visualizador web quando houver demanda concreta.
 
+## Níveis dos projetos
+
+Planejar os níveis a partir das cotas e referências verticais aprovadas para cada projeto. Níveis são referências horizontais para elementos associados e ajudam a organizar plantas, cortes e vistas 3D. A visibilidade em 3D depende da vista e de suas configurações.
+
+| Exemplo de nome | Uso |
+|---|---|
+| Nível 1 – Térreo | Pavimento térreo, na cota definida pelo projeto |
+| Nível 2 – Pavimento acima do térreo | Segundo nível de pavimento, quando existir |
+| Fundação ou cobertura | Referência adicional quando necessária, com criação de planta avaliada separadamente |
+
+A numeração é um exemplo. Confirme a nomenclatura, o significado de cada pavimento e a referência de elevação antes de criar níveis. A cota zero depende da referência adotada no projeto.
+
+Na etapa de diagnóstico, inventariar níveis existentes, cotas, plantas associadas e elementos vinculados. Propor inclusões ou ajustes com base nos cortes e documentos aprovados. Mudanças em níveis existentes podem afetar elementos condicionados a eles e as vistas associadas. Solicitar aprovação antes de editar o RVT.
+
+Na validação futura, conferir cortes e elevações e, quando aplicável, ajustar as caixas de corte das vistas 3D às cotas aprovadas. Verificar os elementos visíveis e os vínculos de nível. Preservar coordenadas e níveis existentes até a revisão autorizada.
+
+Referências da Autodesk [níveis](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-Model/files/GUID-10A920FD-1A4C-457B-8827-D36AD7EA2D23.htm), [criação de níveis](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-Model/files/GUID-54EDD889-9AEA-40B5-BD60-FC2F860DF95D.htm), [níveis em vistas 3D](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-DocumentPresent/files/GUID-6D4BDA86-0A13-4C2B-B5F3-E4999A729699.htm) e [caixas de corte](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-DocumentPresent/files/GUID-BC219BE7-2917-47A8-9596-71C6C01659CF.htm).
+
 ## Catálogo de vistas
 
 | ID | Vista ou entrega |
@@ -36,7 +54,7 @@ Use as regras de escopo, aprovações, arquitetura, segurança, testes e coorden
 | VIS-005 | Opcional. Usar script Python reproduzível para importar a geometria validada, organizar coleções, mapear materiais PBR, configurar luz e câmeras e renderizar com Cycles ou Eevee conforme versão e hardware. Usar recursos licenciados e preservar a geometria técnica. Gerar `.blend`, imagens e MP4 quando aprovado. Registrar parâmetros e versões. |
 | VIS-006 | Entregar catálogo, imagens, código e scripts, configurações, evidências de validação e instruções de reprodução nos diretórios do projeto. Comparar o resultado com a referência visual e apresentar limitações antes de solicitar integração ao fluxo principal. |
 
-VIS-001 foi aprovado na conversa. Em VIS-002, a cópia de trabalho RES-001-V01-V02.rvt recebeu V01 axonométrica com cobertura e V02 superior com cobertura oculta. A V02 foi conferida visualmente com mobiliário. O DWG aprovado indica 520 como 5,20 m. O avanço lateral simétrico e as dimensões de mobiliário são premissas visuais provisórias. O DWG e o template foram preservados. VIS-003 tem implementação local e validação funcional e visual no Revit. VIS-004 a VIS-006 seguem pendentes.
+VIS-001 foi aprovado na conversa. Em VIS-002, a cópia de trabalho RES-001-V01-V02.rvt recebeu V01 axonométrica com cobertura e V02 superior com cobertura oculta. A V02 foi conferida visualmente com mobiliário. O DWG aprovado indica 520 como 5,20 m. O avanço lateral simétrico e as dimensões de mobiliário são premissas visuais provisórias. O DWG e o template foram preservados. VIS-003 foi integrada ao repositório com validação funcional e visual no Revit. A implementação VIS-004.B está preparada. A exportação e a validação no Revit seguem pendentes.
 
 ## Critérios de aceitação
 
@@ -58,3 +76,37 @@ As duas vistas gerenciadas usam o estilo gráfico Sombreado com arestas (`Displa
 A V01 recebe orientação axonométrica fixa nos eixos do modelo e mantém a categoria de coberturas visível. A V02 recebe orientação superior e oculta essa categoria apenas na vista. O comando utiliza o mobiliário existente. Filtros, elementos ocultos individualmente e outras configurações podem influenciar a aparência. A API confirmou a orientação e a visibilidade da cobertura na cópia descartável. Na inspeção visual seguinte, a V01 mostrou a cobertura verde e a V02 mostrou o mobiliário sem cobertura, com o DWG carregado.
 
 A validação funcional no Revit 2026.5 confirmou a criação com nomes alternativos, a preservação das vistas existentes, a repetição sem alterações e a atualização de estilo de uma vista gerenciada. O grupo do validador foi revertido e o comando real informou duas criações e depois duas vistas sem alteração. O RVT foi fechado sem salvar. A cópia abriu com uma referência CAD ausente. Na inspeção seguinte, uma nova cópia foi aberta com o DWG no caminho esperado e a API informou Loaded. As duas vistas foram examinadas na janela do Revit. A investigação identificou as duas entradas NotFound sem caminho como tabelas de notas-chave e de códigos de montagem. A cópia não apresentou etiquetas de nota-chave nem valores preenchidos nesses parâmetros. Não foi identificada necessidade de configurar essas tabelas para V01 e V02. Os relatórios de diagnóstico e inspeção visual permanecem no ambiente local, fora do repositório. A persistência após salvar e reabrir, a reversão por falha e projetos com vínculos RVT seguem pendentes de validação específica. O relatório funcional permanece no ambiente local. O comando não salva nem sincroniza o arquivo automaticamente. Consulte as referências da API para [orientação salva](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API-MainReference/files/html/ce6a54f4-9a7f-1131-6a67-fc65286feea4.htm) e [armazenamento extensível](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API-MainReference/files/html/79486a74-376c-9555-c873-45d5a750f051.htm).
+
+## VIS-004.B — Exportação preparada
+
+O comando **Engineering BIM > Visualização > Exportar V01 / V02** prepara a exportação das vistas 3D gerenciadas. As vistas precisam existir no documento ativo e ter orientação salva. O comando recusa vistas ausentes, duplicadas ou em perspectiva. A exportação IFC recusa projetos com vínculos RVT enquanto esse cenário não for validado.
+
+A configuração `src/EngineeringBim.Revit.Host/Configuration/visualization-exports.json` define a largura solicitada e os formatos. Os valores aceitos em `formats` são `PNG` e `IFC4RV`. A largura pode ficar entre 256 e 8192 pixels. O padrão é 1920. A altura acompanha a proporção produzida pelo Revit.
+
+Informe o código do projeto e a revisão. Selecione uma pasta existente e confira a confirmação. O comando cria uma subpasta exclusiva para a execução e não sobrescreve arquivos anteriores. Uma falha pode deixar arquivos parciais na subpasta indicada na mensagem.
+
+Para cada vista, o comando solicita PNG e/ou IFC4 Reference View conforme a configuração. Os nomes incluem projeto, revisão e identificador da vista. O manifesto registra orientação, escala da vista, unidades de exibição, dimensões reais das imagens e hashes. O relatório resume os arquivos e as limitações.
+
+O PNG não garante escala métrica. O IFC usa o filtro da vista e uma transação temporária revertida. A câmera e os materiais podem sofrer perdas. O comando não salva nem sincroniza o RVT. A exportação do piloto foi verificada em VIS-004.C. A normalização posterior do PNG foi testada localmente e aguarda validação completa pelo plugin no Revit.
+
+### Conferência no piloto
+
+Abra uma cópia descartável autorizada e confirme a existência das vistas gerenciadas. Se estiverem ausentes, a criação pela VIS-003 exige autorização no contexto da cópia. Confirme a revisão e escolha uma pasta exclusiva para a saída.
+
+Confira as imagens quanto ao enquadramento, à cobertura e ao mobiliário. Abra os IFCs em um visualizador autorizado e compare elementos, unidades, coordenadas e uma medida de referência identificada no modelo. A cota 520 do DWG aprovado corresponde a 5,20 m. Confirme os mesmos pontos no modelo antes de usar essa medida na comparação.
+
+Registre diferenças de geometria, materiais e propriedades. A reversão do IFC foi executada no piloto. A inspeção em visualizador IFC independente permanece pendente.
+
+A implementação utiliza [ImageExportOptions](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API-MainReference/files/html/c2e823a1-6eb0-2bf3-f07b-ed46d8f7b70a.htm), [IFCExportOptions.FilterViewId](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API-MainReference/files/html/927884ac-60b2-fe93-faac-8212d26ebd6a.htm) e [Document.Export para IFC](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API-MainReference/files/html/7efa4eb3-8d94-b8e7-f608-3dbae751331d.htm).
+
+## VIS-004.C — Enquadramento PNG validado no piloto
+
+A exportação inicial R01 no Revit 2026.5 gerou os quatro arquivos. O PNG V02 ficou deslocado para o canto superior esquerdo. A causa específica do deslocamento permanece em investigação.
+
+A exportação PNG inspeciona os pixels e normaliza imagens deslocadas quando o fundo é uniforme. O conteúdo é centralizado com margem, preservando a proporção e as dimensões do arquivo. Imagens vazias são recusadas e fundos não uniformes exigem conferência visual. A normalização não recupera conteúdo já cortado na origem.
+
+A compilação Release e 86 testes locais passaram. Em 21/12/2026, a exportação completa pelo plugin no Revit 2026.5 foi executada em uma cópia descartável. A V01 exibiu cobertura e a V02 apresentou a planta centralizada com mobiliário e cobertura oculta. Os quatro arquivos corresponderam aos hashes e tamanhos do manifesto.
+
+A inspeção textual dos IFCs confirmou IFC4, comprimentos em milímetros, perfil de referência de 5200 mm, seis paredes e sete móveis em cada arquivo. A cobertura consta apenas na V01. A conferência em visualizador IFC independente permanece pendente. O Revit foi fechado sem salvar o RVT e o registro temporário foi removido.
+
+O relatório local está em `sandbox/VIS-004-validacao-20261221T105354Z-4793f4fc/validacao-final.md`, relativo a `D:\Engineering-BIM`. O IA Memory mantém EBIM-ERR-0005, EBIM-LES-0005 e EBIM-REG-0005.

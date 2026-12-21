@@ -17,7 +17,7 @@ A prioridade após a primeira integração é consolidar as instruções, os age
 | FND-006.C.3 | Diagnóstico aprovado | A leitura independente falhou por rejeição das solicitações de aprovação. AGT-VAL-007 permanece aberto |
 | FND-006.C.4 | Entrega documental | Atualizar estado, roteiro e histórico sem abrir sessão |
 | Validação no Codex Desktop | Próxima decisão | Após aprovação específica, repetir AGT-VAL-007 em sessão interativa |
-| IA Memory | Base local implementada | 61 registros após a consolidação do piloto e da governança; validador pausado e revisão dos rascunhos pendente |
+| IA Memory | Base local implementada | 65 registros após a validação VIS-004 e o planejamento de níveis; validador pausado e revisão dos rascunhos pendente |
 | FND-006.E | Opcional | Avaliar regras por subdiretório quando houver necessidade e raiz identificável |
 | FND-007 | Configurado localmente | Agente de documentação definido em .codex/agents/documentation.toml. Descoberta no cliente ainda não validada |
 | FND-008 | Pendente | Planejar skills reutilizáveis com entradas, procedimentos e critérios de aceitação |
@@ -45,8 +45,9 @@ O IA Memory está disponível localmente. O agente de documentação foi definid
 |---|---|---|
 | VIS-001 | Diagnóstico aprovado na conversa | Inventário e planejamento do piloto |
 | VIS-002 | Piloto produzido | V01 e V02 em RVT de trabalho, com conferência visual da V02 |
-| VIS-003 | Pendente | Automatizar criação e atualização das vistas pela Revit API |
-| VIS-004 | Pendente | Exportar vistas e conferir escala e orientação |
+| VIS-003 | Concluída | Vistas gerenciadas integradas, com 44 testes portáteis aprovados no CI e validação local no Revit |
+| VIS-004 | C validada no piloto | PNG e IFC exportados pelo plugin. Inspeção IFC em visualizador independente pendente |
+| [Níveis dos projetos](https://github.com/Krsoliveira/Engineering-BIM/issues/17) | Planejamento | Inventariar níveis e cotas, propor convenção por projeto e validar cortes e vistas 3D após aprovação |
 | VIS-005 | Opcional | Renderização com Blender mediante demanda |
 | VIS-006 | Pendente | Consolidar entregas, evidências e reprodução |
 

@@ -1,5 +1,9 @@
 # Engineering-BIM | Histórico de entregas
 
+## VIS-004.B — Implementação local da exportação
+
+Preparados o comando de exportação PNG e IFC4 Reference View, a configuração, os testes portáteis e a documentação. A compilação Release terminou sem erros ou avisos. Os 74 testes portáteis passaram no clone isolado. A exportação real e a conferência geométrica no Revit seguem pendentes de autorização.
+
 ## Consolidação do piloto e governança local
 
 - VIS-001 / VIS-002 e RES-001 — Piloto com V01 axonométrica e V02 superior mobiliada no RVT de trabalho. A V02 foi conferida visualmente. O DWG e o template foram preservados. As medidas visuais adotadas são provisórias.
@@ -60,3 +64,11 @@ A solução começou com Domain e Application. O gerenciamento centralizado, os 
 ## FND-001 a 004 — Diagnóstico e correção de compatibilidade
 
 O diagnóstico motivou o SDK local e a separação dos caches. O primeiro experimento com net8.0-windows falhou com CS1705. As DLLs do Revit 2026.5.1 exigiam System.Runtime 10. A revisão FND-004.C.1 adotou net10.0-windows, C# 14 e x64 na integração. Consultar a [matriz](Matriz-Compatibilidade.md) antes de comparar builds.
+
+## VIS-004.C — Enquadramento PNG
+
+A exportação do piloto revelou a V02 deslocada. Foi implementada a normalização do PNG com margem e inspeção dos pixels, sem alterar o modelo. A compilação Release e 86 testes passaram. A V02 histórica foi normalizada e conferida visualmente. A exportação completa pelo plugin no Revit permanece pendente de validação. O erro, a lição e a regressão estão registrados no IA Memory local.
+
+## VIS-004.C — Validação no Revit e planejamento de níveis
+
+A exportação completa foi validada na cópia descartável do piloto. O Revit foi fechado sem salvar e o registro temporário foi removido. Os hashes conferiram e a inspeção visual confirmou V01 e V02. A inspeção IFC independente permanece pendente. O planejamento passou a incluir níveis por pavimento, com cotas definidas por projeto.
