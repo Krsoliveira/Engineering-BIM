@@ -6,6 +6,9 @@ namespace EngineeringBim.Revit.Host.Bootstrap;
 
 internal static class CompositionRoot
 {
+    internal static EngineeringBim.Application.Features.LevelInventory.GetLevelInventoryHandler CreateLevelInventory(UIApplication app) =>
+        new(new RevitLevelInventoryReader(app));
+
     internal static GetModelInfoHandler CreateInspector(UIApplication app) =>
         new(new RevitModelInfoReader(app));
 }
