@@ -1,5 +1,11 @@
 # Engineering-BIM | Histórico de entregas
 
+## 21/12/2026 — IFC, continuidade e protocolo de arquivos
+
+A correção IFC passou na exportação do piloto V01 e V02. O plugin validado foi registrado no perfil local do Revit 2026. Os 102 testes passaram com IFC de referência e o CI aprovou o commit aa814aa.
+
+A revisão de continuidade atualizou o estado da VIS-004 e dos ADRs. O protocolo sintético de arquivos bloqueados passou. EBIM-ERR-0004 permanece em investigação quanto à causa histórica.
+
 ## VIS-004.B — Implementação local da exportação
 
 Preparados o comando de exportação PNG e IFC4 Reference View, a configuração, os testes portáteis e a documentação. A compilação Release terminou sem erros ou avisos. Os 74 testes portáteis passaram no clone isolado. A exportação real e a conferência geométrica no Revit seguem pendentes de autorização.

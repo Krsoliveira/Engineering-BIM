@@ -1,12 +1,22 @@
 # Engineering-BIM | Estado e retomada
 
-## Estado atual do piloto e da governança
+## Estado atual em 21/12/2026
 
-- VIS-002 / RES-001 — O RVT de trabalho contém V01 axonométrica com cobertura e V02 superior com cobertura oculta. A V02 foi conferida visualmente com cama, sofá, mesa, duas cadeiras, escrivaninha e cadeira de escritório. O arquivo foi salvo em sandbox/models/RES-001-V01-V02.rvt.
-- O DWG aprovado e o template foram preservados e seus hashes conferidos. A cota 520 corresponde a 5,20 m. O avanço lateral simétrico e medidas de mobiliário e outros detalhes foram adotados como premissas visuais conforme autorização. O piloto não constitui projeto executivo.
-- VIS-003 integrada à main com 44 testes portáteis aprovados no CI e validação funcional e visual local. VIS-004.C exportou PNG e IFC no piloto e validou a V02 centralizada pelo plugin no Revit. A inspeção IFC em visualizador independente segue pendente. V03 a V08 e a configuração de níveis seguem em planejamento.
-- O IA Memory contém registros do piloto em DRAFT. O validador continua pausado e as regressões anteriores continuam planejadas. O agente local de documentação está definido em .codex/agents/documentation.toml. Sua descoberta no cliente ainda precisa ser confirmada quando uma sessão autorizada o carregar.
-- O [repositório privado no GitHub](https://github.com/Krsoliveira/Engineering-BIM) tem a main protegida. O CI aprovou 44 testes portáteis após a VIS-003 e gerou o SBOM portátil. A primeira release formal permanece pendente.
+- VIS-003 está integrada à main. VIS-004 está na branch `feature/vis-004-export`, com o [PR 18](https://github.com/Krsoliveira/Engineering-BIM/pull/18) aberto.
+- No piloto RES-001 R01, o plugin exportou V01 e V02 para PNG e IFC4RV. A configuração temporária do template IFC incluiu propriedades e quantitativos associados às paredes. A V01 apresentou 58 conjuntos de propriedades e 16 de quantitativos. A V02 apresentou 50 e 13.
+- O build Release passou sem avisos e os 102 testes passaram com o IFC do piloto informado. Sem esse arquivo, a regressão de IFC real é ignorada. Os dois runs de CI do commit aa814aa passaram e geraram o SBOM portátil.
+- A versão validada foi registrada como padrão no perfil local do Revit 2026 em `artifacts/releases/revit/vis-004-ifc-aa814aa`. O manifesto anterior e o recibo de instalação estão preservados nessa pasta. O registro foi conferido por XML e hashes. Não houve nova abertura do Revit após o registro.
+- O IA Memory contém 69 entradas. O protocolo sintético EBIM-REG-0004 passou e o erro histórico EBIM-ERR-0004 permanece em investigação. O validador de integridade continua pausado.
+- A inspeção em visualizador IFC independente, a conferência geométrica e a validação dos valores para orçamento permanecem pendentes. V03 a V08 e níveis seguem planejados por projeto.
+
+## Próximas decisões
+
+- Revisar o [PR 18](https://github.com/Krsoliveira/Engineering-BIM/pull/18) e autorizar a integração à main.
+- Autorizar a verificação em visualizador IFC independente e a comparação de medidas do piloto.
+- Decidir a retomada do validador da memória, a validação do agente de documentação e os cenários adicionais do Model Inspector.
+- Planejar os níveis e as próximas vistas com as cotas aprovadas de cada projeto. Alterações no RVT exigem autorização específica.
+
+A revisão dos estados das decisões está em [Estado dos ADRs](Estado-ADRs.md). O backlog acompanha as [issues](https://github.com/Krsoliveira/Engineering-BIM/issues).
 
 ## Histórico anterior à consolidação do piloto
 

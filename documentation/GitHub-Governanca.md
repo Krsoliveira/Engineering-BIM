@@ -1,48 +1,37 @@
 # Governança no GitHub
 
-## Estado
+## Estado em 21/12/2026
 
-O repositório privado [Engineering-BIM](https://github.com/Krsoliveira/Engineering-BIM) foi criado. O Git local está na branch main e aponta para origin. O histórico Git registra os commits. A revisão de conteúdo e as regras de branch são acompanhadas nas issues de governança.
+O [repositório privado](https://github.com/Krsoliveira/Engineering-BIM) usa a main como destino de integração. A branch `feature/vis-004-export` contém o [PR 18](https://github.com/Krsoliveira/Engineering-BIM/pull/18). Os dois runs de CI do commit aa814aa passaram. A integração à main permanece sujeita a revisão e autorização.
 
-Foram criadas 10 labels específicas. O repositório contém 20 labels ao incluir as padrões, 3 milestones e 14 issues abertas. Os modelos de issues, o modelo de pull request e o workflow fazem parte dos arquivos versionados.
+## Fluxo de revisão e versionamento
 
-## Organização
-
-- A raiz do repositório é workspace. Ferramentas, caches, modelos e distribuições ficam fora dela.
-- As labels type:feature, type:fix, type:debt, type:docs, type:test, type:security, type:release e type:decision identificam o tipo de trabalho. As labels priority:high e priority:medium indicam prioridade.
-- Os milestones são Governança inicial, Visualização residencial e Primeira release.
-- Mudanças devem passar por pull requests e revisão proporcional ao risco. Regras de proteção da branch ainda precisam ser definidas após o primeiro envio.
+- Trabalhar em branches de assunto, como `feature/*`, `fix/*`, `docs/*` e `chore/*`.
+- Abrir pull request para a main com objetivo, evidências dos testes, riscos e links das issues. Revisar as mudanças conforme o risco e verificar o CI antes da integração.
+- Preservar os commits e o histórico da main. Manter backups dos modelos e das distribuições fora do Git, conforme as regras de acesso do projeto.
+- Usar a convenção [Semantic Versioning](https://semver.org/) para versões distribuídas. Registrar incompatibilidades, funcionalidades e correções nas notas. Antes de 1.0, indicar mudanças incompatíveis explicitamente.
+- A proteção efetiva depende das regras configuradas no GitHub. As opções disponíveis estão na [documentação do GitHub](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches). Nenhuma regra remota foi alterada nesta revisão.
 
 ## Backlog
 
-Acompanhe os critérios e resultados nas [issues do GitHub](https://github.com/Krsoliveira/Engineering-BIM/issues). A relação inicial está abaixo.
+Acompanhe os critérios nas [issues abertas](https://github.com/Krsoliveira/Engineering-BIM/issues). O [roadmap](ROADMAP.md) resume as etapas e o [estado](PROJECT-STATUS.md) registra os resultados locais.
 
-- [#1 Revisar conteúdo antes do primeiro envio](https://github.com/Krsoliveira/Engineering-BIM/issues/1)
-- [#2 [FND-007] Validar o agente de documentação no Codex](https://github.com/Krsoliveira/Engineering-BIM/issues/2)
-- [#3 [FND-010] Validar o workflow de testes portáteis](https://github.com/Krsoliveira/Engineering-BIM/issues/3)
-- [#4 [MEM-004] Implementar o validador de integridade da memória](https://github.com/Krsoliveira/Engineering-BIM/issues/4)
-- [#5 [EBIM-ERR-0003] Impedir encerramento prematuro de erros](https://github.com/Krsoliveira/Engineering-BIM/issues/5)
-- [#6 [EBIM-ERR-0002] Investigar a leitura no Codex CLI não interativo](https://github.com/Krsoliveira/Engineering-BIM/issues/6)
-- [#7 [FND-006] Revisar continuidade e estados dos ADRs](https://github.com/Krsoliveira/Engineering-BIM/issues/7)
-- [#8 [VIS-003] Automatizar a criação e atualização de V01 e V02](https://github.com/Krsoliveira/Engineering-BIM/issues/8)
-- [#9 [VIS-004] Exportar e validar as vistas do piloto](https://github.com/Krsoliveira/Engineering-BIM/issues/9)
-- [#10 [RES-001] Planejar as próximas vistas e estudos da ampliação](https://github.com/Krsoliveira/Engineering-BIM/issues/10)
-- [#11 [FND-005] Ampliar a validação funcional do Model Inspector](https://github.com/Krsoliveira/Engineering-BIM/issues/11)
-- [#12 [RELEASE] Preparar a primeira versão formal](https://github.com/Krsoliveira/Engineering-BIM/issues/12)
-- [#13 [FND-009] Definir o fluxo de revisão e versionamento](https://github.com/Krsoliveira/Engineering-BIM/issues/13)
+- [#1 Revisão de conteúdo](https://github.com/Krsoliveira/Engineering-BIM/issues/1)
+- [#2 Agente de documentação](https://github.com/Krsoliveira/Engineering-BIM/issues/2)
+- [#4 Validador da memória](https://github.com/Krsoliveira/Engineering-BIM/issues/4) e [#5 Encerramento de erros](https://github.com/Krsoliveira/Engineering-BIM/issues/5)
+- [#6 Leitura no Codex CLI](https://github.com/Krsoliveira/Engineering-BIM/issues/6)
+- [#7 Continuidade e ADRs](https://github.com/Krsoliveira/Engineering-BIM/issues/7)
+- [#9 Exportação do piloto](https://github.com/Krsoliveira/Engineering-BIM/issues/9) e [#10 Próximas vistas](https://github.com/Krsoliveira/Engineering-BIM/issues/10)
+- [#11 Model Inspector](https://github.com/Krsoliveira/Engineering-BIM/issues/11)
+- [#12 Primeira release](https://github.com/Krsoliveira/Engineering-BIM/issues/12)
+- [#13 Revisão e versionamento](https://github.com/Krsoliveira/Engineering-BIM/issues/13)
+- [#14 Arquivos bloqueados](https://github.com/Krsoliveira/Engineering-BIM/issues/14)
+- [#17 Níveis](https://github.com/Krsoliveira/Engineering-BIM/issues/17)
 
-- [#14 Validar a leitura de arquivos bloqueados](https://github.com/Krsoliveira/Engineering-BIM/issues/14)
+## Revisão de conteúdo
 
-## Integração contínua
+A revisão local de 21/12/2026 examinou os 156 arquivos rastreados em aa814aa. Não foram encontrados modelos, bibliotecas Autodesk ou chaves pelas extensões verificadas. Buscas por padrões conhecidos de credenciais, e-mails e caminhos de perfis Windows não encontraram ocorrências. A busca não substitui revisão humana de dados sensíveis ou do histórico completo do Git.
 
-O workflow ci.yml restaura os três projetos portáteis em modo bloqueado e os testa em Release. A execução local aprovou 26 testes, sem falhas ou ignorados. A execução no GitHub depende do primeiro envio e ainda não foi validada.
+## Integração contínua e release
 
-A compilação completa e a validação no Revit dependem das DLLs Autodesk locais e de autorização própria.
-
-## Release
-
-Antes de publicar, conferir versão, notas, testes, compatibilidade por build do Revit e conteúdo dos artefatos. Excluir DLLs Autodesk, modelos e dados sensíveis. A distribuição local existente não é uma release publicada no GitHub.
-
-## Primeiro envio
-
-A verificação preliminar de padrões de credenciais não encontrou ocorrências nos candidatos locais. Ela não substitui a revisão de conteúdo. Revisar os arquivos antes do primeiro commit e solicitar autorização para enviar ao repositório privado.
+O workflow executa os testes portáteis e armazena o SBOM portátil por 14 dias. A compilação Autodesk e a validação funcional exigem o Revit local. Antes da primeira release formal, conferir compatibilidade, notas, artefatos e ausência de modelos, credenciais e DLLs Autodesk. A publicação requer autorização específica.

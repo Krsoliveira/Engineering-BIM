@@ -4,6 +4,10 @@ O piloto é a ampliação residencial do Engineering-BIM. O vídeo “Pizzolato 
 
 Use as regras de escopo, aprovações, arquitetura, segurança, testes e coordenação do [AGENTS.md](../AGENTS.md). Reaproveite o workspace, os componentes e os agentes existentes. Proponha extensões quando o diagnóstico identificar uma necessidade concreta.
 
+## Validação IFC de 21/12/2026
+
+O plugin passou a habilitar temporariamente propriedades comuns e quantitativos no template IFC da sessão. Os valores anteriores são restaurados e a transação é revertida. O piloto RES-001 R01 produziu 58 conjuntos de propriedades e 16 de quantitativos na V01, e 50 e 13 na V02. O teste de regressão confirmou os vínculos com paredes. A inspeção em visualizador independente e a validação geométrica permanecem pendentes. O plugin foi registrado como padrão apenas no perfil local do Revit 2026.
+
 ## Modelo de origem e ferramentas
 
 - Priorize o RVT da revisão aprovada. Identifique arquivos RVT, SKP, DWG, IFC ou PDF disponíveis e confira revisão, cotas, níveis, cortes e fachadas. Use os arquivos SKP e DWG como referências importadas ou vinculadas. Reconstrua elementos BIM nativos apenas quando necessário e autorizado.
