@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "views": [
+    { "id": "V01", "name": "V01 - Axonometrica geral" },
+    { "id": "V02", "name": "V02 - Vista superior 3D" }
+  ]
+}
