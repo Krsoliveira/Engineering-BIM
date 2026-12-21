@@ -1,5 +1,9 @@
 # Engineering-BIM | Histórico de entregas
 
+## 21/12/2026 — Inventário, prévia e roadmap de arquitetura
+
+O inventário de níveis e a prévia foram integrados pelos PRs 20 e 36. A prévia foi validada em cópia RES-001 com um pavimento, dois pavimentos simulados e conflito de cota. A compilação Release passou sem avisos e 115 testes locais passaram. As issues 21 a 35 organizam as trilhas de arquitetura e engenharia.
+
 ## 21/12/2026 — IFC, continuidade e protocolo de arquivos
 
 A correção IFC passou na exportação do piloto V01 e V02. O plugin validado foi registrado no perfil local do Revit 2026. Os 102 testes passaram com IFC de referência e o CI aprovou o commit aa814aa.

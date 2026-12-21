@@ -43,6 +43,10 @@ O Revit utiliza níveis como referências horizontais para elementos associados.
 
 O diagnóstico futuro deve comparar as cotas aprovadas com os níveis existentes e propor mudanças para aprovação. A validação deve conferir cortes, elevações e caixas de corte das vistas 3D quando aplicável. Nenhuma alteração de RVT foi executada nesta etapa.
 
+## Continuidade em 21/12/2026
+
+O inventário foi integrado pelo PR 20. A prévia foi integrada pelo PR 36 e validada no Revit 2026.5 em cópia descartável do RES-001, com reutilização de nível, dois pavimentos simulados e conflito de cota. O exemplo de 3000 mm não define cota de projeto. A criação permanece na issue 17. As issues 21 a 35 organizam as etapas de arquitetura e engenharia no roadmap.
+
 ## Revisão
 
 Planejamento documental em 21/12/2026. A aplicação a cada projeto permanece sujeita à definição das cotas e à aprovação específica.
