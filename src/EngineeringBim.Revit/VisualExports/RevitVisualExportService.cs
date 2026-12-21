@@ -148,6 +148,9 @@ public sealed class RevitVisualExportService
         using var transaction = new Transaction(document, "Exportação IFC temporária");
         if (transaction.Start() != TransactionStatus.Started)
             throw new InvalidOperationException("Não foi possível iniciar a transação temporária do IFC.");
+
+        IFCParameterTemplate? template = null;
+        (bool CommonPropertySets, bool BaseQuantities)? original = null;
         try
         {
             var failures = new RollBackOnViewErrors();
@@ -155,11 +158,19 @@ public sealed class RevitVisualExportService
             handling.SetFailuresPreprocessor(failures);
             handling.SetClearAfterRollback(true);
             transaction.SetFailureHandlingOptions(handling);
+
+            template = IFCParameterTemplate.GetOrCreateInSessionTemplate(document);
+            original = (template.ExportIFCCommonPropertySets, template.ExportIFCBaseQuantities);
+            template.ExportIFCCommonPropertySets = true;
+            template.ExportIFCBaseQuantities = true;
+
             using var options = new IFCExportOptions
             {
                 FileVersion = IFCVersion.IFC4RV,
                 FilterViewId = view.Id
             };
+            options.ExportBaseQuantities = true;
+            options.AddOption("ExportIFCCommonPropertySets", "true");
             options.AddOption("VisibleElementsOfCurrentView", "true");
             options.AddOption("StoreIFCGUID", "false");
             options.AddOption("ExportLinkedFiles", "0");
@@ -168,10 +179,34 @@ public sealed class RevitVisualExportService
         }
         finally
         {
-            var status = transaction.GetStatus();
-            if (status == TransactionStatus.Started) status = transaction.RollBack();
-            if (status != TransactionStatus.RolledBack)
-                throw new InvalidOperationException($"A reversão da transação IFC retornou {status}. Não salve o modelo.");
+            try
+            {
+                if (template is not null && original is { } saved)
+                {
+                    try
+                    {
+                        template.ExportIFCCommonPropertySets = saved.CommonPropertySets;
+                    }
+                    finally
+                    {
+                        template.ExportIFCBaseQuantities = saved.BaseQuantities;
+                    }
+                }
+            }
+            finally
+            {
+                try
+                {
+                    template?.Dispose();
+                }
+                finally
+                {
+                    var status = transaction.GetStatus();
+                    if (status == TransactionStatus.Started) status = transaction.RollBack();
+                    if (status != TransactionStatus.RolledBack)
+                        throw new InvalidOperationException($"A reversão da transação IFC retornou {status}. Não salve o modelo.");
+                }
+            }
         }
         var path = Path.Combine(directory, stem + ".ifc");
         if (!File.Exists(path)) throw new FileNotFoundException("O Revit não produziu o IFC esperado.", path);
