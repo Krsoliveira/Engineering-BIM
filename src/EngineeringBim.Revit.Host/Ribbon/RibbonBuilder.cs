@@ -49,6 +49,17 @@ internal static class RibbonBuilder
             });
         }
 
+        const string applyLevelsId = "EngineeringBim.ApplyLevelPlan";
+        if (!diagnostic.GetItems().Any(item => item.Name == applyLevelsId))
+        {
+            var command = typeof(ApplyLevelPlanCommand);
+            diagnostic.AddItem(new PushButtonData(applyLevelsId, "Criar níveis e plantas",
+                command.Assembly.Location, command.FullName!)
+            {
+                ToolTip = "Crie níveis e plantas a partir de uma proposta revisada."
+            });
+        }
+
         var visual = app.GetRibbonPanels(tab).FirstOrDefault(p => p.Name == "Visualização")
             ?? app.CreateRibbonPanel(tab, "Visualização");
         const string visualId = "EngineeringBim.GenerateVisualViews";

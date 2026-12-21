@@ -1,5 +1,9 @@
 # Engineering-BIM | Histórico de entregas
 
+## 21/12/2026 — Criação de níveis e plantas
+
+Implementado comando com prévia, confirmação e transação. Em cópia descartável do RES-001, a compilação final passou na criação, repetição sem duplicatas, rejeição de conflito e reversão após cota extrema. Os dois erros descobertos foram registrados no IA Memory com lições e regressões manuais. O RVT foi fechado sem salvar e o manifesto restaurado.
+
 ## 21/12/2026 — Inventário, prévia e roadmap de arquitetura
 
 O inventário de níveis e a prévia foram integrados pelos PRs 20 e 36. A prévia foi validada em cópia RES-001 com um pavimento, dois pavimentos simulados e conflito de cota. A compilação Release passou sem avisos e 115 testes locais passaram. As issues 21 a 35 organizam as trilhas de arquitetura e engenharia.

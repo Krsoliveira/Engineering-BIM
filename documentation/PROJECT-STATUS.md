@@ -13,6 +13,10 @@
 
 O inventário foi integrado pelo PR 20 e a prévia pelo PR 36. No Revit 2026.5, a prévia identificou o nível existente, simulou um segundo pavimento e apontou conflito de cota. O RVT foi fechado sem salvar. A tolerância é de 1 mm e as cotas são relativas à origem do projeto. A criação segue na issue 17. As issues 21 a 35 organizam arquitetura e engenharia no [roadmap](ROADMAP.md).
 
+## Criação de níveis e plantas
+
+A implementação na branch de criação foi validada em cópia do RES-001 no Revit 2026.5. A criação, repetição, rejeição de conflito e reversão de falha passaram. A cota extrema foi rejeitada pelos limites da API. Foram registrados os casos EBIM-ERR-0009 e 0010, com lições e regressões manuais. As cotas de teste não são cotas aprovadas de projeto. A validação de cortes e do fluxo em projetos adicionais permanece na issue 17.
+
 ## Próximas decisões
 
 - Planejar a comparação de medidas do piloto com pontos de referência identificados no modelo e no DWG.
