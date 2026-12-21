@@ -2462,6 +2462,200 @@
       "relatedRegressions": [
         "EBIM-REG-0006"
       ]
+    },
+    {
+      "id": "EBIM-ERR-0009",
+      "type": "error",
+      "path": "errors/EBIM-ERR-0009.md",
+      "status": "INVESTIGATING",
+      "title": "Documento ativo recusado na criação de níveis",
+      "stage": "Níveis / issue 17",
+      "category": "integração Revit",
+      "context": "Revit 2026.5.10.38, cópia descartável do RES-001",
+      "createdOn": "2026-12-21",
+      "updatedOn": "2026-12-21",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "níveis",
+        "regressão"
+      ],
+      "evidence": [
+        "../src/EngineeringBim.Revit/LevelPlanning/RevitLevelPlanService.cs",
+        "../src/EngineeringBim.Revit.Host/Commands/ApplyLevelPlanCommand.cs"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [],
+      "relatedLessons": [
+        "EBIM-LES-0009"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0009"
+      ],
+      "severity": "MEDIUM",
+      "nonObvious": true
+    },
+    {
+      "id": "EBIM-LES-0009",
+      "type": "lesson",
+      "path": "lessons/EBIM-LES-0009.md",
+      "status": "DRAFT",
+      "title": "Documento ativo recusado na criação de níveis",
+      "stage": "Níveis / issue 17",
+      "category": "integração Revit",
+      "context": "Revit 2026.5.10.38, cópia descartável do RES-001",
+      "createdOn": "2026-12-21",
+      "updatedOn": "2026-12-21",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "níveis",
+        "regressão"
+      ],
+      "evidence": [
+        "../src/EngineeringBim.Revit/LevelPlanning/RevitLevelPlanService.cs",
+        "../src/EngineeringBim.Revit.Host/Commands/ApplyLevelPlanCommand.cs"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0009"
+      ],
+      "relatedLessons": [],
+      "relatedRegressions": [
+        "EBIM-REG-0009"
+      ]
+    },
+    {
+      "id": "EBIM-REG-0009",
+      "type": "regression",
+      "path": "regressions/EBIM-REG-0009.md",
+      "status": "PASSED",
+      "title": "Regressão manual — Documento ativo recusado na criação de níveis",
+      "stage": "Níveis / issue 17",
+      "category": "integração Revit",
+      "context": "Revit 2026.5.10.38, cópia descartável do RES-001",
+      "createdOn": "2026-12-21",
+      "updatedOn": "2026-12-21",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "níveis",
+        "regressão"
+      ],
+      "evidence": [
+        "../src/EngineeringBim.Revit/LevelPlanning/RevitLevelPlanService.cs",
+        "../src/EngineeringBim.Revit.Host/Commands/ApplyLevelPlanCommand.cs"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0009"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0009"
+      ],
+      "relatedRegressions": [],
+      "mode": "MANUAL",
+      "testRef": "memory/regressions/EBIM-REG-0009.md"
+    },
+    {
+      "id": "EBIM-ERR-0010",
+      "type": "error",
+      "path": "errors/EBIM-ERR-0010.md",
+      "status": "INVESTIGATING",
+      "title": "Cota extrema aceita na criação de níveis",
+      "stage": "Níveis / issue 17",
+      "category": "integração Revit",
+      "context": "Revit 2026.5.10.38, cópia descartável do RES-001",
+      "createdOn": "2026-12-21",
+      "updatedOn": "2026-12-21",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "níveis",
+        "regressão"
+      ],
+      "evidence": [
+        "../src/EngineeringBim.Revit/LevelPlanning/RevitLevelPlanService.cs",
+        "../src/EngineeringBim.Revit.Host/Commands/ApplyLevelPlanCommand.cs"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [],
+      "relatedLessons": [
+        "EBIM-LES-0010"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0010"
+      ],
+      "severity": "MEDIUM",
+      "nonObvious": true
+    },
+    {
+      "id": "EBIM-LES-0010",
+      "type": "lesson",
+      "path": "lessons/EBIM-LES-0010.md",
+      "status": "DRAFT",
+      "title": "Cota extrema aceita na criação de níveis",
+      "stage": "Níveis / issue 17",
+      "category": "integração Revit",
+      "context": "Revit 2026.5.10.38, cópia descartável do RES-001",
+      "createdOn": "2026-12-21",
+      "updatedOn": "2026-12-21",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "níveis",
+        "regressão"
+      ],
+      "evidence": [
+        "../src/EngineeringBim.Revit/LevelPlanning/RevitLevelPlanService.cs",
+        "../src/EngineeringBim.Revit.Host/Commands/ApplyLevelPlanCommand.cs"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0010"
+      ],
+      "relatedLessons": [],
+      "relatedRegressions": [
+        "EBIM-REG-0010"
+      ]
+    },
+    {
+      "id": "EBIM-REG-0010",
+      "type": "regression",
+      "path": "regressions/EBIM-REG-0010.md",
+      "status": "PASSED",
+      "title": "Regressão manual — Cota extrema aceita na criação de níveis",
+      "stage": "Níveis / issue 17",
+      "category": "integração Revit",
+      "context": "Revit 2026.5.10.38, cópia descartável do RES-001",
+      "createdOn": "2026-12-21",
+      "updatedOn": "2026-12-21",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "níveis",
+        "regressão"
+      ],
+      "evidence": [
+        "../src/EngineeringBim.Revit/LevelPlanning/RevitLevelPlanService.cs",
+        "../src/EngineeringBim.Revit.Host/Commands/ApplyLevelPlanCommand.cs"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0010"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0010"
+      ],
+      "relatedRegressions": [],
+      "mode": "MANUAL",
+      "testRef": "memory/regressions/EBIM-REG-0010.md"
     }
   ]
 }
