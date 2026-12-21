@@ -7,7 +7,7 @@
 | Trabalho | Estado atual | Próxima ação |
 |---|---|---|
 | [VIS-004 / #9](https://github.com/Krsoliveira/Engineering-BIM/issues/9) | PNG e IFC4RV validados no piloto e integrados pelo PR 18. Inspeção visual no BonsaiViewer concluída | Comparar medidas com referências identificadas e avaliar critérios restantes da issue |
-| [Níveis / #17](https://github.com/Krsoliveira/Engineering-BIM/issues/17) | Planejado | Inventariar níveis e cotas aprovadas de cada projeto antes de alterar modelos |
+| [Níveis / #17](https://github.com/Krsoliveira/Engineering-BIM/issues/17) | Inventário e prévia integrados e validados em cópia | Planejar e implementar a criação autorizada de níveis e plantas |
 | [RES-001 / #10](https://github.com/Krsoliveira/Engineering-BIM/issues/10) | V01 e V02 disponíveis como estudo visual | Priorizar V03 a V08 e confirmar medidas |
 | [MEM-004 / #4](https://github.com/Krsoliveira/Engineering-BIM/issues/4) e [#5](https://github.com/Krsoliveira/Engineering-BIM/issues/5) | Validador pausado. Encerramento indevido ainda precisa de validação entre registros | Solicitar decisão sobre retomada |
 | [Arquivos bloqueados / #14](https://github.com/Krsoliveira/Engineering-BIM/issues/14) | Protocolo sintético aprovado | Manter a causa do bloqueio histórico em investigação |
@@ -16,6 +16,16 @@
 | [Codex CLI / #6](https://github.com/Krsoliveira/Engineering-BIM/issues/6) | Reprodução histórica inconclusiva | Autorizar nova sessão controlada se a investigação continuar |
 | [Model Inspector / #11](https://github.com/Krsoliveira/Engineering-BIM/issues/11) | Projeto vazio validado | Autorizar testes em famílias, documentos e cópias de modelos compartilhados |
 | [Primeira release / #12](https://github.com/Krsoliveira/Engineering-BIM/issues/12) | Pendente | Definir versão e revisar artefatos antes de autorizar publicação |
+
+## Roadmap arquitetônico e de engenharia
+
+O fluxo usa parâmetros por obra e cobre projeto novo e ampliação. As issues registram critérios e dependências.
+
+1. [Níveis e plantas #17](https://github.com/Krsoliveira/Engineering-BIM/issues/17), com inventário e prévia integrados.
+2. [Dados iniciais #21](https://github.com/Krsoliveira/Engineering-BIM/issues/21), [regras municipais #22](https://github.com/Krsoliveira/Engineering-BIM/issues/22) e [viabilidade #23](https://github.com/Krsoliveira/Engineering-BIM/issues/23).
+3. [Plantas e cortes #24](https://github.com/Krsoliveira/Engineering-BIM/issues/24) e [quadro de áreas e prancha #25](https://github.com/Krsoliveira/Engineering-BIM/issues/25).
+4. [Ambientes #26](https://github.com/Krsoliveira/Engineering-BIM/issues/26), [esquadrias #27](https://github.com/Krsoliveira/Engineering-BIM/issues/27), [documentação #28](https://github.com/Krsoliveira/Engineering-BIM/issues/28) e [câmeras #29](https://github.com/Krsoliveira/Engineering-BIM/issues/29).
+5. Trilhas de [estruturas #30](https://github.com/Krsoliveira/Engineering-BIM/issues/30), [fundações #31](https://github.com/Krsoliveira/Engineering-BIM/issues/31), [instalações #32](https://github.com/Krsoliveira/Engineering-BIM/issues/32), [compatibilização #33](https://github.com/Krsoliveira/Engineering-BIM/issues/33), [quantitativos #34](https://github.com/Krsoliveira/Engineering-BIM/issues/34) e [orçamento #35](https://github.com/Krsoliveira/Engineering-BIM/issues/35).
 
 ## Sequência histórica aprovada em 18/12/2026
 
