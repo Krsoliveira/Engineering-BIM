@@ -6,7 +6,7 @@ Use as regras de escopo, aprovações, arquitetura, segurança, testes e coorden
 
 ## Validação IFC de 21/12/2026
 
-O plugin passou a habilitar temporariamente propriedades comuns e quantitativos no template IFC da sessão. Os valores anteriores são restaurados e a transação é revertida. O piloto RES-001 R01 produziu 58 conjuntos de propriedades e 16 de quantitativos na V01, e 50 e 13 na V02. O teste de regressão confirmou os vínculos com paredes. A inspeção em visualizador independente e a validação geométrica permanecem pendentes. O plugin foi registrado como padrão apenas no perfil local do Revit 2026.
+O plugin passou a habilitar temporariamente propriedades comuns e quantitativos no template IFC da sessão. Os valores anteriores são restaurados e a transação é revertida. O piloto RES-001 R01 produziu 58 conjuntos de propriedades e 16 de quantitativos na V01, e 50 e 13 na V02. O teste de regressão confirmou os vínculos com paredes. A inspeção visual no BonsaiViewer confirmou a presença da cobertura na V01 e das paredes internas na V02. A comparação dimensional independente permanece pendente. O plugin foi registrado como padrão apenas no perfil local do Revit 2026.
 
 ## Modelo de origem e ferramentas
 
@@ -58,7 +58,7 @@ Referências da Autodesk [níveis](https://help.autodesk.com/cloudhelp/2026/ENU/
 | VIS-005 | Opcional. Usar script Python reproduzível para importar a geometria validada, organizar coleções, mapear materiais PBR, configurar luz e câmeras e renderizar com Cycles ou Eevee conforme versão e hardware. Usar recursos licenciados e preservar a geometria técnica. Gerar `.blend`, imagens e MP4 quando aprovado. Registrar parâmetros e versões. |
 | VIS-006 | Entregar catálogo, imagens, código e scripts, configurações, evidências de validação e instruções de reprodução nos diretórios do projeto. Comparar o resultado com a referência visual e apresentar limitações antes de solicitar integração ao fluxo principal. |
 
-VIS-001 foi aprovado na conversa. Em VIS-002, a cópia de trabalho RES-001-V01-V02.rvt recebeu V01 axonométrica com cobertura e V02 superior com cobertura oculta. A V02 foi conferida visualmente com mobiliário. O DWG aprovado indica 520 como 5,20 m. O avanço lateral simétrico e as dimensões de mobiliário são premissas visuais provisórias. O DWG e o template foram preservados. VIS-003 foi integrada ao repositório com validação funcional e visual no Revit. A implementação VIS-004.B está preparada. A exportação e a validação no Revit seguem pendentes.
+VIS-001 foi aprovado na conversa. Em VIS-002, a cópia de trabalho RES-001-V01-V02.rvt recebeu V01 axonométrica com cobertura e V02 superior com cobertura oculta. A V02 foi conferida visualmente com mobiliário. O DWG aprovado indica 520 como 5,20 m. O avanço lateral simétrico e as dimensões de mobiliário são premissas visuais provisórias. O DWG e o template foram preservados. VIS-003 foi integrada ao repositório com validação funcional e visual no Revit. A implementação VIS-004.B foi validada no Revit e integrada à main pelo PR 18.
 
 ## Critérios de aceitação
 
@@ -91,7 +91,7 @@ Informe o código do projeto e a revisão. Selecione uma pasta existente e confi
 
 Para cada vista, o comando solicita PNG e/ou IFC4 Reference View conforme a configuração. Os nomes incluem projeto, revisão e identificador da vista. O manifesto registra orientação, escala da vista, unidades de exibição, dimensões reais das imagens e hashes. O relatório resume os arquivos e as limitações.
 
-O PNG não garante escala métrica. O IFC usa o filtro da vista e uma transação temporária revertida. A câmera e os materiais podem sofrer perdas. O comando não salva nem sincroniza o RVT. A exportação do piloto foi verificada em VIS-004.C. A normalização posterior do PNG foi testada localmente e aguarda validação completa pelo plugin no Revit.
+O PNG não garante escala métrica. O IFC usa o filtro da vista e uma transação temporária revertida. A câmera e os materiais podem sofrer perdas. O comando não salva nem sincroniza o RVT. A exportação do piloto foi verificada em VIS-004.C. A normalização do PNG foi validada pelo plugin no Revit.
 
 ### Conferência no piloto
 
@@ -99,7 +99,7 @@ Abra uma cópia descartável autorizada e confirme a existência das vistas gere
 
 Confira as imagens quanto ao enquadramento, à cobertura e ao mobiliário. Abra os IFCs em um visualizador autorizado e compare elementos, unidades, coordenadas e uma medida de referência identificada no modelo. A cota 520 do DWG aprovado corresponde a 5,20 m. Confirme os mesmos pontos no modelo antes de usar essa medida na comparação.
 
-Registre diferenças de geometria, materiais e propriedades. A reversão do IFC foi executada no piloto. A inspeção em visualizador IFC independente permanece pendente.
+Registre diferenças de geometria, materiais e propriedades. A reversão do IFC foi executada no piloto. A inspeção visual das cópias IFC foi realizada no BonsaiViewer.
 
 A implementação utiliza [ImageExportOptions](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API-MainReference/files/html/c2e823a1-6eb0-2bf3-f07b-ed46d8f7b70a.htm), [IFCExportOptions.FilterViewId](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API-MainReference/files/html/927884ac-60b2-fe93-faac-8212d26ebd6a.htm) e [Document.Export para IFC](https://help.autodesk.com/cloudhelp/2026/ENU/Revit-API-MainReference/files/html/7efa4eb3-8d94-b8e7-f608-3dbae751331d.htm).
 
@@ -111,6 +111,6 @@ A exportação PNG inspeciona os pixels e normaliza imagens deslocadas quando o 
 
 A compilação Release e 86 testes locais passaram. Em 21/12/2026, a exportação completa pelo plugin no Revit 2026.5 foi executada em uma cópia descartável. A V01 exibiu cobertura e a V02 apresentou a planta centralizada com mobiliário e cobertura oculta. Os quatro arquivos corresponderam aos hashes e tamanhos do manifesto.
 
-A inspeção textual dos IFCs confirmou IFC4, comprimentos em milímetros, perfil de referência de 5200 mm, seis paredes e sete móveis em cada arquivo. A cobertura consta apenas na V01. A conferência em visualizador IFC independente permanece pendente. O Revit foi fechado sem salvar o RVT e o registro temporário foi removido.
+A inspeção textual dos IFCs confirmou IFC4, comprimentos em milímetros, perfil de referência de 5200 mm, seis paredes e sete móveis em cada arquivo. A cobertura consta apenas na V01. No BonsaiViewer, a V01 exibiu a cobertura e a V02 exibiu as paredes internas com a cobertura oculta. A seleção de uma parede em cada cópia mostrou atributos e propriedades IFC. As cópias mantiveram seus hashes SHA-256. A inspeção não incluiu medição dimensional independente. O Revit foi fechado sem salvar o RVT e o registro temporário foi removido.
 
 O relatório local está em `sandbox/VIS-004-validacao-20261221T105354Z-4793f4fc/validacao-final.md`, relativo a `D:\Engineering-BIM`. O IA Memory mantém EBIM-ERR-0005, EBIM-LES-0005 e EBIM-REG-0005.

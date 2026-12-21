@@ -2,17 +2,16 @@
 
 ## Estado atual em 21/12/2026
 
-- VIS-003 está integrada à main. VIS-004 está na branch `feature/vis-004-export`, com o [PR 18](https://github.com/Krsoliveira/Engineering-BIM/pull/18) aberto.
+- VIS-003 e VIS-004 estão integradas à main. O [PR 18](https://github.com/Krsoliveira/Engineering-BIM/pull/18) foi integrado no commit `978ee30`.
 - No piloto RES-001 R01, o plugin exportou V01 e V02 para PNG e IFC4RV. A configuração temporária do template IFC incluiu propriedades e quantitativos associados às paredes. A V01 apresentou 58 conjuntos de propriedades e 16 de quantitativos. A V02 apresentou 50 e 13.
 - O build Release passou sem avisos e os 102 testes passaram com o IFC do piloto informado. Sem esse arquivo, a regressão de IFC real é ignorada. Os dois runs de CI do commit aa814aa passaram e geraram o SBOM portátil.
 - A versão validada foi registrada como padrão no perfil local do Revit 2026 em `artifacts/releases/revit/vis-004-ifc-aa814aa`. O manifesto anterior e o recibo de instalação estão preservados nessa pasta. O registro foi conferido por XML e hashes. Não houve nova abertura do Revit após o registro.
 - O IA Memory contém 69 entradas. O protocolo sintético EBIM-REG-0004 passou e o erro histórico EBIM-ERR-0004 permanece em investigação. O validador de integridade continua pausado.
-- A inspeção em visualizador IFC independente, a conferência geométrica e a validação dos valores para orçamento permanecem pendentes. V03 a V08 e níveis seguem planejados por projeto.
+- As cópias IFC foram abertas no BonsaiViewer. A V01 exibiu a cobertura e a V02 mostrou as paredes internas com a cobertura oculta. Uma parede em cada arquivo exibiu atributos e propriedades. A comparação dimensional independente e a validação dos valores para orçamento permanecem pendentes. V03 a V08 e níveis seguem planejados por projeto.
 
 ## Próximas decisões
 
-- Revisar o [PR 18](https://github.com/Krsoliveira/Engineering-BIM/pull/18) e autorizar a integração à main.
-- Autorizar a verificação em visualizador IFC independente e a comparação de medidas do piloto.
+- Planejar a comparação de medidas do piloto com pontos de referência identificados no modelo e no DWG.
 - Decidir a retomada do validador da memória, a validação do agente de documentação e os cenários adicionais do Model Inspector.
 - Planejar os níveis e as próximas vistas com as cotas aprovadas de cada projeto. Alterações no RVT exigem autorização específica.
 

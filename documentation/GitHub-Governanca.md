@@ -2,7 +2,7 @@
 
 ## Estado em 21/12/2026
 
-O [repositório privado](https://github.com/Krsoliveira/Engineering-BIM) usa a main como destino de integração. A branch `feature/vis-004-export` contém o [PR 18](https://github.com/Krsoliveira/Engineering-BIM/pull/18). Os dois runs de CI do commit aa814aa passaram. A integração à main permanece sujeita a revisão e autorização.
+O [repositório privado](https://github.com/Krsoliveira/Engineering-BIM) usa a main como destino de integração. O [PR 18](https://github.com/Krsoliveira/Engineering-BIM/pull/18) foi integrado no commit `978ee30` após a aprovação do CI do commit `aa814aa`. A continuidade segue em PR próprio.
 
 ## Fluxo de revisão e versionamento
 
