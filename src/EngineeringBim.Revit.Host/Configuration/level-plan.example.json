@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "levels": [
+    {
+      "name": "Nível 1 – Térreo",
+      "projectElevationMillimeters": 0,
+      "createFloorPlan": true
+    },
+    {
+      "name": "Nível 2 – Pavimento superior",
+      "projectElevationMillimeters": 3000,
+      "createFloorPlan": true
+    }
+  ]
+}

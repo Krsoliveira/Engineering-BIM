@@ -38,6 +38,17 @@ internal static class RibbonBuilder
             });
         }
 
+        const string previewId = "EngineeringBim.PreviewLevelPlan";
+        if (!diagnostic.GetItems().Any(item => item.Name == previewId))
+        {
+            var command = typeof(PreviewLevelPlanCommand);
+            diagnostic.AddItem(new PushButtonData(previewId, "Prévia de níveis",
+                command.Assembly.Location, command.FullName!)
+            {
+                ToolTip = "Compare uma proposta JSON com os níveis do projeto em modo somente leitura."
+            });
+        }
+
         var visual = app.GetRibbonPanels(tab).FirstOrDefault(p => p.Name == "Visualização")
             ?? app.CreateRibbonPanel(tab, "Visualização");
         const string visualId = "EngineeringBim.GenerateVisualViews";
