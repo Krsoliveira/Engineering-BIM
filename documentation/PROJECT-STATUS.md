@@ -4,9 +4,9 @@
 
 - VIS-002 / RES-001 — O RVT de trabalho contém V01 axonométrica com cobertura e V02 superior com cobertura oculta. A V02 foi conferida visualmente com cama, sofá, mesa, duas cadeiras, escrivaninha e cadeira de escritório. O arquivo foi salvo em sandbox/models/RES-001-V01-V02.rvt.
 - O DWG aprovado e o template foram preservados e seus hashes conferidos. A cota 520 corresponde a 5,20 m. O avanço lateral simétrico e medidas de mobiliário e outros detalhes foram adotados como premissas visuais conforme autorização. O piloto não constitui projeto executivo.
-- VIS-003 a VIS-006 permanecem pendentes. V03 a V08 seguem em planejamento. Não houve automação nova do Revit nesta consolidação.
+- VIS-003 integrada à main com 44 testes portáteis aprovados no CI e validação funcional e visual local. VIS-004.C exportou PNG e IFC no piloto e validou a V02 centralizada pelo plugin no Revit. A inspeção IFC em visualizador independente segue pendente. V03 a V08 e a configuração de níveis seguem em planejamento.
 - O IA Memory contém registros do piloto em DRAFT. O validador continua pausado e as regressões anteriores continuam planejadas. O agente local de documentação está definido em .codex/agents/documentation.toml. Sua descoberta no cliente ainda precisa ser confirmada quando uma sessão autorizada o carregar.
-- O [repositório privado no GitHub](https://github.com/Krsoliveira/Engineering-BIM) está criado e vinculado ao Git local. Foram criadas dez labels específicas, três milestones e quatorze issues. O histórico Git registra a versão inicial após o envio autorizado. Os 26 testes portáteis passaram localmente em Release. A execução do workflow no GitHub e a primeira release ainda requerem validação.
+- O [repositório privado no GitHub](https://github.com/Krsoliveira/Engineering-BIM) tem a main protegida. O CI aprovou 44 testes portáteis após a VIS-003 e gerou o SBOM portátil. A primeira release formal permanece pendente.
 
 ## Histórico anterior à consolidação do piloto
 

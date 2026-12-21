@@ -4,5 +4,6 @@
     <ProjectReference Include="../EngineeringBim.Application/EngineeringBim.Application.csproj" />
     <ProjectReference Include="../EngineeringBim.Revit/EngineeringBim.Revit.csproj" />
     <None Update="Configuration/visualization-views.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" TargetPath="visualization-views.json" />
+    <None Update="Configuration/visualization-exports.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" TargetPath="visualization-exports.json" />
   </ItemGroup>
 </Project>

@@ -39,5 +39,15 @@ internal static class RibbonBuilder
                 ToolTip = "Crie ou atualize as vistas 3D gerenciadas V01 e V02."
             });
         }
+        const string exportId = "EngineeringBim.ExportVisualViews";
+        if (!visual.GetItems().Any(item => item.Name == exportId))
+        {
+            var command = typeof(ExportVisualViewsCommand);
+            visual.AddItem(new PushButtonData(exportId, "Exportar V01 / V02",
+                command.Assembly.Location, command.FullName!)
+            {
+                ToolTip = "Prepare a exportação das vistas gerenciadas para PNG e IFC."
+            });
+        }
     }
 }
