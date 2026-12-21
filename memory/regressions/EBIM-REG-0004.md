@@ -6,16 +6,18 @@
 {
   "stage": "FND-007 / FND-009 / FND-010 / MEM-003",
   "category": "acesso a arquivos",
-  "context": "Protocolo manual com arquivo sintético bloqueado",
+  "context": "Protocolo Windows com arquivo sintético bloqueado",
   "createdOn": "2026-12-20",
-  "updatedOn": "2026-12-20",
+  "updatedOn": "2026-12-21",
   "validity": "DRAFT",
   "tags": [
     "arquivo",
     "sha256",
     "regressao"
   ],
-  "evidence": [],
+  "evidence": [
+    "../scripts/Test-FileSharing.ps1"
+  ],
   "relatedDecisions": [],
   "relatedRecords": [],
   "relatedErrors": [
@@ -28,23 +30,23 @@
   "id": "EBIM-REG-0004",
   "type": "regression",
   "path": "regressions/EBIM-REG-0004.md",
-  "status": "PLANNED",
+  "status": "PASSED",
   "title": "Relatar bloqueio de leitura sem forçar o acesso ao arquivo",
-  "mode": "MANUAL",
-  "testRef": "Protocolo EBIM-REG-0004"
+  "mode": "AUTOMATED",
+  "testRef": "scripts/Test-FileSharing.ps1"
 }
 ```
 
 ## Caso reproduzível
 
-Usar um arquivo sintético descartável em diretório autorizado. Manter um handle exclusivo de escrita aberto. Tentar calcular SHA-256 em uma segunda abertura e registrar a falha de compartilhamento.
+Execute [Test-FileSharing.ps1](../../scripts/Test-FileSharing.ps1) em PowerShell 7 no Windows, com um diretório temporário existente no disco D. O script cria um arquivo sintético exclusivo, tenta lê-lo durante o bloqueio e calcula o SHA-256 após liberar o handle.
 
-Depois, fechar o handle do arquivo sintético e repetir a leitura. A segunda tentativa deve produzir o hash esperado. A rotina que relata evidências deve informar a primeira limitação sem encerrar processos ou alterar o arquivo original.
+O teste exige uma violação de compartilhamento e o hash esperado após a liberação. O arquivo sintético é removido ao terminar. O protocolo não altera modelos ou encerra processos.
 
-## Evidência e limites
+## Evidência
 
-A falha observada no RVT não foi reproduzida de forma controlada. O protocolo é manual porque o comportamento depende do compartilhamento do sistema de arquivos. A execução depende de autorização. Limpar apenas o arquivo sintético criado para o teste.
+Em 21/12/2026, a execução retornou PASSED, erro de compartilhamento 80070020 e SHA-256 725122652B5B514767149513F34E24126BEEDB052DE4E727A3980F7844D74ADA após a liberação.
 
-## Revisão
+## Limites
 
-PLANNED. Registrar ambiente, resultado e vínculo com EBIM-ERR-0004 e EBIM-LES-0004 após execução autorizada.
+O teste confirma o comportamento de compartilhamento no Windows usado nesta execução. O processo que bloqueou o RVT histórico continua sem identificação.

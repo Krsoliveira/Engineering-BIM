@@ -2,7 +2,22 @@
 
 [Estado atual](PROJECT-STATUS.md) · [Visão geral](PROJECT-OVERVIEW.md) · [Histórico](CHANGELOG.md)
 
-## Sequência aprovada em vigor em 18/12/2026
+## Situação em 21/12/2026
+
+| Trabalho | Estado atual | Próxima ação |
+|---|---|---|
+| [VIS-004 / #9](https://github.com/Krsoliveira/Engineering-BIM/issues/9) | PNG e IFC4RV validados no piloto e integrados pelo PR 18. Inspeção visual no BonsaiViewer concluída | Comparar medidas com referências identificadas e avaliar critérios restantes da issue |
+| [Níveis / #17](https://github.com/Krsoliveira/Engineering-BIM/issues/17) | Planejado | Inventariar níveis e cotas aprovadas de cada projeto antes de alterar modelos |
+| [RES-001 / #10](https://github.com/Krsoliveira/Engineering-BIM/issues/10) | V01 e V02 disponíveis como estudo visual | Priorizar V03 a V08 e confirmar medidas |
+| [MEM-004 / #4](https://github.com/Krsoliveira/Engineering-BIM/issues/4) e [#5](https://github.com/Krsoliveira/Engineering-BIM/issues/5) | Validador pausado. Encerramento indevido ainda precisa de validação entre registros | Solicitar decisão sobre retomada |
+| [Arquivos bloqueados / #14](https://github.com/Krsoliveira/Engineering-BIM/issues/14) | Protocolo sintético aprovado | Manter a causa do bloqueio histórico em investigação |
+| [Governança / #1, #7 e #13](GitHub-Governanca.md) | Continuidade e ADRs revisados localmente | Revisar o PR de continuidade e avaliar os critérios das issues |
+| [Agente de documentação / #2](https://github.com/Krsoliveira/Engineering-BIM/issues/2) | Configuração local existente | Validar descoberta no cliente com autorização específica |
+| [Codex CLI / #6](https://github.com/Krsoliveira/Engineering-BIM/issues/6) | Reprodução histórica inconclusiva | Autorizar nova sessão controlada se a investigação continuar |
+| [Model Inspector / #11](https://github.com/Krsoliveira/Engineering-BIM/issues/11) | Projeto vazio validado | Autorizar testes em famílias, documentos e cópias de modelos compartilhados |
+| [Primeira release / #12](https://github.com/Krsoliveira/Engineering-BIM/issues/12) | Pendente | Definir versão e revisar artefatos antes de autorizar publicação |
+
+## Sequência histórica aprovada em 18/12/2026
 
 A prioridade após a primeira integração é consolidar as instruções, os agentes e a aprendizagem. Cada etapa de alteração requer autorização de escopo. A numeração preserva as referências originais.
 
@@ -46,7 +61,7 @@ O IA Memory está disponível localmente. O agente de documentação foi definid
 | VIS-001 | Diagnóstico aprovado na conversa | Inventário e planejamento do piloto |
 | VIS-002 | Piloto produzido | V01 e V02 em RVT de trabalho, com conferência visual da V02 |
 | VIS-003 | Concluída | Vistas gerenciadas integradas, com 44 testes portáteis aprovados no CI e validação local no Revit |
-| VIS-004 | C validada no piloto | PNG e IFC exportados pelo plugin. Inspeção IFC em visualizador independente pendente |
+| VIS-004 | Exportação integrada à main | PNG e IFC exportados no piloto. V01 e V02 inspecionadas no BonsaiViewer. Comparação dimensional independente pendente |
 | [Níveis dos projetos](https://github.com/Krsoliveira/Engineering-BIM/issues/17) | Planejamento | Inventariar níveis e cotas, propor convenção por projeto e validar cortes e vistas 3D após aprovação |
 | VIS-005 | Opcional | Renderização com Blender mediante demanda |
 | VIS-006 | Pendente | Consolidar entregas, evidências e reprodução |

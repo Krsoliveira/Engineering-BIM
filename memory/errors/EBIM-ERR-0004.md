@@ -8,7 +8,7 @@
   "category": "acesso a arquivos",
   "context": "RVT de trabalho aberto durante a consolidação documental",
   "createdOn": "2026-12-20",
-  "updatedOn": "2026-12-20",
+  "updatedOn": "2026-12-21",
   "validity": "DRAFT",
   "tags": [
     "revit",
@@ -16,7 +16,8 @@
     "sha256"
   ],
   "evidence": [
-    "sessions/EBIM-SES-0018.md"
+    "sessions/EBIM-SES-0018.md",
+    "../scripts/Test-FileSharing.ps1"
   ],
   "relatedDecisions": [],
   "relatedRecords": [],
@@ -39,16 +40,12 @@
 
 ## Diagnóstico
 
-A leitura para SHA-256 do RVT de trabalho retornou uma mensagem de arquivo em uso por outro processo. O DWG e o template puderam ser lidos. O hash do RVT não foi obtido.
+A leitura para SHA-256 do RVT de trabalho retornou uma mensagem de arquivo em uso por outro processo durante a consolidação documental. O DWG e o template puderam ser lidos. A identidade do processo que manteve o bloqueio não foi comprovada.
 
-A tentativa ocorreu durante a consolidação documental com o RVT aberto. A mensagem confirma conflito de compartilhamento. A identidade do processo que manteve o bloqueio não foi comprovada.
+## Verificação controlada
 
-A consolidação preservou o arquivo e registrou sua existência e tamanho. Nenhum processo foi encerrado para liberar o acesso. A limitação permanece em investigação.
+Em 21/12/2026, o [protocolo sintético](../../scripts/Test-FileSharing.ps1) reproduziu a violação de compartilhamento no Windows. A leitura após liberar o handle produziu o hash esperado. Nenhum modelo foi alterado e nenhum processo foi encerrado.
 
 ## Encerramento
 
-A causa específica, a reprodução controlada e a verificação da prevenção ainda precisam de evidência. Manter a lição e a regressão vinculadas.
-
-## Revisão
-
-Evidência na etapa registrada em EBIM-SES-0018. Reavaliar em arquivo sintético autorizado.
+A regressão EBIM-REG-0004 passou para o cenário sintético. O erro histórico permanece em investigação porque o processo responsável pelo bloqueio original não foi identificado. A lição EBIM-LES-0004 permanece em revisão.

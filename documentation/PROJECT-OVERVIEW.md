@@ -16,7 +16,7 @@ O usuário tem formação em ADS e experiência com Java, Python e JavaScript. E
 | `.tools\dotnet` e `.cache` | SDK e dados temporários isolados por processo |
 | `sandbox` | Experimentos e modelos descartáveis autorizados |
 | `projects\RES-001-Ampliacao-Residencial` | Estrutura reservada ao estudo residencial. Preservar originais |
-| `artifacts\releases\revit\2026.5.1\EngineeringBim` | Distribuição local, separada da saída de compilação |
+| `artifacts\releases\revit\vis-004-ifc-aa814aa\EngineeringBim` | Distribuição local, separada da saída de compilação |
 
 Para desenvolvimento autorizado, ativar [Activate-EngineeringBIM.ps1](../scripts/Activate-EngineeringBIM.ps1) em PowerShell dedicado. O script redireciona APPDATA e LOCALAPPDATA para o D:. Em uma sessão de Revit autorizada, usar o perfil real do Windows fora desse terminal. Preservar configurações globais, Cursor, Claude Code e pyRevit.
 
@@ -37,6 +37,6 @@ O núcleo usa `net10.0`. Os dois projetos Autodesk usam `net10.0-windows`, x64 e
 
 ## Referências para manutenção
 
-- [ADRs 001–015](../governance/decisions/ADR-001-015.md) e [ADRs 016–025](../governance/decisions/ADR-016-025.md) registram decisões e o estágio de implementação na data de cada registro.
+- [Estado de implementação dos ADRs](Estado-ADRs.md) e [ADRs 001–015](../governance/decisions/ADR-001-015.md) e [ADRs 016–025](../governance/decisions/ADR-016-025.md) registram decisões e o estágio de implementação na data de cada registro.
 - [global.json](../global.json) seleciona SDK e Microsoft Testing Platform. [Directory.Build.props](../Directory.Build.props) define propriedades comuns. [Directory.Packages.props](../Directory.Packages.props) centraliza versões e [NuGet.Config](../NuGet.Config) define a fonte e o cache.
 - Os testes de Domain, Application e arquitetura são independentes da execução do Revit. A solução completa requer as bibliotecas Autodesk locais. Para engenharia, documentar unidades, hipóteses, limites, normas consultadas e revisão técnica antes de qualquer uso executivo.

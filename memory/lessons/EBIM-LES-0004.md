@@ -8,7 +8,7 @@
   "category": "acesso a arquivos",
   "context": "Arquivos BIM em uso por outro processo",
   "createdOn": "2026-12-20",
-  "updatedOn": "2026-12-20",
+  "updatedOn": "2026-12-21",
   "validity": "DRAFT",
   "tags": [
     "revit",
@@ -16,7 +16,8 @@
     "sha256"
   ],
   "evidence": [
-    "errors/EBIM-ERR-0004.md"
+    "errors/EBIM-ERR-0004.md",
+    "../scripts/Test-FileSharing.ps1"
   ],
   "relatedDecisions": [],
   "relatedRecords": [],
@@ -39,12 +40,10 @@
 
 Um arquivo BIM aberto pode impedir a leitura necessária ao cálculo do hash. A existência do arquivo não garante que todos os leitores consigam abri-lo.
 
-Antes de solicitar hash, conferir a disponibilidade de leitura. Se houver bloqueio, informar a limitação e preservar o arquivo. Solicitar uma cópia ou fechamento autorizado quando o hash for indispensável.
-
 ## Prevenção
 
-O protocolo EBIM-REG-0004 cobre a comunicação do bloqueio com um arquivo sintético. Evitar encerrar processos ou alterar permissões para contornar o conflito.
+Antes de calcular o hash, tentar abrir o arquivo para leitura. Informar conflitos de compartilhamento e preservar o arquivo. Solicitar uma cópia ou fechamento autorizado quando o hash for indispensável.
 
 ## Revisão
 
-Lição em rascunho ligada a EBIM-ERR-0004. A regressão permanece planejada.
+Em 21/12/2026, a regressão EBIM-REG-0004 reproduziu o bloqueio com arquivo sintético e confirmou o hash após a liberação. A origem do bloqueio do RVT histórico permanece desconhecida. A lição segue em DRAFT.

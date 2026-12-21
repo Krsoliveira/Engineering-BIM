@@ -12,7 +12,7 @@ Revisão FND-004.C.1 da matriz FND-003. Validação local do RevitApiProbe para 
 | UseWPF e UseWindowsForms | true em ambos |
 | Release sem parâmetros de compatibilidade | 0 erros e 0 avisos |
 
-O alvo net8.0-windows falhou com CS1705 nesta build. O suporte a Windows Forms resolveu os conflitos de referências observados com WPF sozinho. A validação cobre compilação e referências. O carregamento no Revit continua pendente.
+O alvo net8.0-windows falhou com CS1705 nesta build. O suporte a Windows Forms resolveu os conflitos de referências observados com WPF sozinho. A validação cobre compilação e referências. O carregamento e a exportação do piloto foram validados no Revit 2026.5.10.38. A versão validada foi registrada no perfil local. Outras builds exigem nova verificação.
 
 ## Reproduzir em um PowerShell dedicado
 
