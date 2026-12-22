@@ -60,6 +60,17 @@ internal static class RibbonBuilder
             });
         }
 
+        const string profileId = "EngineeringBim.InspectProjectProfile";
+        if (!diagnostic.GetItems().Any(item => item.Name == profileId))
+        {
+            var command = typeof(InspectProjectProfileCommand);
+            diagnostic.AddItem(new PushButtonData(profileId, "Perfil do projeto",
+                command.Assembly.Location, command.FullName!)
+            {
+                ToolTip = "Consulte e valide um perfil JSON do projeto."
+            });
+        }
+
         var visual = app.GetRibbonPanels(tab).FirstOrDefault(p => p.Name == "Visualização")
             ?? app.CreateRibbonPanel(tab, "Visualização");
         const string visualId = "EngineeringBim.GenerateVisualViews";
