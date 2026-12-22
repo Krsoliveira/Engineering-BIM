@@ -71,6 +71,17 @@ internal static class RibbonBuilder
             });
         }
 
+        const string municipalId = "EngineeringBim.InspectMunicipalProfile";
+        if (!diagnostic.GetItems().Any(item => item.Name == municipalId))
+        {
+            var command = typeof(InspectMunicipalProfileCommand);
+            diagnostic.AddItem(new PushButtonData(municipalId, "Regras municipais",
+                command.Assembly.Location, command.FullName!)
+            {
+                ToolTip = "Consulte fontes e dados de regras municipais do projeto."
+            });
+        }
+
         var visual = app.GetRibbonPanels(tab).FirstOrDefault(p => p.Name == "Visualização")
             ?? app.CreateRibbonPanel(tab, "Visualização");
         const string visualId = "EngineeringBim.GenerateVisualViews";

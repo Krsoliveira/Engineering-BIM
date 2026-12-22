@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "municipality": null,
+  "state": null,
+  "zone": null,
+  "revision": null,
+  "rules": [
+    {
+      "key": "recuo_frontal",
+      "value": null,
+      "unit": "m",
+      "sourceTitle": null,
+      "sourceUrl": null,
+      "provision": null,
+      "effectiveFrom": null,
+      "effectiveUntil": null,
+      "reviewDate": null
+    }
+  ]
+}
