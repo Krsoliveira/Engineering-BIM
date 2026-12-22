@@ -53,6 +53,12 @@ A issue 21 introduz leitura e validação de perfil JSON por projeto em modo som
 
 O perfil é selecionado como arquivo e não fica automaticamente vinculado ao RVT. Em 22/12/2026, o comando também foi validado em uma cópia do RES-001 com perfil de ampliação R01. O diálogo apresentou zero erros e um aviso para a cota simulada de 3.000 mm como provisória. A cópia foi fechada sem salvar, com hashes da origem e do manifesto conferidos. A execução permaneceu limitada à consulta do arquivo JSON.
 
+## Consulta municipal em validação
+
+A issue 22 introduz um perfil JSON externo para registrar localidade, zona, revisão, fonte, dispositivo, valores, unidades e datas informadas. A consulta destaca lacunas e solicita conferência humana de fonte, vigência e aplicabilidade. Nenhuma regra real foi adotada nesta etapa. A consulta não verifica o conteúdo das fontes nem identifica automaticamente quais regras são necessárias.
+
+Em 22/12/2026, o comando foi validado no Revit 2026.5 usando uma cópia do modelo de obra nova e um perfil fictício incompleto. A interface apresentou seis avisos. A cópia foi fechada sem salvar e os hashes da origem e do manifesto conferiram. A validação de uma localidade real permanece pendente.
+
 ## Revisão
 
 Planejamento documental em 21/12/2026. A aplicação a cada projeto permanece sujeita à definição das cotas e à aprovação específica.
