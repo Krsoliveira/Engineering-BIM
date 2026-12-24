@@ -2438,7 +2438,7 @@
       "category": "exportação IFC",
       "context": "Revit 2026.5.10.38, exportação IFC4RV das vistas gerenciadas do piloto",
       "createdOn": "2026-12-21",
-      "updatedOn": "2026-12-21",
+      "updatedOn": "2026-12-24",
       "validity": "DRAFT",
       "tags": [
         "revit",
@@ -2449,10 +2449,38 @@
       ],
       "evidence": [
         "../src/EngineeringBim.Revit/VisualExports/RevitVisualExportService.cs",
-        "../tests/EngineeringBim.Application.Tests/IfcExportRegressionTests.cs"
+        "../tests/EngineeringBim.Application.Tests/IfcExportRegressionTests.cs",
+        "../../sandbox/IFC-dimensional-20261223-183806/conferencia-dimensional.md",
+        "../../sandbox/IFC-dimensional-20261223-183806/resultado-dimensional.json",
+        "../../sandbox/IFC-paredes-vaos-20261223-185235/conferencia-paredes-vaos.md",
+        "../../sandbox/IFC-paredes-vaos-20261223-185235/resultado-validacao.json",
+        "../../sandbox/IFC-paredes-vaos-20261223-185235/auditoria-geometrica.json",
+        "../../sandbox/DWG-IFC-referencia-20261223-193601/conferencia-referencia.md",
+        "../../sandbox/DWG-IFC-referencia-20261223-193601/comparacao-dwg-ifc.json",
+        "../../sandbox/RES001-correcao-20261223-195806/resultado-e-proposta.md",
+        "../../sandbox/RES001-correcao-20261223-195806/comparacao-dwg-ifc.json",
+        "../../sandbox/RES001-alturas-20261224-055931/resultado-validacao.md",
+        "../../sandbox/RES001-alturas-20261224-055931/auditoria-geometrica.json",
+        "../../sandbox/RES001-alturas-20261224-055931/regressao-quantitativos-cobertura.json",
+        "../../sandbox/IFC-cobertura-20261224-062417/resultado-validacao.md",
+        "../../sandbox/IFC-cobertura-20261224-062417/validacao-final.json",
+        "../../sandbox/IFC-cobertura-20261224-062417/regressao-quantitativos-cobertura.json"
       ],
       "relatedDecisions": [],
-      "relatedRecords": [],
+      "relatedRecords": [
+        "EBIM-ERR-0011",
+        "EBIM-LES-0011",
+        "EBIM-REG-0011",
+        "EBIM-ERR-0012",
+        "EBIM-LES-0012",
+        "EBIM-REG-0012",
+        "EBIM-ERR-0013",
+        "EBIM-LES-0013",
+        "EBIM-REG-0013",
+        "EBIM-ERR-0014",
+        "EBIM-LES-0014",
+        "EBIM-REG-0014"
+      ],
       "relatedErrors": [
         "EBIM-ERR-0006"
       ],
@@ -2656,6 +2684,451 @@
       "relatedRegressions": [],
       "mode": "MANUAL",
       "testRef": "memory/regressions/EBIM-REG-0010.md"
+    },
+    {
+      "id": "EBIM-ERR-0011",
+      "type": "error",
+      "path": "errors/EBIM-ERR-0011.md",
+      "status": "INVESTIGATING",
+      "title": "Parâmetro Comments ausente em Opening no script de correção",
+      "stage": "VIS-004 / correção do RES-001",
+      "category": "integração Revit",
+      "context": "Revit 26.5.10.38, pyRevit IronPython 2.7.12, nova cópia no disco D",
+      "createdOn": "2026-12-23",
+      "updatedOn": "2026-12-23",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "opening",
+        "parametros",
+        "rastreabilidade"
+      ],
+      "evidence": [
+        "../../sandbox/RES001-correcao-20261223-195806/resultado-e-proposta.md",
+        "../../sandbox/RES001-correcao-20261223-195806/regressao-opening.json"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-OBS-0011"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [
+        "EBIM-LES-0011"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0011"
+      ],
+      "severity": "LOW",
+      "nonObvious": true
+    },
+    {
+      "id": "EBIM-LES-0011",
+      "type": "lesson",
+      "path": "lessons/EBIM-LES-0011.md",
+      "status": "DRAFT",
+      "title": "Verificar parâmetros opcionais e manter rastreabilidade externa dos recortes",
+      "stage": "VIS-004 / correção do RES-001",
+      "category": "integração Revit",
+      "context": "Revit 26.5.10.38, pyRevit IronPython 2.7.12, nova cópia no disco D",
+      "createdOn": "2026-12-23",
+      "updatedOn": "2026-12-23",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "opening",
+        "parametros",
+        "rastreabilidade"
+      ],
+      "evidence": [
+        "../../sandbox/RES001-correcao-20261223-195806/resultado-e-proposta.md",
+        "../../sandbox/RES001-correcao-20261223-195806/regressao-opening.json"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-OBS-0011"
+      ],
+      "relatedErrors": [
+        "EBIM-ERR-0011"
+      ],
+      "relatedLessons": [],
+      "relatedRegressions": [
+        "EBIM-REG-0011"
+      ]
+    },
+    {
+      "id": "EBIM-REG-0011",
+      "type": "regression",
+      "path": "regressions/EBIM-REG-0011.md",
+      "status": "PASSED",
+      "title": "Verificar ausência de Comments e mapeamento externo dos seis Opening",
+      "stage": "VIS-004 / correção do RES-001",
+      "category": "integração Revit",
+      "context": "Revit 26.5.10.38, pyRevit IronPython 2.7.12, nova cópia no disco D",
+      "createdOn": "2026-12-23",
+      "updatedOn": "2026-12-23",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "opening",
+        "parametros",
+        "rastreabilidade"
+      ],
+      "evidence": [
+        "../../sandbox/RES001-correcao-20261223-195806/resultado-e-proposta.md",
+        "../../sandbox/RES001-correcao-20261223-195806/regressao-opening.json"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-OBS-0011"
+      ],
+      "relatedErrors": [
+        "EBIM-ERR-0011"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0011"
+      ],
+      "relatedRegressions": [],
+      "mode": "AUTOMATED",
+      "testRef": "../../sandbox/RES001-correcao-20261223-195806/regressao-opening.py"
+    },
+    {
+      "id": "EBIM-ERR-0012",
+      "type": "error",
+      "path": "errors/EBIM-ERR-0012.md",
+      "status": "INVESTIGATING",
+      "title": "Falha de serialização de nomes localizados no inventário IronPython",
+      "stage": "VIS-004 / correção do RES-001",
+      "category": "diagnóstico de interoperabilidade",
+      "context": "Revit 26.5.10.38, pyRevit IronPython 2.7.12, nova cópia no disco D",
+      "createdOn": "2026-12-23",
+      "updatedOn": "2026-12-23",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "ironpython",
+        "serializacao",
+        "codificacao"
+      ],
+      "evidence": [
+        "../../sandbox/RES001-correcao-20261223-195806/falha-serializacao-inventario.json",
+        "../../sandbox/RES001-correcao-20261223-195806/resultado-e-proposta.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-OBS-0011"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [
+        "EBIM-LES-0012"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0012"
+      ],
+      "severity": "LOW",
+      "nonObvious": true
+    },
+    {
+      "id": "EBIM-LES-0012",
+      "type": "lesson",
+      "path": "lessons/EBIM-LES-0012.md",
+      "status": "DRAFT",
+      "title": "Validar tipos e codificação antes de serializar dados localizados",
+      "stage": "VIS-004 / correção do RES-001",
+      "category": "diagnóstico de interoperabilidade",
+      "context": "Revit 26.5.10.38, pyRevit IronPython 2.7.12, nova cópia no disco D",
+      "createdOn": "2026-12-23",
+      "updatedOn": "2026-12-23",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "ironpython",
+        "serializacao",
+        "codificacao"
+      ],
+      "evidence": [
+        "../../sandbox/RES001-correcao-20261223-195806/falha-serializacao-inventario.json",
+        "../../sandbox/RES001-correcao-20261223-195806/resultado-e-proposta.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-OBS-0011"
+      ],
+      "relatedErrors": [
+        "EBIM-ERR-0012"
+      ],
+      "relatedLessons": [],
+      "relatedRegressions": [
+        "EBIM-REG-0012"
+      ]
+    },
+    {
+      "id": "EBIM-REG-0012",
+      "type": "regression",
+      "path": "regressions/EBIM-REG-0012.md",
+      "status": "PLANNED",
+      "title": "Protocolo de diagnóstico da serialização localizada no inventário",
+      "stage": "VIS-004 / correção do RES-001",
+      "category": "diagnóstico de interoperabilidade",
+      "context": "Revit 26.5.10.38, pyRevit IronPython 2.7.12, nova cópia no disco D",
+      "createdOn": "2026-12-23",
+      "updatedOn": "2026-12-23",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "ironpython",
+        "serializacao",
+        "codificacao"
+      ],
+      "evidence": [
+        "../../sandbox/RES001-correcao-20261223-195806/falha-serializacao-inventario.json",
+        "../../sandbox/RES001-correcao-20261223-195806/resultado-e-proposta.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-OBS-0011"
+      ],
+      "relatedErrors": [
+        "EBIM-ERR-0012"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0012"
+      ],
+      "relatedRegressions": [],
+      "mode": "MANUAL",
+      "testRef": "memory/regressions/EBIM-REG-0012.md"
+    },
+    {
+      "id": "EBIM-ERR-0013",
+      "type": "error",
+      "path": "errors/EBIM-ERR-0013.md",
+      "status": "VALIDATED",
+      "title": "Quantitativos das partes da cobertura divergem da geometria IFC",
+      "stage": "VIS-004 / composição vertical RES-001",
+      "category": "quantitativos IFC de cobertura",
+      "context": "Revit 26.5.10.38; IFC4RV do plugin instalado; composição visual em cópia no D",
+      "createdOn": "2026-12-24",
+      "updatedOn": "2026-12-24",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "ifc",
+        "cobertura",
+        "quantitativos",
+        "geometria"
+      ],
+      "evidence": [
+        "../../sandbox/RES001-alturas-20261224-055931/resultado-validacao.md",
+        "../../sandbox/RES001-alturas-20261224-055931/auditoria-geometrica.json",
+        "../../sandbox/RES001-alturas-20261224-055931/regressao-quantitativos-cobertura.json",
+        "../../sandbox/IFC-cobertura-20261224-062417/resultado-validacao.md",
+        "../../sandbox/IFC-cobertura-20261224-062417/validacao-final.json",
+        "../../sandbox/IFC-cobertura-20261224-062417/regressao-quantitativos-cobertura.json"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-OBS-0011"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [
+        "EBIM-LES-0013"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0013"
+      ],
+      "severity": "MEDIUM",
+      "nonObvious": true
+    },
+    {
+      "id": "EBIM-LES-0013",
+      "type": "lesson",
+      "path": "lessons/EBIM-LES-0013.md",
+      "status": "DRAFT",
+      "title": "Comparar Qto de componentes e conjuntos com geometria independente",
+      "stage": "VIS-004 / composição vertical RES-001",
+      "category": "quantitativos IFC de cobertura",
+      "context": "Revit 26.5.10.38; IFC4RV do plugin instalado; composição visual em cópia no D",
+      "createdOn": "2026-12-24",
+      "updatedOn": "2026-12-24",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "ifc",
+        "cobertura",
+        "quantitativos",
+        "geometria"
+      ],
+      "evidence": [
+        "../../sandbox/RES001-alturas-20261224-055931/resultado-validacao.md",
+        "../../sandbox/RES001-alturas-20261224-055931/auditoria-geometrica.json",
+        "../../sandbox/RES001-alturas-20261224-055931/regressao-quantitativos-cobertura.json",
+        "../../sandbox/IFC-cobertura-20261224-062417/resultado-validacao.md",
+        "../../sandbox/IFC-cobertura-20261224-062417/validacao-final.json",
+        "../../sandbox/IFC-cobertura-20261224-062417/regressao-quantitativos-cobertura.json"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-OBS-0011"
+      ],
+      "relatedErrors": [
+        "EBIM-ERR-0013"
+      ],
+      "relatedLessons": [],
+      "relatedRegressions": [
+        "EBIM-REG-0013"
+      ]
+    },
+    {
+      "id": "EBIM-REG-0013",
+      "type": "regression",
+      "path": "regressions/EBIM-REG-0013.md",
+      "status": "PASSED",
+      "title": "Comparar volume geométrico das águas com NetVolume e GrossVolume IFC",
+      "stage": "VIS-004 / composição vertical RES-001",
+      "category": "quantitativos IFC de cobertura",
+      "context": "Revit 26.5.10.38; IFC4RV do plugin instalado; composição visual em cópia no D",
+      "createdOn": "2026-12-24",
+      "updatedOn": "2026-12-24",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "ifc",
+        "cobertura",
+        "quantitativos",
+        "geometria"
+      ],
+      "evidence": [
+        "../../sandbox/RES001-alturas-20261224-055931/resultado-validacao.md",
+        "../../sandbox/RES001-alturas-20261224-055931/auditoria-geometrica.json",
+        "../../sandbox/RES001-alturas-20261224-055931/regressao-quantitativos-cobertura.json",
+        "../../sandbox/IFC-cobertura-20261224-062417/resultado-validacao.md",
+        "../../sandbox/IFC-cobertura-20261224-062417/validacao-final.json",
+        "../../sandbox/IFC-cobertura-20261224-062417/regressao-quantitativos-cobertura.json"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-OBS-0011"
+      ],
+      "relatedErrors": [
+        "EBIM-ERR-0013"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0013"
+      ],
+      "relatedRegressions": [],
+      "mode": "AUTOMATED",
+      "testRef": "tests/EngineeringBim.Application.Tests/IfcRoofQuantityCorrectionTests.cs"
+    },
+    {
+      "id": "EBIM-ERR-0014",
+      "type": "error",
+      "path": "errors/EBIM-ERR-0014.md",
+      "status": "FIXED",
+      "title": "Teste de abertura IFC depende de quebra de linha LF",
+      "stage": "VIS-004 / publicação da correção IFC",
+      "category": "portabilidade dos testes",
+      "context": "GitHub Actions Windows, checkout CRLF; teste local anteriormente em LF",
+      "createdOn": "2026-12-24",
+      "updatedOn": "2026-12-24",
+      "validity": "DRAFT",
+      "tags": [
+        "ci",
+        "xunit",
+        "crlf",
+        "lf",
+        "regressao"
+      ],
+      "evidence": [
+        "../../sandbox/IFC-publicacao-20261224-064631/ci-falha-line-endings.json",
+        "../../sandbox/IFC-publicacao-20261224-064631/Application-tests-LF-CRLF.xml",
+        "../tests/EngineeringBim.Application.Tests/IfcRoofQuantityCorrectionTests.cs"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-OBS-0011"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [
+        "EBIM-LES-0014"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0014"
+      ],
+      "severity": "LOW",
+      "nonObvious": true
+    },
+    {
+      "id": "EBIM-LES-0014",
+      "type": "lesson",
+      "path": "lessons/EBIM-LES-0014.md",
+      "status": "DRAFT",
+      "title": "Preparar fixtures por marcadores estáveis e verificar a inserção",
+      "stage": "VIS-004 / publicação da correção IFC",
+      "category": "portabilidade dos testes",
+      "context": "GitHub Actions Windows, checkout CRLF; teste local anteriormente em LF",
+      "createdOn": "2026-12-24",
+      "updatedOn": "2026-12-24",
+      "validity": "DRAFT",
+      "tags": [
+        "ci",
+        "xunit",
+        "crlf",
+        "lf",
+        "regressao"
+      ],
+      "evidence": [
+        "../../sandbox/IFC-publicacao-20261224-064631/ci-falha-line-endings.json",
+        "../../sandbox/IFC-publicacao-20261224-064631/Application-tests-LF-CRLF.xml",
+        "../tests/EngineeringBim.Application.Tests/IfcRoofQuantityCorrectionTests.cs"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-OBS-0011"
+      ],
+      "relatedErrors": [
+        "EBIM-ERR-0014"
+      ],
+      "relatedLessons": [],
+      "relatedRegressions": [
+        "EBIM-REG-0014"
+      ]
+    },
+    {
+      "id": "EBIM-REG-0014",
+      "type": "regression",
+      "path": "regressions/EBIM-REG-0014.md",
+      "status": "PASSED",
+      "title": "Cobrir LF e CRLF na inserção da abertura IFC de regressão",
+      "stage": "VIS-004 / publicação da correção IFC",
+      "category": "portabilidade dos testes",
+      "context": "GitHub Actions Windows, checkout CRLF; teste local anteriormente em LF",
+      "createdOn": "2026-12-24",
+      "updatedOn": "2026-12-24",
+      "validity": "DRAFT",
+      "tags": [
+        "ci",
+        "xunit",
+        "crlf",
+        "lf",
+        "regressao"
+      ],
+      "evidence": [
+        "../../sandbox/IFC-publicacao-20261224-064631/ci-falha-line-endings.json",
+        "../../sandbox/IFC-publicacao-20261224-064631/Application-tests-LF-CRLF.xml",
+        "../tests/EngineeringBim.Application.Tests/IfcRoofQuantityCorrectionTests.cs"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-OBS-0011"
+      ],
+      "relatedErrors": [
+        "EBIM-ERR-0014"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0014"
+      ],
+      "relatedRegressions": [],
+      "mode": "AUTOMATED",
+      "testRef": "tests/EngineeringBim.Application.Tests/IfcRoofQuantityCorrectionTests.cs::RejectsOpeningsAndSharedQuantities"
     }
   ]
 }
