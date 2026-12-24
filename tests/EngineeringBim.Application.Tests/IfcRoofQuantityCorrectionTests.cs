@@ -82,11 +82,18 @@ public sealed class IfcRoofQuantityCorrectionTests
     public void RejectsUnsupportedOrUnexplainedDifferences(string before, string after)
         => Assert.Throws<InvalidDataException>(() => IfcRoofQuantityCorrection.Correct(Sample.Replace(before, after, StringComparison.Ordinal)));
 
-    [Fact]
-    public void RejectsOpeningsAndSharedQuantities()
+    [Theory]
+    [InlineData("\n")]
+    [InlineData("\r\n")]
+    public void RejectsOpeningsAndSharedQuantities(string lineEnding)
     {
-        Assert.Throws<InvalidDataException>(() => IfcRoofQuantityCorrection.Correct(Sample.Replace("ENDSEC;\nEND-ISO", "#26=IFCRELVOIDSELEMENT('v',$,$,$,#12,#99);\nENDSEC;\nEND-ISO", StringComparison.Ordinal)));
-        Assert.Throws<InvalidDataException>(() => IfcRoofQuantityCorrection.Correct(Sample.Replace("(#12),#24", "(#12,#99),#24", StringComparison.Ordinal)));
+        var sample = Sample.ReplaceLineEndings(lineEnding);
+        const string marker = "#25=IFCRELDEFINESBYPROPERTIES";
+        const string opening = "#26=IFCRELVOIDSELEMENT('v',$,$,$,#12,#99);";
+        var withOpening = sample.Replace(marker, opening + lineEnding + marker, StringComparison.Ordinal);
+        Assert.Contains(opening, withOpening);
+        Assert.Throws<InvalidDataException>(() => IfcRoofQuantityCorrection.Correct(withOpening));
+        Assert.Throws<InvalidDataException>(() => IfcRoofQuantityCorrection.Correct(sample.Replace("(#12),#24", "(#12,#99),#24", StringComparison.Ordinal)));
     }
 
     [Fact]

@@ -51,7 +51,10 @@
     "EBIM-REG-0012",
     "EBIM-ERR-0013",
     "EBIM-LES-0013",
-    "EBIM-REG-0013"
+    "EBIM-REG-0013",
+    "EBIM-ERR-0014",
+    "EBIM-LES-0014",
+    "EBIM-REG-0014"
   ],
   "relatedErrors": [
     "EBIM-ERR-0006"
@@ -185,3 +188,8 @@ A pendência da seção histórica anterior foi corrigida no candidato local. A 
 O comando real exportou novamente V01/V02 no Revit em cópia. Cada água passou a declarar 19,386593306 m² e 2,326391197 m³, conferindo com geometria independente. Total 4,652782393 m³, igual ao volume nativo. Somente seis entidades de quantitativos mudaram na V01; todas as demais entidades e GUIDs foram preservados. V02 não foi alterada pela correção. Paredes, vãos, alturas e comparação DWG passaram novamente. Os 138 testes passaram sem ignorados. RVT original/fonte/cópia, DWG, template e manifesto permaneceram intactos. Sessão de teste encerrada sem salvar modelo.
 
 Evidências em [resultado-validacao.md](../../../sandbox/IFC-cobertura-20261224-062417/resultado-validacao.md). EBIM-ERR-0013 VALIDATED, EBIM-REG-0013 PASSED e lição DRAFT complementada. A validade geral continua DRAFT; o validador permanece pausado. A issue #9 ainda aguarda revisão/integração e atualização do plugin padrão: o manifesto foi restaurado à versão anterior, e não houve publicação de código. EBIM-REG-0012 e a evolução de alturas da issue #21 continuam pendências independentes.
+
+
+## Publicação — regressão de portabilidade detectada pelo CI
+
+O primeiro CI do PR #41 detectou preparação de fixture dependente de LF. A inserção da abertura foi corrigida por marcador estável, com verificação da inserção e teoria LF/CRLF. EBIM-ERR/LES/REG-0014 preservam falha, causa e teste. Nenhuma alteração no cálculo IFC foi necessária. O acompanhamento do CI e a instalação padrão continuam na etapa autorizada.
