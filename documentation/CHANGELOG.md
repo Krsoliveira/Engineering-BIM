@@ -1,5 +1,12 @@
 # Engineering-BIM | Histórico de entregas
 
+## 24/12/2026 — Correção IFC publicada e plugin padrão validado
+
+O PR #41 integrou a reconciliação dos quantitativos de partes extrudadas de cobertura, preservando IFC bruto, geometria e GUIDs. A distribuição vis-004-roof-92b8ad4 foi registrada como padrão e validada em nova sessão Revit com cópia do RES-001, sem salvar ou alterar o original. V01/V02 passaram nas auditorias independentes; áreas e volumes conferiram com a geometria e o volume nativo.
+
+139 testes locais passaram, e o CI aprovou testes e SBOM. O teste de abertura foi tornado independente de LF/CRLF após falha detectada pelo CI. IA Memory atualizado com evidências e 87 registros. A correção mantém escopo restrito às geometrias documentadas.
+
+
 ## 21/12/2026 — Criação de níveis e plantas
 
 Implementado comando com prévia, confirmação e transação. Em cópia descartável do RES-001, a compilação final passou na criação, repetição sem duplicatas, rejeição de conflito e reversão após cota extrema. Os dois erros descobertos foram registrados no IA Memory com lições e regressões manuais. O RVT foi fechado sem salvar e o manifesto restaurado.

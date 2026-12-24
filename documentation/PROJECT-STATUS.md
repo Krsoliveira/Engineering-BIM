@@ -1,6 +1,13 @@
 # Engineering-BIM | Estado e retomada
 
-## Estado atual em 21/12/2026
+## Estado atual em 24/12/2026
+
+A correção de quantitativos IFC da cobertura foi integrada à main no PR #41 (92b8ad4), instalada como padrão no Revit 2026 e validada em nova cópia do RES-001. Caminho, hashes e versão informativa das DLLs carregadas conferidos; exportações V01/V02 e preservação do RVT original aprovadas. Release: artifacts/releases/revit/vis-004-roof-92b8ad4/EngineeringBim.
+
+139 testes locais passaram. CI de PR/main e SBOM portátil passaram; dois testes com IFCs privados são executados localmente. IA Memory com 87 registros, validade DRAFT e validador pausado. Issue #9 com critérios atendidos; próximas pendências estão no [roadmap](ROADMAP.md) e no [IA Memory](../memory/observations/EBIM-OBS-0011.md). O erro de fixture LF/CRLF foi corrigido e registrado em EBIM-ERR/LES/REG-0014.
+
+
+## Estado histórico em 21/12/2026
 
 - VIS-003 e VIS-004 estão integradas à main. O [PR 18](https://github.com/Krsoliveira/Engineering-BIM/pull/18) foi integrado no commit `978ee30`.
 - No piloto RES-001 R01, o plugin exportou V01 e V02 para PNG e IFC4RV. A configuração temporária do template IFC incluiu propriedades e quantitativos associados às paredes. A V01 apresentou 58 conjuntos de propriedades e 16 de quantitativos. A V02 apresentou 50 e 13.

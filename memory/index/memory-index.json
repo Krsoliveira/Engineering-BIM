@@ -2464,7 +2464,10 @@
         "../../sandbox/RES001-alturas-20261224-055931/regressao-quantitativos-cobertura.json",
         "../../sandbox/IFC-cobertura-20261224-062417/resultado-validacao.md",
         "../../sandbox/IFC-cobertura-20261224-062417/validacao-final.json",
-        "../../sandbox/IFC-cobertura-20261224-062417/regressao-quantitativos-cobertura.json"
+        "../../sandbox/IFC-cobertura-20261224-062417/regressao-quantitativos-cobertura.json",
+        "../../sandbox/IFC-publicacao-20261224-064631/resultado-instalacao.md",
+        "../../sandbox/IFC-publicacao-20261224-064631/validacao-final.json",
+        "../../sandbox/IFC-publicacao-20261224-064631/installation-receipt.json"
       ],
       "relatedDecisions": [],
       "relatedRecords": [
@@ -2922,7 +2925,10 @@
         "../../sandbox/RES001-alturas-20261224-055931/regressao-quantitativos-cobertura.json",
         "../../sandbox/IFC-cobertura-20261224-062417/resultado-validacao.md",
         "../../sandbox/IFC-cobertura-20261224-062417/validacao-final.json",
-        "../../sandbox/IFC-cobertura-20261224-062417/regressao-quantitativos-cobertura.json"
+        "../../sandbox/IFC-cobertura-20261224-062417/regressao-quantitativos-cobertura.json",
+        "../../sandbox/IFC-publicacao-20261224-064631/resultado-instalacao.md",
+        "../../sandbox/IFC-publicacao-20261224-064631/validacao-final.json",
+        "../../sandbox/IFC-publicacao-20261224-064631/installation-receipt.json"
       ],
       "relatedDecisions": [],
       "relatedRecords": [
@@ -2963,7 +2969,10 @@
         "../../sandbox/RES001-alturas-20261224-055931/regressao-quantitativos-cobertura.json",
         "../../sandbox/IFC-cobertura-20261224-062417/resultado-validacao.md",
         "../../sandbox/IFC-cobertura-20261224-062417/validacao-final.json",
-        "../../sandbox/IFC-cobertura-20261224-062417/regressao-quantitativos-cobertura.json"
+        "../../sandbox/IFC-cobertura-20261224-062417/regressao-quantitativos-cobertura.json",
+        "../../sandbox/IFC-publicacao-20261224-064631/resultado-instalacao.md",
+        "../../sandbox/IFC-publicacao-20261224-064631/validacao-final.json",
+        "../../sandbox/IFC-publicacao-20261224-064631/installation-receipt.json"
       ],
       "relatedDecisions": [],
       "relatedRecords": [
@@ -3002,7 +3011,10 @@
         "../../sandbox/RES001-alturas-20261224-055931/regressao-quantitativos-cobertura.json",
         "../../sandbox/IFC-cobertura-20261224-062417/resultado-validacao.md",
         "../../sandbox/IFC-cobertura-20261224-062417/validacao-final.json",
-        "../../sandbox/IFC-cobertura-20261224-062417/regressao-quantitativos-cobertura.json"
+        "../../sandbox/IFC-cobertura-20261224-062417/regressao-quantitativos-cobertura.json",
+        "../../sandbox/IFC-publicacao-20261224-064631/resultado-instalacao.md",
+        "../../sandbox/IFC-publicacao-20261224-064631/validacao-final.json",
+        "../../sandbox/IFC-publicacao-20261224-064631/installation-receipt.json"
       ],
       "relatedDecisions": [],
       "relatedRecords": [
@@ -3022,7 +3034,7 @@
       "id": "EBIM-ERR-0014",
       "type": "error",
       "path": "errors/EBIM-ERR-0014.md",
-      "status": "FIXED",
+      "status": "VALIDATED",
       "title": "Teste de abertura IFC depende de quebra de linha LF",
       "stage": "VIS-004 / publicação da correção IFC",
       "category": "portabilidade dos testes",
@@ -3040,7 +3052,10 @@
       "evidence": [
         "../../sandbox/IFC-publicacao-20261224-064631/ci-falha-line-endings.json",
         "../../sandbox/IFC-publicacao-20261224-064631/Application-tests-LF-CRLF.xml",
-        "../tests/EngineeringBim.Application.Tests/IfcRoofQuantityCorrectionTests.cs"
+        "../tests/EngineeringBim.Application.Tests/IfcRoofQuantityCorrectionTests.cs",
+        "../../sandbox/IFC-publicacao-20261224-064631/resultado-instalacao.md",
+        "../../sandbox/IFC-publicacao-20261224-064631/validacao-final.json",
+        "../../sandbox/IFC-publicacao-20261224-064631/installation-receipt.json"
       ],
       "relatedDecisions": [],
       "relatedRecords": [
@@ -3078,7 +3093,10 @@
       "evidence": [
         "../../sandbox/IFC-publicacao-20261224-064631/ci-falha-line-endings.json",
         "../../sandbox/IFC-publicacao-20261224-064631/Application-tests-LF-CRLF.xml",
-        "../tests/EngineeringBim.Application.Tests/IfcRoofQuantityCorrectionTests.cs"
+        "../tests/EngineeringBim.Application.Tests/IfcRoofQuantityCorrectionTests.cs",
+        "../../sandbox/IFC-publicacao-20261224-064631/resultado-instalacao.md",
+        "../../sandbox/IFC-publicacao-20261224-064631/validacao-final.json",
+        "../../sandbox/IFC-publicacao-20261224-064631/installation-receipt.json"
       ],
       "relatedDecisions": [],
       "relatedRecords": [
@@ -3114,7 +3132,10 @@
       "evidence": [
         "../../sandbox/IFC-publicacao-20261224-064631/ci-falha-line-endings.json",
         "../../sandbox/IFC-publicacao-20261224-064631/Application-tests-LF-CRLF.xml",
-        "../tests/EngineeringBim.Application.Tests/IfcRoofQuantityCorrectionTests.cs"
+        "../tests/EngineeringBim.Application.Tests/IfcRoofQuantityCorrectionTests.cs",
+        "../../sandbox/IFC-publicacao-20261224-064631/resultado-instalacao.md",
+        "../../sandbox/IFC-publicacao-20261224-064631/validacao-final.json",
+        "../../sandbox/IFC-publicacao-20261224-064631/installation-receipt.json"
       ],
       "relatedDecisions": [],
       "relatedRecords": [
