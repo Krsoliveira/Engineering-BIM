@@ -4,11 +4,13 @@
 
 ## Conferência VIS-004 em 24/12/2026
 
-Composição vertical, posições de divisórias e seis vãos do RES-001 validados em cópia preservando originais. V01/V02 exportadas para PNG/IFC4RV. A divergência de quantitativos das partes de cobertura foi corrigida no candidato local e revalidada no Revit: 19,386593306 m² e 2,326391197 m³ por água, total 4,652782393 m³, coerente com geometria IFC e volume nativo. Somente seis entidades de Qto mudaram; geometria e GUIDs preservados.
+A correção dos quantitativos de cobertura foi integrada à main pelo [PR #41](https://github.com/Krsoliveira/Engineering-BIM/pull/41), commit de código 92b8ad4, instalada como plugin padrão e validada em nova sessão Revit, preservando o RVT original. A versão instalada exportou V01/V02: 19,386593306 m² e 2,326391197 m³ por água, total 4,652782393 m³, coerente com geometria IFC e volume nativo. Somente seis Qto da V01 mudaram; V02, geometria e GUIDs preservados.
 
-A [issue #9](https://github.com/Krsoliveira/Engineering-BIM/issues/9) aguarda revisão/integração e atualização do plugin padrão. O candidato foi carregado uma vez e o manifesto restaurado; a versão padrão anterior ainda não inclui a correção. Nenhum código foi publicado. Os 138 testes passaram sem ignorados; regressão EBIM-REG-0013 PASSED e erro VALIDATED no escopo do candidato. Evidências em [EBIM-OBS-0011](../memory/observations/EBIM-OBS-0011.md).
+A [issue #9](https://github.com/Krsoliveira/Engineering-BIM/issues/9) teve seus critérios de implementação, integração, instalação e validação atendidos. Distribuição padrão em artifacts/releases/revit/vis-004-roof-92b8ad4. Backup do manifesto anterior e recibo preservados. Não foi concedida confiança permanente. Os 139 testes locais passaram; CI de PR/main e geração do SBOM passaram. Os dois testes com IFCs privados são executados localmente e ignorados no CI.
 
-A correção é restrita à assinatura de dupla conversão em partes de cobertura extrudadas sem aberturas; outras geometrias exigem validação própria. A serialização localizada EBIM-REG-0012 continua PLANNED. Alturas explícitas por usuário/projeto/pavimento na issue #21 continuam futuras. IA Memory com 84 entradas, validade DRAFT e validador pausado.
+[EBIM-OBS-0011](../memory/observations/EBIM-OBS-0011.md) contém evidências da instalação e do RVT preservado. IA Memory com 87 entradas, validade DRAFT e validador pausado. EBIM-ERR/LES/REG-0014 documentam o problema LF/CRLF encontrado no CI, corrigido com regressão aprovada. A correção de cobertura é restrita à assinatura verificada e não cobre todos os cenários IFC.
+
+Pendências independentes: serialização localizada EBIM-REG-0012 PLANNED, evolução de alturas por projeto/pavimento na issue #21 e demais itens do roadmap.
 
 ## Situação histórica em 21/12/2026
 

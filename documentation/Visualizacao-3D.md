@@ -123,3 +123,8 @@ Em 24/12/2026, a exportação IFC passou a reconhecer a assinatura de dupla conv
 O IFC bruto é preservado como `*.autodesk-original.ifc`; o IFC de entrega usa o nome normal. Cada vista recebe `*.roof-quantities.json`, com hashes antes/depois e os valores alterados. O manifesto inclui esses relatórios. A V02 sem cobertura recebe relatório com zero alterações. Não somar os quantitativos do IfcRoof com suas partes.
 
 O candidato foi validado no Revit e em 138 testes portáteis, com geometria/GUIDs e RVT original preservados. A instalação padrão ainda aponta para a versão anterior após restauração do manifesto. Revisão, publicação e instalação permanente dependem de autorização. Consulte [EBIM-OBS-0011](../memory/observations/EBIM-OBS-0011.md) e a issue #9.
+
+
+### Instalação padrão validada em 24/12/2026
+
+A pendência de publicação e instalação do candidato descrita acima foi resolvida pelo PR #41 (commit de código 92b8ad4). O manifesto padrão aponta para artifacts/releases/revit/vis-004-roof-92b8ad4/EngineeringBim. Nova sessão confirmou DLLs e versão informativa; a exportação instalada de V01/V02 passou na auditoria geométrica, de quantitativos e de preservação. Original preservado e cópia fechada sem salvar. CI/SBOM passaram; 139 testes locais aprovados. A correção mantém os limites de geometria descritos nesta seção. Evidências no [IA Memory](../memory/observations/EBIM-OBS-0011.md).

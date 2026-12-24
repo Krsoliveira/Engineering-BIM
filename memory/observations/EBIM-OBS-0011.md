@@ -39,7 +39,10 @@
     "../../sandbox/RES001-alturas-20261224-055931/regressao-quantitativos-cobertura.json",
     "../../sandbox/IFC-cobertura-20261224-062417/resultado-validacao.md",
     "../../sandbox/IFC-cobertura-20261224-062417/validacao-final.json",
-    "../../sandbox/IFC-cobertura-20261224-062417/regressao-quantitativos-cobertura.json"
+    "../../sandbox/IFC-cobertura-20261224-062417/regressao-quantitativos-cobertura.json",
+    "../../sandbox/IFC-publicacao-20261224-064631/resultado-instalacao.md",
+    "../../sandbox/IFC-publicacao-20261224-064631/validacao-final.json",
+    "../../sandbox/IFC-publicacao-20261224-064631/installation-receipt.json"
   ],
   "relatedDecisions": [],
   "relatedRecords": [
@@ -193,3 +196,10 @@ Evidências em [resultado-validacao.md](../../../sandbox/IFC-cobertura-20261224-
 ## Publicação — regressão de portabilidade detectada pelo CI
 
 O primeiro CI do PR #41 detectou preparação de fixture dependente de LF. A inserção da abertura foi corrigida por marcador estável, com verificação da inserção e teoria LF/CRLF. EBIM-ERR/LES/REG-0014 preservam falha, causa e teste. Nenhuma alteração no cálculo IFC foi necessária. O acompanhamento do CI e a instalação padrão continuam na etapa autorizada.
+
+
+## Publicação e instalação padrão validadas em 24/12/2026
+
+A correção foi integrada à main pelo PR #41, commit 92b8ad4, e instalada como padrão em artifacts/releases/revit/vis-004-roof-92b8ad4. Nova sessão Revit confirmou caminho, hashes e versão informativa das DLLs carregadas. Exportação instalada V01/V02 validada: áreas/volumes de cobertura coerentes, apenas seis Qto alterados na V01 e zero na V02, geometria/GUIDs preservados. Original, fonte, cópia, DWG e template intactos; manifesto mantido na nova versão autorizada. Sessão fechada sem salvar modelo.
+
+Testes locais finais: 139 passaram sem ignorados. CI: 137 passaram e dois testes com IFCs privados foram ignorados; ambos passaram localmente. IA Memory com 87 registros e validador pausado. Evidências: [resultado-instalacao.md](../../../sandbox/IFC-publicacao-20261224-064631/resultado-instalacao.md). A pendência de instalar a correção descrita nas seções históricas anteriores está resolvida.
