@@ -2,11 +2,19 @@
 
 [Estado atual](PROJECT-STATUS.md) · [Visão geral](PROJECT-OVERVIEW.md) · [Histórico](CHANGELOG.md)
 
-## Situação em 21/12/2026
+## Conferência VIS-004 em 24/12/2026
+
+Composição vertical, posições de divisórias e seis vãos do RES-001 validados em cópia preservando originais. V01/V02 exportadas para PNG/IFC4RV. A divergência de quantitativos das partes de cobertura foi corrigida no candidato local e revalidada no Revit: 19,386593306 m² e 2,326391197 m³ por água, total 4,652782393 m³, coerente com geometria IFC e volume nativo. Somente seis entidades de Qto mudaram; geometria e GUIDs preservados.
+
+A [issue #9](https://github.com/Krsoliveira/Engineering-BIM/issues/9) aguarda revisão/integração e atualização do plugin padrão. O candidato foi carregado uma vez e o manifesto restaurado; a versão padrão anterior ainda não inclui a correção. Nenhum código foi publicado. Os 138 testes passaram sem ignorados; regressão EBIM-REG-0013 PASSED e erro VALIDATED no escopo do candidato. Evidências em [EBIM-OBS-0011](../memory/observations/EBIM-OBS-0011.md).
+
+A correção é restrita à assinatura de dupla conversão em partes de cobertura extrudadas sem aberturas; outras geometrias exigem validação própria. A serialização localizada EBIM-REG-0012 continua PLANNED. Alturas explícitas por usuário/projeto/pavimento na issue #21 continuam futuras. IA Memory com 84 entradas, validade DRAFT e validador pausado.
+
+## Situação histórica em 21/12/2026
 
 | Trabalho | Estado atual | Próxima ação |
 |---|---|---|
-| [VIS-004 / #9](https://github.com/Krsoliveira/Engineering-BIM/issues/9) | PNG e IFC4RV validados no piloto e integrados pelo PR 18. Inspeção visual no BonsaiViewer concluída | Comparar medidas com referências identificadas e avaliar critérios restantes da issue |
+| [VIS-004 / #9](https://github.com/Krsoliveira/Engineering-BIM/issues/9) | Exportação e consistência interna conferidas; comparação DWG revelou diferenças | Aprovar a reconciliação de divisórias, vãos e referências de altura antes de corrigir cópia RVT |
 | [Níveis / #17](https://github.com/Krsoliveira/Engineering-BIM/issues/17) | Inventário e prévia integrados e validados em cópia | Planejar e implementar a criação autorizada de níveis e plantas |
 | [RES-001 / #10](https://github.com/Krsoliveira/Engineering-BIM/issues/10) | V01 e V02 disponíveis como estudo visual | Priorizar V03 a V08 e confirmar medidas |
 | [MEM-004 / #4](https://github.com/Krsoliveira/Engineering-BIM/issues/4) e [#5](https://github.com/Krsoliveira/Engineering-BIM/issues/5) | Validador pausado. Encerramento indevido ainda precisa de validação entre registros | Solicitar decisão sobre retomada |
@@ -71,7 +79,7 @@ O IA Memory está disponível localmente. O agente de documentação foi definid
 | VIS-001 | Diagnóstico aprovado na conversa | Inventário e planejamento do piloto |
 | VIS-002 | Piloto produzido | V01 e V02 em RVT de trabalho, com conferência visual da V02 |
 | VIS-003 | Concluída | Vistas gerenciadas integradas, com 44 testes portáteis aprovados no CI e validação local no Revit |
-| VIS-004 | Exportação integrada à main | PNG e IFC exportados no piloto. V01 e V02 inspecionadas no BonsaiViewer. Comparação dimensional independente pendente |
+| VIS-004 | Exportação integrada à main; referência arquitetônica em revisão | Consistência dimensional interna conferida. Comparação DWG identificou diferenças documentadas na issue 9 e no IA Memory |
 | [Níveis dos projetos](https://github.com/Krsoliveira/Engineering-BIM/issues/17) | Planejamento | Inventariar níveis e cotas, propor convenção por projeto e validar cortes e vistas 3D após aprovação |
 | VIS-005 | Opcional | Renderização com Blender mediante demanda |
 | VIS-006 | Pendente | Consolidar entregas, evidências e reprodução |

@@ -62,6 +62,7 @@ public sealed class RevitVisualExportService
                     if (!ExportFileHeaders.HasIfc4Header(stream))
                         throw new InvalidDataException($"O arquivo {stem}.ifc não apresenta cabeçalho IFC4.");
                     artifacts.Add(DescribeFile(id, "IFC4RV", path, null, null));
+                    artifacts.Add(DescribeFile(id, "IFC-QTO-AUDIT", Path.ChangeExtension(path, "roof-quantities.json"), null, null));
                 }
             }
 
@@ -70,7 +71,8 @@ public sealed class RevitVisualExportService
                 "A conferência visual e geométrica dos arquivos exportados permanece pendente.",
                 "Fundos não uniformes exigem conferência visual do enquadramento.",
                 "O IFC é solicitado com o filtro da vista. Confira os elementos exportados. A câmera não é garantida no intercâmbio.",
-                "Materiais, categorias e propriedades podem variar conforme o exportador IFC."
+                "Materiais, categorias e propriedades podem variar conforme o exportador IFC.",
+                "A correção de dupla conversão de área em partes extrudadas de cobertura é registrada nos arquivos roof-quantities.json. Outros cenários exigem conferência específica."
             };
             if (artifacts.Any(a => a.Format == "PNG" && a.WidthPixels != configuration.ImageWidthPixels))
                 limitations.Add("A largura real de pelo menos uma imagem difere da largura solicitada.");
@@ -210,6 +212,24 @@ public sealed class RevitVisualExportService
         }
         var path = Path.Combine(directory, stem + ".ifc");
         if (!File.Exists(path)) throw new FileNotFoundException("O Revit não produziu o IFC esperado.", path);
+        var originalHash = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).ToLowerInvariant();
+        var correction = IfcRoofQuantityCorrection.Correct(File.ReadAllText(path));
+        if (correction.Changes.Count != 0)
+        {
+            // Keep the Autodesk output as evidence; hash the corrected IFC only after this step.
+            File.Copy(path, Path.ChangeExtension(path, "autodesk-original.ifc"), overwrite: false);
+            File.WriteAllText(path, correction.Step, new UTF8Encoding(false));
+        }
+        WriteNew(Path.ChangeExtension(path, "roof-quantities.json"), JsonSerializer.Serialize(new
+        {
+            schemaVersion = 1,
+            method = "Autodesk double area conversion; quantities reconciled with extruded roof geometry",
+            originalSha256 = originalHash,
+            correctedSha256 = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).ToLowerInvariant(),
+            originalFile = correction.Changes.Count == 0 ? null : Path.GetFileName(Path.ChangeExtension(path, "autodesk-original.ifc")),
+            correctedQuantityCount = correction.Changes.Count,
+            changes = correction.Changes
+        }, new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase, WriteIndented = true }));
         return path;
     }
 

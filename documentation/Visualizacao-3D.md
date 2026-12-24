@@ -114,3 +114,12 @@ A compilação Release e 86 testes locais passaram. Em 21/12/2026, a exportaçã
 A inspeção textual dos IFCs confirmou IFC4, comprimentos em milímetros, perfil de referência de 5200 mm, seis paredes e sete móveis em cada arquivo. A cobertura consta apenas na V01. No BonsaiViewer, a V01 exibiu a cobertura e a V02 exibiu as paredes internas com a cobertura oculta. A seleção de uma parede em cada cópia mostrou atributos e propriedades IFC. As cópias mantiveram seus hashes SHA-256. A inspeção não incluiu medição dimensional independente. O Revit foi fechado sem salvar o RVT e o registro temporário foi removido.
 
 O relatório local está em `sandbox/VIS-004-validacao-20261221T105354Z-4793f4fc/validacao-final.md`, relativo a `D:\Engineering-BIM`. O IA Memory mantém EBIM-ERR-0005, EBIM-LES-0005 e EBIM-REG-0005.
+
+
+## Correção de quantitativos de partes da cobertura — candidato local
+
+Em 24/12/2026, a exportação IFC passou a reconhecer a assinatura de dupla conversão de área em partes extrudadas de cobertura. O fluxo confere unidades SI, perfil poligonal fechado, ausência de aberturas e correspondência geométrica antes de corrigir NetArea, NetVolume e GrossVolume. Não usa medidas ou IDs fixos do piloto. Não é uma validação geral de todos os quantitativos IFC.
+
+O IFC bruto é preservado como `*.autodesk-original.ifc`; o IFC de entrega usa o nome normal. Cada vista recebe `*.roof-quantities.json`, com hashes antes/depois e os valores alterados. O manifesto inclui esses relatórios. A V02 sem cobertura recebe relatório com zero alterações. Não somar os quantitativos do IfcRoof com suas partes.
+
+O candidato foi validado no Revit e em 138 testes portáteis, com geometria/GUIDs e RVT original preservados. A instalação padrão ainda aponta para a versão anterior após restauração do manifesto. Revisão, publicação e instalação permanente dependem de autorização. Consulte [EBIM-OBS-0011](../memory/observations/EBIM-OBS-0011.md) e a issue #9.
