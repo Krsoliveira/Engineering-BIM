@@ -31,10 +31,11 @@ public sealed class ApplyWallPlanCommand : IExternalCommand
             var preview = service.Preview(document, configuration);
             if (!preview.CanApply)
             {
-                TaskDialog.Show(Title, "Nada foi criado.\n\n" + WallPlanSummary.Format(configuration, preview));
+                new WallPlanPreviewDialog(Title, "Nada foi criado: há conflitos a resolver", WallPlanSummary.Format(configuration, preview), preview)
+                    .ShowOver(app.MainWindowHandle);
                 return Result.Cancelled;
             }
-            if (!Confirm(document, configuration, preview)) return Result.Cancelled;
+            if (!Confirm(app, document, configuration, preview)) return Result.Cancelled;
             if (!document.IsValidObject || !document.Equals(app.ActiveUIDocument?.Document))
                 throw new InvalidOperationException("O documento ativo mudou. Execute novamente.");
 
@@ -57,18 +58,7 @@ public sealed class ApplyWallPlanCommand : IExternalCommand
         }
     }
 
-    private static bool Confirm(Document document, WallPlanConfiguration configuration, WallPlanPreviewResult preview)
-    {
-        using var dialog = new TaskDialog(Title)
-        {
-            TitleAutoPrefix = false,
-            MainInstruction = $"Criar paredes em {document.Title}?",
-            MainContent = WallPlanSummary.Format(configuration, preview)
-                + "\n\nAs paredes existentes não serão alteradas. O arquivo não será salvo automaticamente.",
-            ExpandedContent = WallPlanSummary.FormatWalls(preview),
-            CommonButtons = TaskDialogCommonButtons.Yes | TaskDialogCommonButtons.No,
-            DefaultButton = TaskDialogResult.No
-        };
-        return dialog.Show() == TaskDialogResult.Yes;
-    }
+    private static bool Confirm(UIApplication app, Document document, WallPlanConfiguration configuration, WallPlanPreviewResult preview) =>
+        new WallPlanPreviewDialog(Title, $"Criar paredes em {document.Title}?", WallPlanSummary.Format(configuration, preview)
+            + "\n\nAs paredes existentes não serão alteradas. O arquivo não será salvo automaticamente.", preview, "Criar paredes").ShowOver(app.MainWindowHandle);
 }

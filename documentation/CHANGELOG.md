@@ -1,5 +1,11 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Planta na prévia e na confirmação de paredes
+
+Prévia de paredes e Criar paredes passam a mostrar a casa desenhada ao lado do resumo, com linhas, códigos, vãos, medidas totais e as paredes a criar, reutilizadas ou em conflito. O desenho usa a mesma geometria que cria as paredes. As regras do [ADR-030](../governance/decisions/ADR-030.md), o arquivo de medidas e a criação não mudam.
+
+A janela foi conferida fora do Revit. Falta testá-la dentro dele, e ela não faz parte da versão instalada.
+
 ## 25/12/2026 — Distribuição com a criação de paredes por medidas instalada
 
 A distribuição `paredes-medidas-7e94eb7`, gerada da main no commit 7e94eb7, foi instalada como padrão no Revit 2026, com backup do manifesto e recibo. Ela substitui a `enquadramento-74a452e`, mantida para restauração. Em cópia de um projeto de teste de 42 m², Criar paredes criou 9 paredes e 10 vãos sem avisos, a repetição reutilizou as 9 e as paredes antigas ficaram iguais. A prévia explicou os conflitos de um arquivo com erros, Vistas V01 / V02 atualizou as duas vistas e Levantar paredes repetiu os 89,842 m² em um IFC já exportado. As DLLs Host, Application, Domain e Revit vieram da pasta nova, com hashes corretos, e a cópia foi fechada sem salvar. Os demais comandos não foram repetidos nessa conferência. Não foi concedida confiança permanente.

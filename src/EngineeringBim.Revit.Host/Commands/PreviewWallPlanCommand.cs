@@ -26,16 +26,8 @@ public sealed class PreviewWallPlanCommand : IExternalCommand
             if (WallPlanFileDialog.Select() is not { } configuration) return Result.Cancelled;
 
             var preview = WallPlanPreview.Create(configuration, RevitWallPlanReader.Read(document, configuration.Phase));
-            using var dialog = new TaskDialog(Title)
-            {
-                TitleAutoPrefix = false,
-                MainInstruction = preview.CanApply ? $"{document.Title}: sem conflitos" : $"{document.Title}: há conflitos a resolver",
-                MainContent = WallPlanSummary.Format(configuration, preview),
-                ExpandedContent = WallPlanSummary.FormatWalls(preview),
-                FooterText = "Engineering BIM · Consulta somente leitura",
-                CommonButtons = TaskDialogCommonButtons.Close
-            };
-            dialog.Show();
+            new WallPlanPreviewDialog(Title, preview.CanApply ? $"{document.Title}: sem conflitos" : $"{document.Title}: há conflitos a resolver",
+                WallPlanSummary.Format(configuration, preview), preview).ShowOver(commandData.Application.MainWindowHandle);
             return Result.Succeeded;
         }
         catch (Autodesk.Revit.Exceptions.OperationCanceledException)
