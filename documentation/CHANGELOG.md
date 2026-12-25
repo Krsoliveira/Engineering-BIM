@@ -1,5 +1,9 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Propostas de ADR sobre unidades e escrita
+
+O ADR-026 propõe milímetros nos contratos de cotas e metros nos cálculos. O ADR-027 propõe classes e regras para comandos que gravam no modelo e lista quatro diferenças no código atual. As duas propostas aguardam decisão. Nenhum código mudou.
+
 ## 25/12/2026 — Regra de uso do volume das paredes no IFC
 
 A conferência da V01 do RES-001 mostrou que o volume bruto das paredes já desconta vãos até o piso, mas não vãos com peitoril. O volume líquido coincide com a geometria nas 14 paredes. A regra de uso foi documentada e o fato registrado em EBIM-OBS-0014; o IA Memory passa a ter 113 registros. Nenhum código mudou, e os quantitativos continuam sem liberação para orçamento.
