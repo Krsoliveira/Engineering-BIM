@@ -51,7 +51,7 @@ public static class WallPlanPreview
     /// <summary>Text for the Mark parameter, only for people to read. The wall is recognised by its key.</summary>
     public static string VisibleMarkOf(string projectCode, string mark) => $"{projectCode}-{mark}";
 
-    private static string KeyPrefix(WallPlanConfiguration configuration) =>
+    internal static string KeyPrefix(WallPlanConfiguration configuration) =>
         $"{configuration.ProjectCode}{KeySeparator}{configuration.BaseLevel}{KeySeparator}";
 
     private static WallPlanType[] CompareTypes(WallPlanType[] requested, WallPlanInventory inventory, List<string> conflicts)
@@ -137,6 +137,6 @@ public static class WallPlanPreview
             .Select(wall => $"Parede {wall.Key![prefix.Length..]}: está no modelo, mas não está mais no arquivo. Ela não será alterada.");
     }
 
-    private static double Common(double startA, double endA, double startB, double endB) => Math.Min(endA, endB) - Math.Max(startA, startB);
-    private static bool IsClose(double left, double right) => Math.Abs(left - right) <= ToleranceMillimeters;
+    internal static double Common(double startA, double endA, double startB, double endB) => Math.Min(endA, endB) - Math.Max(startA, startB);
+    internal static bool IsClose(double left, double right) => Math.Abs(left - right) <= ToleranceMillimeters;
 }

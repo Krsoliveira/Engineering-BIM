@@ -56,23 +56,27 @@ public static class WallLayoutResolver
     private static Dictionary<string, double> ReadThicknesses(WallPlanType[] types, List<string> problems)
     {
         CheckUnique(types.Select(type => type.Name), "Tipo de parede", problems);
-        foreach (var type in types.Where(type => type.Name?.IndexOfAny(CharactersRefusedByRevit.ToCharArray()) >= 0))
+        foreach (var type in types.Where(type => HasCharactersRefusedByRevit(type.Name)))
             problems.Add($"Tipo de parede {type.Name}: o nome tem caracteres que o Revit não aceita.");
         foreach (var type in types.Where(type => !IsPositive(type.ThicknessMillimeters)))
             problems.Add($"Tipo de parede {type.Name}: informe a espessura, maior que zero.");
         return problems.Count > 0 ? [] : types.ToDictionary(type => type.Name!, type => type.ThicknessMillimeters!.Value, StringComparer.OrdinalIgnoreCase);
     }
 
-    private static void CheckUnique(IEnumerable<string?> names, string label, List<string> problems)
+    internal static bool HasCharactersRefusedByRevit(string? name) => name?.IndexOfAny(CharactersRefusedByRevit.ToCharArray()) >= 0;
+
+    internal static void CheckUnique(IEnumerable<string?> names, string label, List<string> problems)
     {
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var name in names)
         {
-            if (string.IsNullOrWhiteSpace(name) || name != name.Trim() || name.Any(char.IsControl))
+            if (IsInvalidName(name))
                 problems.Add($"{label} sem nome ou com nome inválido.");
-            else if (!seen.Add(name)) problems.Add($"{label} {name}: nome repetido.");
+            else if (!seen.Add(name!)) problems.Add($"{label} {name}: nome repetido.");
         }
     }
+
+    internal static bool IsInvalidName(string? name) => string.IsNullOrWhiteSpace(name) || name != name.Trim() || name.Any(char.IsControl);
 
     private static List<Line> ResolveLines(WallPlanLine[] definitions, bool isVertical, double origin,
         Dictionary<string, double> thicknesses, List<string> problems)
@@ -228,8 +232,8 @@ public static class WallLayoutResolver
     private static bool SameName(string? left, string? right) => string.Equals(left, right, StringComparison.OrdinalIgnoreCase);
     private static bool Overlaps(double startA, double endA, double startB, double endB) =>
         Math.Min(endA, endB) - Math.Max(startA, startB) > ToleranceMillimeters;
-    private static bool IsFinite(double? value) => value is double number && double.IsFinite(number);
-    private static bool IsPositive(double? value) => IsFinite(value) && value > 0;
+    internal static bool IsFinite(double? value) => value is double number && double.IsFinite(number);
+    internal static bool IsPositive(double? value) => IsFinite(value) && value > 0;
     private static bool IsZeroOrMore(double? value) => IsFinite(value) && value >= 0;
     private static bool IsInvalidTotal(double? value) => value is not null && !IsPositive(value);
 }
