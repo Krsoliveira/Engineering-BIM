@@ -1,6 +1,7 @@
 using Autodesk.Revit.DB;
 using EngineeringBim.Application.Features.WallPlanning;
 using EngineeringBim.Revit.FloorPlanning;
+using EngineeringBim.Revit.ModelWriting;
 
 namespace EngineeringBim.Revit.WallPlanning;
 
@@ -19,10 +20,10 @@ public static class RevitWallPlanReader
             .OrderByDescending(type => type.IsBasic).ToArray();
         var openings = new FilteredElementCollector(document).OfClass(typeof(Opening)).Cast<Opening>()
             .Where(opening => opening.Host is Wall && opening.IsRectBoundary).ToLookup(opening => opening.Host.Id);
-        var schema = ManagedWallStorage.FindSchema();
+        var schema = ManagedElementStorage.Walls.FindSchema();
         var walls = new FilteredElementCollector(document).OfClass(typeof(Wall)).Cast<Wall>()
             .Where(wall => !wall.IsStackedWallMember && wall.Location is LocationCurve { Curve: Line } && levels.ContainsKey(wall.LevelId))
-            .Select(wall => ReadWall(document, wall, levels[wall.LevelId], openings[wall.Id], ManagedWallStorage.ReadKey(wall, schema), phase)).ToArray();
+            .Select(wall => ReadWall(document, wall, levels[wall.LevelId], openings[wall.Id], ManagedElementStorage.Walls.ReadKey(wall, schema), phase)).ToArray();
         return new([.. levels.Values.Select(level => new ExistingLevel(level.Name, ToMillimeters(level.ProjectElevation)))],
             [.. phases.Select(item => item.Name)], types, walls, ToMillimeters(CompoundStructure.GetMinimumLayerThickness()),
             RevitFloorPlanReader.Read(document, phase));

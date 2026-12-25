@@ -35,7 +35,8 @@ public sealed class WallPlanCommandTests
     [Theory]
     [InlineData("WallPlanning/RevitWallPlanReader.cs")]
     [InlineData("WallPlanning/RevitWallPlanService.cs")]
-    [InlineData("WallPlanning/ManagedWallStorage.cs")]
+    [InlineData("ModelWriting/ManagedElementStorage.cs")]
+    [InlineData("FloorPlanning/RevitFloorCreator.cs")]
     [InlineData("FloorPlanning/RevitFloorPlanReader.cs")]
     public void ExistingElementsAreNeverDeletedOrMoved(string file)
     {
@@ -51,6 +52,23 @@ public sealed class WallPlanCommandTests
         int check = source.IndexOf("EnsureModelMatchesTheFile(document, configuration);", StringComparison.Ordinal);
         Assert.InRange(check, 0, source.IndexOf("transaction.Commit()", StringComparison.Ordinal));
     }
+
+    [Fact]
+    public void WallsAndFloorsShareOneTransaction()
+    {
+        var source = Read("src/EngineeringBim.Revit/WallPlanning/RevitWallPlanService.cs");
+        int floors = source.IndexOf("RevitFloorCreator.CreateFloors(", StringComparison.Ordinal);
+        Assert.InRange(floors, source.IndexOf("transaction.Start()", StringComparison.Ordinal), source.IndexOf("EnsureModelMatchesTheFile(document, configuration);", StringComparison.Ordinal));
+        Assert.Equal(2, source.Split("new Transaction(").Length);
+        Assert.DoesNotContain("Transaction(", Read("src/EngineeringBim.Revit/FloorPlanning/RevitFloorCreator.cs"), StringComparison.Ordinal);
+    }
+
+    // Os modelos já salvos guardam estes valores.
+    [Theory]
+    [InlineData("ac5356c8-5d3d-45e4-bfe3-9be43fb589ee", "EngineeringBimManagedWall", "WallKey")]
+    [InlineData("83b9187b-a7ce-4c19-9dae-906e30522416", "EngineeringBimManagedFloor", "FloorKey")]
+    public void TheIdentificationSavedInTheModelsDoesNotChange(string id, string name, string field) =>
+        Assert.Contains($"(\"{id}\", \"{name}\", \"{field}\"", Read("src/EngineeringBim.Revit/ModelWriting/ManagedElementStorage.cs"), StringComparison.Ordinal);
 
     [Fact]
     public void TheExampleFileIsValidAndCloses()

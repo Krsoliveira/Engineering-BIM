@@ -1,5 +1,13 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Pisos a partir das paredes
+
+O botão Criar paredes passa a se chamar Criar paredes e pisos. Com a aba opcional Pisos na planilha, ou o campo `floors` no JSON, ele cria também os pisos pelo contorno externo das paredes, conforme o [ADR-032](../governance/decisions/ADR-032.md). Tipo, espessura e altura são informados no arquivo. A prévia mostra o contorno, a área e o número de espaços fechados. Arquivos sem pisos continuam funcionando como antes. Nenhuma dependência nova.
+
+Aprovado no Revit 2026.5 com o pacote de teste do commit `abf7cab`, em projeto novo e em cópia. A casa de exemplo saiu com 9 paredes, 10 vãos e 2 pisos de 41,870 m², sem avisos, e um Desfazer removeu tudo. Repetir reutilizou os elementos, inclusive depois de salvar e reabrir. Conflitos e erros não criaram nada, e as paredes que já existiam na cópia ficaram iguais.
+
+Não foram conferidos o IFC e as imagens com pisos criados pelo botão. Nesta entrega, os pisos ainda não faziam parte da versão instalada.
+
 ## 25/12/2026 — Distribuição com a planilha de medidas e a planta instalada
 
 A distribuição `planilha-medidas-d675541`, gerada da main no commit d675541, foi instalada como padrão no Revit 2026, com backup do manifesto e recibo. Ela substitui a `paredes-medidas-7e94eb7`, mantida para restauração. Em cópia de um projeto de teste de 42 m², a prévia listou os quatro erros de uma planilha com a aba e a célula e desenhou a planta de uma planilha correta. Criar paredes criou 9 paredes e 8 vãos sem avisos, com 108,298 m², a repetição da prévia reutilizou as 9 e as paredes antigas ficaram iguais. Vistas V01 / V02 atualizou as duas vistas e Levantar paredes repetiu os 89,842 m² em um IFC já exportado. As DLLs Host, Application, Domain e Revit vieram da pasta nova, com hashes corretos, e a cópia foi fechada sem salvar. Os demais comandos não foram repetidos nessa conferência. Não foi concedida confiança permanente.

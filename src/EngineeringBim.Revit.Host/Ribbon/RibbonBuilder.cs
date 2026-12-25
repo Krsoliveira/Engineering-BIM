@@ -114,17 +114,17 @@ internal static class RibbonBuilder
             modeling.AddItem(new PushButtonData(previewWallsId, "Prévia de paredes",
                 command.Assembly.Location, command.FullName!)
             {
-                ToolTip = "Compare um arquivo de medidas com as paredes do projeto, sem alterar o modelo."
+                ToolTip = "Compare um arquivo de medidas com as paredes e os pisos do projeto, sem alterar o modelo."
             });
         }
         const string applyWallsId = "EngineeringBim.ApplyWallPlan";
         if (!modeling.GetItems().Any(item => item.Name == applyWallsId))
         {
             var command = typeof(ApplyWallPlanCommand);
-            modeling.AddItem(new PushButtonData(applyWallsId, "Criar paredes",
+            modeling.AddItem(new PushButtonData(applyWallsId, "Criar paredes\ne pisos",
                 command.Assembly.Location, command.FullName!)
             {
-                ToolTip = "Crie paredes e vãos a partir de um arquivo de medidas revisado. As paredes existentes não são alteradas."
+                ToolTip = "Crie paredes, vãos e pisos a partir de um arquivo de medidas revisado. O que já existe não é alterado."
             });
         }
 

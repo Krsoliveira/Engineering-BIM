@@ -1,4 +1,5 @@
 using System.Text.Json;
+using EngineeringBim.Application.Features.FloorPlanning;
 using EngineeringBim.Application.Features.WallPlanning;
 using Xunit;
 
@@ -149,6 +150,28 @@ public sealed class WallPlanPreviewTests
         var preview = WallPlanPreview.Create(WallPlanSamples.House() with { Floors = [WallPlanSamples.Slab] }, project);
         Assert.True(preview.CanApply);
         Assert.Equal(1470, Assert.Single(preview.Floors!.Items).Floor.TopElevationMillimeters);
+    }
+
+    [Fact]
+    public void OnlyAFileFullyInTheModelIsConsideredCreated()
+    {
+        var walls = RoomWithWindow();
+        var project = AfterCreating(walls) with { Floors = new([], []) };
+        Assert.True(WallPlanPreview.Create(walls, project).IsAlreadyInTheModel);
+        Assert.False(WallPlanPreview.Create(walls, EmptyProject).IsAlreadyInTheModel);
+        Assert.False(WallPlanPreview.Create(walls, project with { Walls = [] }).IsAlreadyInTheModel);
+
+        var configuration = walls with { Floors = [WallPlanSamples.Slab] };
+        var missing = WallPlanPreview.Create(configuration, project);
+        Assert.False(missing.IsAlreadyInTheModel);
+        Assert.Equal("Piso L1: Novo piso proposto.", WallPlanSummary.DescribeDivergence(missing));
+
+        var item = missing.Floors!.Items[0];
+        var created = new ExistingFloor(1, item.Key, item.Floor.Type.Name, configuration.Phase!, -130, -30, new(1000, 500, 4300, 2800), missing.Floors.Outline!.Corners);
+        ExistingFloorType type = new("Laje 100 mm", false, 100);
+        Assert.True(WallPlanPreview.Create(configuration, project with { Floors = new([type], [created]) }).IsAlreadyInTheModel);
+        Assert.False(WallPlanPreview.Create(configuration, project with { Floors = new([], [created]) }).IsAlreadyInTheModel);
+        Assert.False(WallPlanPreview.Create(configuration, project with { Floors = new([type], []) }).IsAlreadyInTheModel);
     }
 
     [Fact]
