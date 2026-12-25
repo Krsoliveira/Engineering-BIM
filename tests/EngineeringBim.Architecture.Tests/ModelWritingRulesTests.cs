@@ -7,11 +7,13 @@ public sealed class ModelWritingRulesTests
 {
     private const string LevelService = "EngineeringBim.Revit/LevelPlanning/RevitLevelPlanService.cs";
     private const string ViewService = "EngineeringBim.Revit/VisualViews/RevitVisualViewService.cs";
+    private const string WallService = "EngineeringBim.Revit/WallPlanning/RevitWallPlanService.cs";
     private const string Adapter = "EngineeringBim.Revit/ModelWriting/RevitModelWriting.cs";
 
     [Theory]
     [InlineData(LevelService)]
     [InlineData(ViewService)]
+    [InlineData(WallService)]
     public void WritingServicesCheckTheDocumentInThePreviewReusedByApply(string service)
     {
         var source = Read(service);
@@ -29,6 +31,7 @@ public sealed class ModelWritingRulesTests
     [Theory]
     [InlineData(LevelService)]
     [InlineData(ViewService)]
+    [InlineData(WallService)]
     public void WritingServicesConfirmTheRollbackAfterAFailure(string service) =>
         AssertInOrder(Read(service), "transaction.Commit()", "catch (Exception error)",
             "RevitModelWriting.RollBackOrWarn(transaction, error);", "throw;");
@@ -41,6 +44,7 @@ public sealed class ModelWritingRulesTests
     [Theory]
     [InlineData("EngineeringBim.Revit.Host/Commands/ApplyLevelPlanCommand.cs")]
     [InlineData("EngineeringBim.Revit.Host/Commands/GenerateVisualViewsCommand.cs")]
+    [InlineData("EngineeringBim.Revit.Host/Commands/ApplyWallPlanCommand.cs")]
     public void WritingCommandsReportWarningsAndThatTheFileWasNotSaved(string command) =>
         AssertInOrder(Read(command), "service.Apply(document, configuration);",
             "ModelWarningSummary.Format(result.Warnings)", "O arquivo não foi salvo.");
@@ -48,6 +52,7 @@ public sealed class ModelWritingRulesTests
     [Theory]
     [InlineData(LevelService)]
     [InlineData(ViewService)]
+    [InlineData(WallService)]
     public void WritingServicesReturnTheCollectedWarnings(string service) =>
         AssertInOrder(Read(service), "transaction.Commit()", "failures.Warnings);");
 

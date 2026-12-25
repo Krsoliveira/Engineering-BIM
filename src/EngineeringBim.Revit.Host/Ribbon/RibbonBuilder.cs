@@ -105,6 +105,29 @@ internal static class RibbonBuilder
             });
         }
 
+        var modeling = app.GetRibbonPanels(tab).FirstOrDefault(p => p.Name == "Modelagem")
+            ?? app.CreateRibbonPanel(tab, "Modelagem");
+        const string previewWallsId = "EngineeringBim.PreviewWallPlan";
+        if (!modeling.GetItems().Any(item => item.Name == previewWallsId))
+        {
+            var command = typeof(PreviewWallPlanCommand);
+            modeling.AddItem(new PushButtonData(previewWallsId, "Prévia de paredes",
+                command.Assembly.Location, command.FullName!)
+            {
+                ToolTip = "Compare um arquivo de medidas com as paredes do projeto, sem alterar o modelo."
+            });
+        }
+        const string applyWallsId = "EngineeringBim.ApplyWallPlan";
+        if (!modeling.GetItems().Any(item => item.Name == applyWallsId))
+        {
+            var command = typeof(ApplyWallPlanCommand);
+            modeling.AddItem(new PushButtonData(applyWallsId, "Criar paredes",
+                command.Assembly.Location, command.FullName!)
+            {
+                ToolTip = "Crie paredes e vãos a partir de um arquivo de medidas revisado. As paredes existentes não são alteradas."
+            });
+        }
+
         var quantities = app.GetRibbonPanels(tab).FirstOrDefault(p => p.Name == "Quantitativos")
             ?? app.CreateRibbonPanel(tab, "Quantitativos");
         const string wallsId = "EngineeringBim.MeasureWalls";

@@ -1,8 +1,14 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Comandos Prévia de paredes e Criar paredes
+
+O painel Modelagem ganha dois comandos. Prévia de paredes compara um arquivo de medidas com o projeto aberto, sem alterá-lo. Criar paredes cria as paredes, os vãos retangulares e os tipos que faltam em uma só transação e relê o modelo antes de confirmar. Com qualquer conflito, nada é criado, e paredes existentes nunca são alteradas. O uso está no [guia](Paredes-por-Medidas.md) e as regras, no [ADR-030](../governance/decisions/ADR-030.md), agora aceito.
+
+**Os comandos ainda não foram executados no Revit.** Falta validá-los em cópia antes de gerar uma distribuição.
+
 ## 25/12/2026 — Núcleo para criar paredes a partir de medidas
 
-O núcleo lê um arquivo JSON com linhas de parede e vãos livres, calcula os eixos, recusa medidas inconsistentes e compara o resultado com o modelo, conforme o [ADR-030](../governance/decisions/ADR-030.md), ainda em proposta. Uma casa de 42 m² descrita só pelas medidas internas reproduz os 89,842 m² de alvenaria já conferidos no Revit.
+O núcleo lê um arquivo JSON com linhas de parede e vãos livres, calcula os eixos, recusa medidas inconsistentes e compara o resultado com o modelo, conforme o [ADR-030](../governance/decisions/ADR-030.md). Uma casa de 42 m² descrita só pelas medidas internas reproduz os 89,842 m² de alvenaria já conferidos no Revit.
 
 Ainda não há botão nem escrita no modelo. Os 325 testes locais passaram, nenhum ignorado. Nada foi executado no Revit.
 
