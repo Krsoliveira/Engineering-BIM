@@ -34,7 +34,8 @@ public sealed class ExportVisualViewsCommand : IExternalCommand
                 new WindowInteropHelper(dialog).Owner = application.MainWindowHandle;
             if (dialog.ShowDialog() != true || dialog.Request is not { } request) return Result.Cancelled;
 
-            var details = string.Join("\n", preview.Select(view => $"{view.Id} — {view.Name}"));
+            var details = string.Join("\n", preview.Select(view => $"{view.Id} — {view.Name}\n    Fase {view.Phase ?? "não definida"}"
+                + (configuration.IncludesIfc && view.WallsOutOfPhase is { Total: > 0 } walls ? $" · Paredes fora do IFC pela fase: {walls.Describe()}" : "")));
             using var confirmation = new TaskDialog("Exportar vistas")
             {
                 TitleAutoPrefix = false,
@@ -55,7 +56,8 @@ public sealed class ExportVisualViewsCommand : IExternalCommand
 
             var result = service.Export(document, configuration, request, preview);
             TaskDialog.Show("Exportar vistas", $"Arquivos exportados em {result.Directory}\n"
-                + "A conferência visual e geométrica ainda deve ser realizada.");
+                + string.Concat((result.Manifest.WallPhases ?? []).Select(audit => $"\n{audit.Describe()}\n"))
+                + "\nA conferência visual e geométrica ainda deve ser realizada.");
             return Result.Succeeded;
         }
         catch (Autodesk.Revit.Exceptions.OperationCanceledException)

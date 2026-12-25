@@ -2,7 +2,7 @@
 
 O comando Engineering BIM > Quantitativos > Levantar paredes mede a área líquida das paredes de um IFC já exportado, pelo critério do [ADR-028](../governance/decisions/ADR-028.md). Ele não lê nem altera o modelo aberto.
 
-**O resultado não está liberado para orçamento.** Falta a comparação com um levantamento manual. O IFC exportado pelo plugin ainda não traz a fase, então paredes existentes, a demolir e a construir não são separadas.
+**O resultado não está liberado para orçamento.** Falta a comparação com um levantamento manual. As paredes só são separadas por fase quando o IFC traz essa informação.
 
 ## Como usar
 
@@ -32,7 +32,7 @@ Cada execução cria uma pasta nova.
 
 ## Fase das paredes
 
-O levantamento lê a fase no conjunto `EBIM_Fase` do IFC, conforme o [ADR-029](../governance/decisions/ADR-029.md). A exportação do plugin ainda não grava esse conjunto.
+O levantamento lê a fase no conjunto `EBIM_Fase` do IFC, conforme o [ADR-029](../governance/decisions/ADR-029.md). O comando Exportar vistas grava esse conjunto e confere cada parede com o modelo. IFC exportado por versão anterior não o tem e precisa ser exportado de novo.
 
 | Fase no resultado | Significado |
 |---|---|
@@ -40,7 +40,7 @@ O levantamento lê a fase no conjunto `EBIM_Fase` do IFC, conforme o [ADR-029](.
 | não informada no IFC | O IFC não traz o conjunto |
 | pendente | Dado repetido, vazio ou incompleto. O motivo está em `paredes.csv` |
 
-A fase não muda a área: toda parede continua medida, e o total de alvenaria soma todas as fases. Parede com fase de demolição fica no subtotal da fase em que foi criada. O IFC não traz a ordem das fases nem as paredes demolidas, temporárias ou futuras na fase da vista exportada.
+A fase não muda a área: toda parede continua medida, e o total de alvenaria soma todas as fases. Parede com fase de demolição fica no subtotal da fase em que foi criada. O IFC não traz a ordem das fases nem as paredes demolidas, temporárias ou futuras na fase da vista exportada. Essas paredes são contadas em `manifest.json`, na pasta da exportação.
 
 ## Quando uma parede ou vão fica pendente
 
@@ -52,4 +52,4 @@ Largura e altura do vão são as declaradas no IFC. O programa confere se o sól
 
 ## Validação
 
-O IFC V01 do RES-001 R01 reproduz os valores do ADR-028: 62,318 m² de alvenaria em seis paredes, 6,982 m² de vãos e as paredes 9538 e 9542 sinalizadas. O comando foi validado em cópia no Revit 2026.5 em 25/12/2026, com os limites descritos no ADR. Falta a comparação com um levantamento manual.
+O IFC V01 do RES-001 R01 reproduz os valores do ADR-028: 62,318 m² de alvenaria em seis paredes, 6,982 m² de vãos e as paredes 9538 e 9542 sinalizadas. O comando foi validado em cópia no Revit 2026.5 em 25/12/2026, com os limites descritos no ADR. A separação por fase foi validada na mesma data, com fases simuladas, e os limites estão no [ADR-029](../governance/decisions/ADR-029.md). Falta a comparação com um levantamento manual.

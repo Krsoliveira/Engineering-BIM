@@ -11,7 +11,10 @@ public sealed record VisualExportView(
     bool? RoofHidden,
     ExportVector EyeMeters,
     ExportVector UpDirection,
-    ExportVector ForwardDirection);
+    ExportVector ForwardDirection,
+    string? Phase = null,
+    string? PhaseFilter = null,
+    WallPhaseOmissions? WallsOutOfPhase = null);
 
 public sealed record VisualExportArtifact(
     string ViewId,
@@ -34,6 +37,7 @@ public sealed record VisualExportManifest(
     int? RequestedImageWidthPixels,
     IReadOnlyList<VisualExportView> Views,
     IReadOnlyList<VisualExportArtifact> Artifacts,
-    IReadOnlyList<string> Limitations);
+    IReadOnlyList<string> Limitations,
+    IReadOnlyList<WallPhaseAudit>? WallPhases = null);
 
 public sealed record VisualExportResult(string Directory, VisualExportManifest Manifest);
