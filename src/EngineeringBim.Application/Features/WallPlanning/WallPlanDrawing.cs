@@ -38,12 +38,21 @@ public sealed record WallPlanDrawing(PlanArea Bounds, IReadOnlyList<DrawnWall> W
     private static DrawnWall DrawWall(LayoutWall wall, IReadOnlyList<LayoutWall> walls, WallPlanAction? action)
     {
         // Pairwise is fine: one floor has tens of walls.
-        var crossing = walls.Where(other => IsVertical(other) != IsVertical(wall) && Reaches(other, wall)).ToArray();
-        double start = Start(wall) - CornerAt(Start(wall), crossing), end = End(wall) + CornerAt(End(wall), crossing);
+        var crossing = FindCrossing(wall, walls);
         double label = FindLabelPosition(wall, crossing);
-        return new(wall.Mark, IsVertical(wall), action, Area(wall, start, end),
+        return new(wall.Mark, IsVertical(wall), action, FootprintOf(wall, walls),
             IsVertical(wall) ? wall.StartX : label, IsVertical(wall) ? label : wall.StartY);
     }
+
+    /// <summary>Place taken by the wall in plan, with its corners closed.</summary>
+    internal static PlanArea FootprintOf(LayoutWall wall, IReadOnlyList<LayoutWall> walls)
+    {
+        var crossing = FindCrossing(wall, walls);
+        return Area(wall, Start(wall) - CornerAt(Start(wall), crossing), End(wall) + CornerAt(End(wall), crossing));
+    }
+
+    private static LayoutWall[] FindCrossing(LayoutWall wall, IReadOnlyList<LayoutWall> walls) =>
+        [.. walls.Where(other => IsVertical(other) != IsVertical(wall) && Reaches(other, wall))];
 
     private static DrawnOpening DrawOpening(LayoutWall wall, LayoutOpening opening) => new(opening.Mark, IsVertical(wall),
         opening.SillMillimeters == 0, Area(wall, Start(wall) + opening.StartMillimeters, Start(wall) + opening.EndMillimeters));
@@ -70,7 +79,7 @@ public sealed record WallPlanDrawing(PlanArea Bounds, IReadOnlyList<DrawnWall> W
         return IsVertical(wall) ? new(near, start, far, end) : new(start, near, end, far);
     }
 
-    private static bool IsVertical(LayoutWall wall) => wall.StartX == wall.EndX;
+    internal static bool IsVertical(LayoutWall wall) => wall.StartX == wall.EndX;
     private static double Axis(LayoutWall wall) => IsVertical(wall) ? wall.StartX : wall.StartY;
     private static double Start(LayoutWall wall) => IsVertical(wall) ? wall.StartY : wall.StartX;
     private static double End(LayoutWall wall) => IsVertical(wall) ? wall.EndY : wall.EndX;
