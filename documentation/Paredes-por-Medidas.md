@@ -2,7 +2,7 @@
 
 Os comandos de Engineering BIM > Modelagem desenham paredes e vãos a partir de um arquivo de medidas, pelas regras do [ADR-030](../governance/decisions/ADR-030.md).
 
-Os comandos foram testados no Revit 2026.5 em 25/12/2026, em projeto novo e em cópias. Ainda não fazem parte da versão instalada. As quantidades não estão liberadas para orçamento e nenhuma verificação estrutural é feita.
+Os comandos foram testados no Revit 2026.5 em 25/12/2026, em projeto novo e em cópias. As quantidades não estão liberadas para orçamento e nenhuma verificação estrutural é feita.
 
 ## Como usar
 
