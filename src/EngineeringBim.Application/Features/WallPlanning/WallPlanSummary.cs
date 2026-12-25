@@ -56,5 +56,5 @@ public static class WallPlanSummary
         : Math.Abs(value) <= WallLayoutResolver.ToleranceMillimeters ? ", confere com a informada"
         : $", {Number(Math.Abs(value))} mm {(value > 0 ? "maior" : "menor")} que a informada";
 
-    private static string Number(double value) => value.ToString("#,##0.#", Culture);
+    internal static string Number(double value) => value.ToString("#,##0.#", Culture);
 }

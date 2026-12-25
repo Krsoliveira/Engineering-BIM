@@ -9,7 +9,7 @@ public sealed record ExistingWall(long Id, string? Key, string TypeName, string 
     IReadOnlyList<LayoutOpening> Openings, bool IsDemolished = false);
 
 public sealed record WallPlanInventory(IReadOnlyList<ExistingLevel> Levels, IReadOnlyList<string> Phases,
-    IReadOnlyList<ExistingWallType> WallTypes, IReadOnlyList<ExistingWall> Walls);
+    IReadOnlyList<ExistingWallType> WallTypes, IReadOnlyList<ExistingWall> Walls, double MinimumTypeThicknessMillimeters = 0);
 
 public enum WallPlanAction { Create, Reuse, Conflict }
 
@@ -39,7 +39,7 @@ public static class WallPlanPreview
         var level = inventory.Levels.FirstOrDefault(item => item.Name == configuration.BaseLevel);
         if (level is null) conflicts.Add($"O nível {configuration.BaseLevel} não existe no projeto.");
         if (!inventory.Phases.Contains(configuration.Phase!)) conflicts.Add($"A fase {configuration.Phase} não existe no projeto.");
-        var typesToCreate = CompareTypes(configuration.WallTypes!, inventory.WallTypes, conflicts);
+        var typesToCreate = CompareTypes(configuration.WallTypes!, inventory, conflicts);
         if (level is null) return new(layout, [], typesToCreate, conflicts, layout.Warnings);
 
         var items = layout.Walls.Select(wall => Evaluate(wall, configuration, level.ProjectElevationMillimeters, inventory.Walls)).ToArray();
@@ -51,13 +51,15 @@ public static class WallPlanPreview
     private static string KeyPrefix(WallPlanConfiguration configuration) =>
         $"{configuration.ProjectCode}{KeySeparator}{configuration.BaseLevel}{KeySeparator}";
 
-    private static WallPlanType[] CompareTypes(WallPlanType[] requested, IReadOnlyList<ExistingWallType> existing, List<string> conflicts)
+    private static WallPlanType[] CompareTypes(WallPlanType[] requested, WallPlanInventory inventory, List<string> conflicts)
     {
         var missing = new List<WallPlanType>();
         foreach (var type in requested)
         {
-            var match = existing.FirstOrDefault(item => string.Equals(item.Name, type.Name, StringComparison.OrdinalIgnoreCase));
-            if (match is null) missing.Add(type);
+            var match = inventory.WallTypes.FirstOrDefault(item => string.Equals(item.Name, type.Name, StringComparison.OrdinalIgnoreCase));
+            if (match is null && type.ThicknessMillimeters!.Value < inventory.MinimumTypeThicknessMillimeters)
+                conflicts.Add($"O tipo {type.Name} não pode ser criado: a menor espessura aceita pelo Revit é {WallPlanSummary.Number(inventory.MinimumTypeThicknessMillimeters)} mm.");
+            else if (match is null) missing.Add(type);
             else if (!match.IsBasic) conflicts.Add($"O tipo {type.Name} existe, mas não é uma parede básica.");
             else if (Math.Abs(match.ThicknessMillimeters - type.ThicknessMillimeters!.Value) > ThicknessToleranceMillimeters)
                 conflicts.Add($"O tipo {type.Name} existe com outra espessura.");

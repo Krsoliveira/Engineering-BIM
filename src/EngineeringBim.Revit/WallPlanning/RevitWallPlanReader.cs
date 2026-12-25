@@ -23,7 +23,7 @@ public static class RevitWallPlanReader
             .Where(wall => !wall.IsStackedWallMember && wall.Location is LocationCurve { Curve: Line } && levels.ContainsKey(wall.LevelId))
             .Select(wall => ReadWall(document, wall, levels[wall.LevelId], openings[wall.Id], ManagedWallStorage.ReadKey(wall, schema), phase)).ToArray();
         return new([.. levels.Values.Select(level => new ExistingLevel(level.Name, ToMillimeters(level.ProjectElevation)))],
-            [.. phases.Select(item => item.Name)], types, walls);
+            [.. phases.Select(item => item.Name)], types, walls, ToMillimeters(CompoundStructure.GetMinimumLayerThickness()));
     }
 
     private static ExistingWall ReadWall(Document document, Wall wall, Level level, IEnumerable<Opening> openings, string? key, Phase? phase)
