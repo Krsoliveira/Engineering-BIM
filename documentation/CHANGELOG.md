@@ -1,5 +1,9 @@
 # Engineering-BIM | Histórico de entregas
 
+## 24/12/2026 — Registros da VIS-003 e continuidade
+
+O PR #46 integrou ao IA Memory 22 registros da VIS-003 que só existiam em uma cópia local. Oito receberam novos IDs, porque a main já usava os números originais. O total passou a 112 registros. Estado, roadmap e situação dos ADRs foram revisados sobre a main, e as entradas da VIS-003 abaixo foram recuperadas da mesma cópia.
+
 ## 24/12/2026 — Ponto decimal nos quantitativos IFC corrigidos
 
 A correção dos quantitativos de cobertura passou a gravar todo número REAL com ponto decimal, como exige o formato STEP. O cálculo não mudou. Três testes novos falharam antes da correção e passaram depois; os 142 testes locais passaram, nenhum ignorado. Issue #43, PR #44.
@@ -12,6 +16,10 @@ O PR #41 integrou a reconciliação dos quantitativos de partes extrudadas de co
 
 139 testes locais passaram, e o CI aprovou testes e SBOM. O teste de abertura foi tornado independente de LF/CRLF após falha detectada pelo CI. IA Memory atualizado com evidências e 87 registros. A correção mantém escopo restrito às geometrias documentadas.
 
+
+## 22/12/2026 — Perfil de projeto e regras municipais
+
+Integrados o perfil JSON de projeto (PR #39) e a consulta de regras municipais (PR #40), ambos somente leitura. O perfil foi validado no Revit 2026.5 em cópias de obra nova e de ampliação. A consulta municipal foi validada só em obra nova, com perfil fictício. Nenhuma regra municipal real foi cadastrada.
 
 ## 21/12/2026 — Criação de níveis e plantas
 
@@ -34,6 +42,28 @@ O PR 18 foi integrado à main após o CI passar. As cópias IFC do piloto foram 
 ## VIS-004.B — Implementação local da exportação
 
 Preparados o comando de exportação PNG e IFC4 Reference View, a configuração, os testes portáteis e a documentação. A compilação Release terminou sem erros ou avisos. Os 74 testes portáteis passaram no clone isolado. A exportação real e a conferência geométrica no Revit seguem pendentes de autorização.
+
+## VIS-003 — Inspeção visual com DWG carregado
+
+No Revit 2026.5, a cópia descartável abriu com o DWG no caminho esperado. A V01 mostrou a axonométrica com cobertura verde. A V02 mostrou o mobiliário na vista superior sem cobertura. A API confirmou o estilo Sombreado com arestas.
+
+A consulta retornou duas entradas NotFound sem caminho. Naquela inspeção, a identidade e o efeito dessas entradas permaneciam desconhecidos. O diagnóstico posterior identificou as tabelas de notas-chave e de códigos de montagem, ambas sem caminho. Não foram encontrados valores nesses parâmetros nem etiquetas de nota-chave na cópia. O RVT foi fechado sem salvar e os hashes dos originais e do manifesto restaurado conferiram. O IA Memory recebeu a sessão, o acerto e a observação. O protocolo da referência CAD permanece planejado.
+
+O relatório da inspeção é evidência local e não está no repositório.
+
+## VIS-003 — Validação funcional de nomes e estilo
+
+Ajustada a resolução de nomes para preservar vistas manuais e manter nomes alternativos estáveis. As vistas gerenciadas usam Sombreado com arestas. A compilação Release passou sem avisos ou erros e os 44 testes portáteis passaram.
+
+No Revit 2026.5, o validador em cópia descartável confirmou conflitos, estilos, orientação, cobertura, atualização e repetição. O comando real informou duas criações e depois duas vistas sem alteração. O RVT foi fechado sem salvar e o manifesto foi restaurado. O DWG ausente na abertura foi copiado posteriormente. Naquela etapa, a resolução do DWG e a aparência visual ainda aguardavam conferência. A inspeção posterior está registrada acima.
+
+Registros do IA Memory incluem a ocorrência da referência CAD, a lição e o teste manual planejado. Consulte [a validação](Visualizacao-3D.md#implementa%C3%A7%C3%A3o-local-vis-003).
+
+## VIS-003 — Implementação inicial de V01 e V02
+
+Implementados o planejamento, a configuração JSON, o adaptador Revit e o comando na faixa de opções. Vistas manuais são preservadas. Projetos com vínculos RVT são recusados até haver validação da visibilidade de coberturas vinculadas.
+
+Na implementação inicial, a solução compilou em Release com zero erros e avisos e 41 testes portáteis passaram. A validação no Revit ainda estava pendente naquela entrega. O IA Memory recebeu os registros da etapa e da tentativa de teste com caminho inexistente.
 
 ## Consolidação do piloto e governança local
 

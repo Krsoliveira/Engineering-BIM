@@ -2,10 +2,27 @@
 
 ## Estado atual em 24/12/2026
 
+- **Plugin:** oito comandos na main. Model Inspector, inventário, prévia e criação de níveis e plantas, perfil do projeto, regras municipais, vistas V01/V02 e exportação PNG/IFC.
+- **Instalado no Revit 2026:** distribuição `vis-004-roof-92b8ad4`, validada em 24/12/2026. Ainda **não** contém a gravação dos quantitativos IFC com ponto decimal, integrada depois pelo [PR #44](https://github.com/Krsoliveira/Engineering-BIM/pull/44).
+- **Testes:** 142 aprovados localmente em 24/12/2026, no commit 42925bb, nenhum ignorado. O CI da main passou em `e821dba`; nele, os dois testes com IFC privado são ignorados.
+- **IA Memory:** 112 registros, validade DRAFT e validador pausado. O [PR #46](https://github.com/Krsoliveira/Engineering-BIM/pull/46) integrou 22 registros da VIS-003 que só existiam em uma cópia local.
+- **Issues encerradas:** #3, #8, #9, #43 e #45. As issues #17, #21 e #22 têm entregas integradas e seguem abertas pelos critérios restantes.
+
+## Próximas decisões
+
+- Gerar e instalar uma nova distribuição com o PR #44, com validação no Revit em cópia. Exige autorização.
+- Definir as cotas da próxima obra ([#17](https://github.com/Krsoliveira/Engineering-BIM/issues/17)) e as alturas explícitas por pavimento ([#21](https://github.com/Krsoliveira/Engineering-BIM/issues/21)). Alterações no RVT exigem autorização específica.
+- Conferir no IFC se o volume bruto das paredes com porta já desconta o vão, antes de usar quantitativos em orçamento.
+- Registrar em ADR a decisão que permitiu comandos de escrita e a unidade dos contratos de níveis. Ver ADR-009 e ADR-012 em [Estado dos ADRs](Estado-ADRs.md).
+- Decidir a retomada do validador da memória, a validação do agente de documentação e os cenários adicionais do Model Inspector.
+
+O planejamento está no [roadmap](ROADMAP.md) e o backlog, nas [issues](https://github.com/Krsoliveira/Engineering-BIM/issues).
+
+## Histórico da correção de cobertura em 24/12/2026
+
 A correção de quantitativos IFC da cobertura foi integrada à main no PR #41 (92b8ad4), instalada como padrão no Revit 2026 e validada em nova cópia do RES-001. Caminho, hashes e versão informativa das DLLs carregadas conferidos; exportações V01/V02 e preservação do RVT original aprovadas. Release: artifacts/releases/revit/vis-004-roof-92b8ad4/EngineeringBim.
 
 139 testes locais passaram. CI de PR/main e SBOM portátil passaram; dois testes com IFCs privados são executados localmente. IA Memory com 87 registros, validade DRAFT e validador pausado. Issue #9 com critérios atendidos; próximas pendências estão no [roadmap](ROADMAP.md) e no [IA Memory](../memory/observations/EBIM-OBS-0011.md). O erro de fixture LF/CRLF foi corrigido e registrado em EBIM-ERR/LES/REG-0014.
-
 
 ## Estado histórico em 21/12/2026
 
@@ -16,21 +33,15 @@ A correção de quantitativos IFC da cobertura foi integrada à main no PR #41 (
 - O IA Memory contém 69 entradas. O protocolo sintético EBIM-REG-0004 passou e o erro histórico EBIM-ERR-0004 permanece em investigação. O validador de integridade continua pausado.
 - As cópias IFC foram abertas no BonsaiViewer. A V01 exibiu a cobertura e a V02 mostrou as paredes internas com a cobertura oculta. Uma parede em cada arquivo exibiu atributos e propriedades. A comparação dimensional independente e a validação dos valores para orçamento permanecem pendentes. V03 a V08 e níveis seguem planejados por projeto.
 
-## Automação de níveis e roadmap arquitetônico
+## Histórico da automação de níveis em 21/12/2026
 
 O inventário foi integrado pelo PR 20 e a prévia pelo PR 36. No Revit 2026.5, a prévia identificou o nível existente, simulou um segundo pavimento e apontou conflito de cota. O RVT foi fechado sem salvar. A tolerância é de 1 mm e as cotas são relativas à origem do projeto. A criação segue na issue 17. As issues 21 a 35 organizam arquitetura e engenharia no [roadmap](ROADMAP.md).
 
-## Criação de níveis e plantas
+## Histórico da criação de níveis e plantas em 21/12/2026
+
+Nota de 24/12/2026: a criação foi integrada à main pelo PR #38 em 21/12/2026. A issue #17 registra corte, elevação e recorte 3D verificados em cópia do piloto e em cenário sintético de dois pavimentos. Faltam as cotas da próxima obra e a validação no modelo de produção.
 
 A implementação na branch de criação foi validada em cópia do RES-001 no Revit 2026.5. A criação, repetição, rejeição de conflito e reversão de falha passaram. A cota extrema foi rejeitada pelos limites da API. Foram registrados os casos EBIM-ERR-0009 e 0010, com lições e regressões manuais. As cotas de teste não são cotas aprovadas de projeto. A validação de cortes e do fluxo em projetos adicionais permanece na issue 17.
-
-## Próximas decisões
-
-- Planejar a comparação de medidas do piloto com pontos de referência identificados no modelo e no DWG.
-- Decidir a retomada do validador da memória, a validação do agente de documentação e os cenários adicionais do Model Inspector.
-- Planejar os níveis e as próximas vistas com as cotas aprovadas de cada projeto. Alterações no RVT exigem autorização específica.
-
-A revisão dos estados das decisões está em [Estado dos ADRs](Estado-ADRs.md). O backlog acompanha as [issues](https://github.com/Krsoliveira/Engineering-BIM/issues).
 
 ## Histórico anterior à consolidação do piloto
 
