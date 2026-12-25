@@ -3,18 +3,18 @@
 ## Estado atual em 25/12/2026
 
 - **Plugin:** nove comandos na main. Model Inspector, inventário, prévia e criação de níveis e plantas, perfil do projeto, regras municipais, vistas V01/V02, exportação PNG/IFC e levantamento de paredes.
-- **Instalado no Revit 2026:** distribuição `paredes-538d6a5`, gerada da main e instalada como padrão em 25/12/2026, com o levantamento de paredes do [ADR-028](../governance/decisions/ADR-028.md) e as regras de escrita do [ADR-027](../governance/decisions/ADR-026-027.md). A carga foi conferida em cópia do RES-001 com o levantamento de paredes e o inventário de níveis. A exportação V01/V02 foi validada no mesmo dia com o mesmo pacote, antes da instalação. A criação de níveis e vistas foi validada com um pacote anterior e não foi repetida neste. Os limites estão nos ADRs. A distribuição anterior, `escrita-adr027-f66d827`, foi mantida para restauração.
+- **Instalado no Revit 2026:** distribuição `fase-4b76859`, gerada da main e instalada como padrão em 25/12/2026. Acrescenta a fase das paredes no IFC e no levantamento, conforme o [ADR-029](../governance/decisions/ADR-029.md), e mantém o levantamento do [ADR-028](../governance/decisions/ADR-028.md) e as regras de escrita do [ADR-027](../governance/decisions/ADR-026-027.md). A carga foi conferida em cópia do RES-001 com a exportação V01/V02 e o levantamento de paredes. As fases simuladas foram validadas antes, com o mesmo código-fonte. O inventário de níveis e a criação de níveis e vistas foram validados com pacotes anteriores e não foram repetidos neste. Os limites estão nos ADRs. A distribuição anterior, `paredes-538d6a5`, foi mantida para restauração.
 - **Quantitativos IFC:** a gravação com ponto decimal ([PR #44](https://github.com/Krsoliveira/Engineering-BIM/pull/44)) continua na versão instalada. O piloto não tem valor inteiro nos quantitativos corrigidos; esse caso está coberto só pelos testes automatizados.
-- **Testes:** 230 aprovados localmente em 25/12/2026, no commit `538d6a5`, nenhum ignorado. O CI da main passou no mesmo commit; nele, os três testes com IFC privado são ignorados.
+- **Testes:** 258 aprovados localmente em 25/12/2026, no commit `4b76859`, nenhum ignorado. O CI da main passou no mesmo commit; nele, os três testes com IFC privado são ignorados.
 - **IA Memory:** 113 registros, validade DRAFT e validador pausado. O [PR #46](https://github.com/Krsoliveira/Engineering-BIM/pull/46) integrou 22 registros da VIS-003 que só existiam em uma cópia local.
-- **Issues encerradas:** #3, #8, #9, #43, #45, #47, #49, #51, #53, #55, #57, #59, #61 e #65. As issues #17, #21 e #22 têm entregas integradas e seguem abertas pelos critérios restantes.
+- **Issues encerradas:** #3, #8, #9, #43, #45, #47, #49, #51, #53, #55, #57, #59, #61, #65, #67, #69 e #71. As issues #17, #21 e #22 têm entregas integradas e seguem abertas pelos critérios restantes.
 
 ## Próximas decisões
 
 - Conferir a gravação de valor inteiro (`6.`) em um leitor IFC rigoroso, com amostra fictícia.
 - Definir as cotas da próxima obra ([#17](https://github.com/Krsoliveira/Engineering-BIM/issues/17)) e as alturas explícitas por pavimento ([#21](https://github.com/Krsoliveira/Engineering-BIM/issues/21)). Alterações no RVT exigem autorização específica.
 - Decidir se o aviso de elementos fora do IFC pela fase deve cobrir também cobertura, piso e outras categorias. Hoje conta só paredes.
-- Comparar o [levantamento de paredes](Levantamento-Paredes.md) com um levantamento manual. Antes de usar em orçamento, faltam também instalar a gravação da fase, já validada em cópia ([ADR-029](../governance/decisions/ADR-029.md)), e a conferência do caderno vigente do SINAPI. Ver também a [regra de uso do IFC](Visualizacao-3D.md#volume-das-paredes-no-ifc).
+- Comparar o [levantamento de paredes](Levantamento-Paredes.md) com um levantamento manual. Antes de usar em orçamento, falta também a conferência do caderno vigente do SINAPI. Ver também a [regra de uso do IFC](Visualizacao-3D.md#volume-das-paredes-no-ifc).
 - Decidir a retomada do validador da memória, a validação do agente de documentação e os cenários adicionais do Model Inspector.
 
 O planejamento está no [roadmap](ROADMAP.md) e o backlog, nas [issues](https://github.com/Krsoliveira/Engineering-BIM/issues).
