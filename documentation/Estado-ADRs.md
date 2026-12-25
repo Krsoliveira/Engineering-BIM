@@ -1,6 +1,6 @@
 # Estado de implementação dos ADRs
 
-Revisão em 24/12/2026, sobre a main `e821dba`. As decisões originais permanecem nos [ADRs 001 a 015](../governance/decisions/ADR-001-015.md) e [016 a 025](../governance/decisions/ADR-016-025.md). Os estados abaixo descrevem a implementação observada nessa revisão.
+Revisão em 24/12/2026, sobre a main `e821dba`. As decisões originais permanecem nos [ADRs 001 a 015](../governance/decisions/ADR-001-015.md) e [016 a 025](../governance/decisions/ADR-016-025.md). As decisões 026 e 027, aceitas em 25/12/2026, estão em [arquivo próprio](../governance/decisions/ADR-026-027.md). Os estados abaixo descrevem a implementação observada nessa revisão.
 
 | ADR | Estado | Evidência ou limite |
 |---|---|---|
@@ -12,10 +12,10 @@ Revisão em 24/12/2026, sobre a main `e821dba`. As decisões originais permanece
 | 006 | Implementado | Domain e Application sem referência Autodesk |
 | 007 | Implementado | Composição explícita no Host |
 | 008 | Implementado | xUnit e testes de arquitetura executados localmente e no CI |
-| 009 | Parcial | Conversão de posições na exportação. Cálculos de engenharia ainda exigem casos e tolerâncias. **Decisão pendente:** o ADR prevê comprimentos em metros, e os contratos de níveis usam milímetros, com a unidade no nome |
+| 009 | Parcial | Conversão de posições na exportação. Cálculos de engenharia ainda exigem casos e tolerâncias. A unidade dos contratos de cotas foi revista no [ADR-026](../governance/decisions/ADR-026-027.md) |
 | 010 | Implementado | SDK e caches isolados no D |
 | 011 | Parcial | Build 26.5.10.38 validado. Outras builds exigem nova verificação |
-| 012 | Implementado no escopo inicial | Cinco comandos de consulta são somente leitura. A criação de níveis, as vistas e a exportação usam transação; a configuração temporária da exportação é revertida. **Decisão pendente:** o ADR exige decisão posterior para escrita, ainda não registrada em ADR |
+| 012 | Implementado no escopo inicial | Cinco comandos de consulta são somente leitura. A criação de níveis, as vistas e a exportação usam transação; a configuração temporária da exportação é revertida. A decisão posterior exigida para escrita está no [ADR-027](../governance/decisions/ADR-026-027.md) |
 | 013 | Implementado | Identificadores em inglês e documentação em português |
 | 014 | Parcial | O perfil municipal registra fonte, dispositivo e vigência, sem regra real cadastrada. Regras normativas de cálculo ainda não implementadas |
 | 015 | Parcial | Model Inspector, inventário, prévia e criação de níveis implementados. Consulta geral de elementos e quantitativos pendente |
@@ -29,5 +29,7 @@ Revisão em 24/12/2026, sobre a main `e821dba`. As decisões originais permanece
 | 023 | Planejado | Nenhuma janela modeless ou ExternalEvent implementado |
 | 024 | Parcial | Manifestos de outros plugins preservados nos testes realizados. Outras combinações seguem sem validação |
 | 025 | Implementado | Testes portáteis e SBOM no CI. Build Autodesk permanece local |
+| 026 | Implementado no escopo atual | Contratos de cotas em milímetros. A conversão para cálculo será feita e testada com o primeiro cálculo que usar cotas |
+| 027 | Parcial | Escrita, confirmação e transação existentes. Faltam quatro ajustes: compartilhamento de trabalho, transação já aberta, estado da reversão e avisos do Revit |
 
 As evidências estão na [solução](../EngineeringBim.slnx), nos [adaptadores](../src/EngineeringBim.Revit), no [Host](../src/EngineeringBim.Revit.Host), nos [testes](../tests) e no [workflow](../.github/workflows/ci.yml). A revisão registra o estado de implementação sem alterar as decisões aprovadas.

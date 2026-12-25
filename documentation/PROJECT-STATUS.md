@@ -13,7 +13,7 @@
 - Conferir a gravação de valor inteiro (`6.`) em um leitor IFC rigoroso, com amostra fictícia.
 - Definir as cotas da próxima obra ([#17](https://github.com/Krsoliveira/Engineering-BIM/issues/17)) e as alturas explícitas por pavimento ([#21](https://github.com/Krsoliveira/Engineering-BIM/issues/21)). Alterações no RVT exigem autorização específica.
 - Definir o critério de medição das paredes antes de usar quantitativos em orçamento. No piloto, o volume bruto do IFC já desconta vãos até o piso e não desconta vãos com peitoril; ver a [regra de uso](Visualizacao-3D.md#volume-das-paredes-no-ifc).
-- Registrar em ADR a decisão que permitiu comandos de escrita e a unidade dos contratos de níveis. Ver ADR-009 e ADR-012 em [Estado dos ADRs](Estado-ADRs.md).
+- Planejar os quatro ajustes que o [ADR-027](../governance/decisions/ADR-026-027.md), aceito em 25/12/2026, exige nos comandos de escrita. Eles pedem issue e PR próprios, testes e validação no Revit.
 - Decidir a retomada do validador da memória, a validação do agente de documentação e os cenários adicionais do Model Inspector.
 
 O planejamento está no [roadmap](ROADMAP.md) e o backlog, nas [issues](https://github.com/Krsoliveira/Engineering-BIM/issues).
