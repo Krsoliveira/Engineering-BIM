@@ -1,5 +1,11 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Distribuição com ponto decimal instalada
+
+A distribuição `vis-004-decimal-d35b62b`, gerada da main no commit d35b62b, foi validada em cópia do RES-001 no Revit 2026.5 e instalada como padrão, com backup do manifesto e recibo. Em duas exportações, V01 e V02 diferiram da referência de 24/12/2026 só em três linhas de data e identificador de versão, e os PNGs foram idênticos. O RVT original foi preservado e não foi concedida confiança permanente.
+
+O piloto não tem valor inteiro nos quantitativos corrigidos, então a correção do PR #44 segue demonstrada pelos testes de EBIM-REG-0015. A leitura em validador IFC rigoroso continua pendente. Os 142 testes locais passaram, nenhum ignorado.
+
 ## 24/12/2026 — Registros da VIS-003 e continuidade
 
 O PR #46 integrou ao IA Memory 22 registros da VIS-003 que só existiam em uma cópia local. Oito receberam novos IDs, porque a main já usava os números originais. O total passou a 112 registros. Estado, roadmap e situação dos ADRs foram revisados sobre a main, e as entradas da VIS-003 abaixo foram recuperadas da mesma cópia.
@@ -8,7 +14,7 @@ O PR #46 integrou ao IA Memory 22 registros da VIS-003 que só existiam em uma c
 
 A correção dos quantitativos de cobertura passou a gravar todo número REAL com ponto decimal, como exige o formato STEP. O cálculo não mudou. Três testes novos falharam antes da correção e passaram depois; os 142 testes locais passaram, nenhum ignorado. Issue #43, PR #44.
 
-A validação no Revit e em leitor IFC rigoroso está pendente. O plugin instalado só recebe a correção em nova distribuição. O erro, a lição e a regressão estão em EBIM-ERR/LES/REG-0015, e o IA Memory passa a ter 90 registros.
+Nesta data, a validação no Revit e em leitor IFC rigoroso estava pendente; ver a entrada de 25/12/2026. O plugin instalado só recebe a correção em nova distribuição. O erro, a lição e a regressão estão em EBIM-ERR/LES/REG-0015, e o IA Memory passa a ter 90 registros.
 
 ## 24/12/2026 — Correção IFC publicada e plugin padrão validado
 

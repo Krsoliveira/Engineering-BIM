@@ -1,16 +1,16 @@
 # Engineering-BIM | Estado e retomada
 
-## Estado atual em 24/12/2026
+## Estado atual em 25/12/2026
 
 - **Plugin:** oito comandos na main. Model Inspector, inventário, prévia e criação de níveis e plantas, perfil do projeto, regras municipais, vistas V01/V02 e exportação PNG/IFC.
-- **Instalado no Revit 2026:** distribuição `vis-004-roof-92b8ad4`, validada em 24/12/2026. Ainda **não** contém a gravação dos quantitativos IFC com ponto decimal, integrada depois pelo [PR #44](https://github.com/Krsoliveira/Engineering-BIM/pull/44).
-- **Testes:** 142 aprovados localmente em 24/12/2026, no commit 42925bb, nenhum ignorado. O CI da main passou em `e821dba`; nele, os dois testes com IFC privado são ignorados.
+- **Instalado no Revit 2026:** distribuição `vis-004-decimal-d35b62b`, instalada como padrão em 25/12/2026, com a gravação dos quantitativos IFC com ponto decimal ([PR #44](https://github.com/Krsoliveira/Engineering-BIM/pull/44)). Em cópia do RES-001, duas exportações de V01 e V02 saíram iguais à referência de 24/12/2026, exceto data e identificador de versão. O piloto não tem valor inteiro nos quantitativos corrigidos; esse caso está coberto só pelos testes automatizados. A distribuição anterior, `vis-004-roof-92b8ad4`, foi mantida para restauração.
+- **Testes:** 142 aprovados localmente em 25/12/2026, no commit `d35b62b`, nenhum ignorado. O CI da main passou no mesmo commit; nele, os dois testes com IFC privado são ignorados.
 - **IA Memory:** 112 registros, validade DRAFT e validador pausado. O [PR #46](https://github.com/Krsoliveira/Engineering-BIM/pull/46) integrou 22 registros da VIS-003 que só existiam em uma cópia local.
-- **Issues encerradas:** #3, #8, #9, #43 e #45. As issues #17, #21 e #22 têm entregas integradas e seguem abertas pelos critérios restantes.
+- **Issues encerradas:** #3, #8, #9, #43, #45 e #47. As issues #17, #21 e #22 têm entregas integradas e seguem abertas pelos critérios restantes.
 
 ## Próximas decisões
 
-- Gerar e instalar uma nova distribuição com o PR #44, com validação no Revit em cópia. Exige autorização.
+- Conferir a gravação de valor inteiro (`6.`) em um leitor IFC rigoroso, com amostra fictícia.
 - Definir as cotas da próxima obra ([#17](https://github.com/Krsoliveira/Engineering-BIM/issues/17)) e as alturas explícitas por pavimento ([#21](https://github.com/Krsoliveira/Engineering-BIM/issues/21)). Alterações no RVT exigem autorização específica.
 - Conferir no IFC se o volume bruto das paredes com porta já desconta o vão, antes de usar quantitativos em orçamento.
 - Registrar em ADR a decisão que permitiu comandos de escrita e a unidade dos contratos de níveis. Ver ADR-009 e ADR-012 em [Estado dos ADRs](Estado-ADRs.md).
