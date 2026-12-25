@@ -1,5 +1,9 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Distribuição com os ícones instalada
+
+A distribuição `icones-1115a70`, gerada da main no commit 1115a70, foi instalada como padrão no Revit 2026, com backup do manifesto e recibo. Ela substitui a `pisos-a2c086b`, mantida para restauração. Em cópia de um projeto de teste de 42 m², os onze ícones apareceram no tema escuro, o Model Inspector e o Inventário de níveis abriram e a prévia mostrou 9 paredes, 10 vãos, 2 pisos e o contorno de 41,870 m² sem alterar o modelo. As DLLs Host, Application e Revit vieram da pasta nova, com hashes corretos; a Domain não foi carregada pelos comandos executados. A cópia foi fechada sem salvar. Os demais comandos não foram repetidos nessa conferência. Não foi concedida confiança permanente.
+
 ## 25/12/2026 — Ícones nos botões do Revit
 
 Os onze botões da aba Engineering BIM ganham ícones próprios, com uma cor por painel e versões para os temas claro e escuro. Antes, sem imagem, o espaço do ícone ficava vazio. Os nomes passam a ocupar duas linhas. Os comandos não mudam. Nenhuma dependência nova.
