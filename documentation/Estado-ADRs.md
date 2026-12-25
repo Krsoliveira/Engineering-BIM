@@ -30,6 +30,6 @@ Revisão em 24/12/2026, sobre a main `e821dba`. As decisões originais permanece
 | 024 | Parcial | Manifestos de outros plugins preservados nos testes realizados. Outras combinações seguem sem validação |
 | 025 | Implementado | Testes portáteis e SBOM no CI. Build Autodesk permanece local |
 | 026 | Implementado no escopo atual | Contratos de cotas em milímetros. A conversão para cálculo será feita e testada com o primeiro cálculo que usar cotas |
-| 027 | Parcial | Regras implementadas na criação de níveis e na geração de vistas, com testes automatizados. Falta validar em cópia no Revit |
+| 027 | Implementado no escopo atual | Regras na criação de níveis e na geração de vistas, com testes automatizados e validação em cópia do RES-001. Modelo compartilhado continua recusado |
 
 As evidências estão na [solução](../EngineeringBim.slnx), nos [adaptadores](../src/EngineeringBim.Revit), no [Host](../src/EngineeringBim.Revit.Host), nos [testes](../tests) e no [workflow](../.github/workflows/ci.yml). A revisão registra o estado de implementação sem alterar as decisões aprovadas.
