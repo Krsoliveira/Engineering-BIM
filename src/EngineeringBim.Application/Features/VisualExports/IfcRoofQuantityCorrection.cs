@@ -114,7 +114,7 @@ public static class IfcRoofQuantityCorrection
                     .SelectMany(e => References(e.Fields[4])).Distinct().Count() != 1)
                     throw new InvalidDataException("Quantitativo compartilhado não pode ser corrigido isoladamente.");
                 var fields = (string[])q.Fields.Clone();
-                fields[3] = value.ToString("R", Invariant);
+                fields[3] = StepReal(value);
                 string whitespace = Regex.Match(step.Substring(q.Start, q.Length), @"^\s*").Value;
                 patches.Add(q.Id, whitespace + $"#{q.Id}={q.Type}({string.Join(',', fields)})");
                 changes.Add(new(slab.Id, q.Id, q.Fields[0].Trim('\''), Number(q.Fields[3]), value));
@@ -132,6 +132,14 @@ public static class IfcRoofQuantityCorrection
         double n = double.Parse(s, NumberStyles.Float, Invariant);
         if (!double.IsFinite(n)) throw new InvalidDataException("Número IFC não finito.");
         return n;
+    }
+    /// <summary>ISO 10303-21 requires a decimal point in every REAL, also before an exponent.</summary>
+    private static string StepReal(double value)
+    {
+        string text = value.ToString("R", Invariant);
+        if (text.Contains('.')) return text;
+        int exponent = text.IndexOf('E');
+        return exponent < 0 ? text + "." : text.Insert(exponent, ".");
     }
     private static int Reference(string s) => int.Parse(s.Trim().TrimStart('#'), Invariant);
     private static IEnumerable<int> References(string s) => Split(Unwrap(s), ',').Select(x => Reference(x.Text));

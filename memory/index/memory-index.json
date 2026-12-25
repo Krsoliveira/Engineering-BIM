@@ -3150,6 +3150,112 @@
       "relatedRegressions": [],
       "mode": "AUTOMATED",
       "testRef": "tests/EngineeringBim.Application.Tests/IfcRoofQuantityCorrectionTests.cs::RejectsOpeningsAndSharedQuantities"
+    },
+    {
+      "id": "EBIM-ERR-0015",
+      "type": "error",
+      "path": "errors/EBIM-ERR-0015.md",
+      "status": "FIXED",
+      "title": "Quantitativo corrigido gravado no IFC sem ponto decimal",
+      "stage": "VIS-004 / correção do IFC exportado",
+      "category": "formato IFC",
+      "context": "IfcRoofQuantityCorrection na main 7b14799; .NET 10; independente da versão do Revit",
+      "createdOn": "2026-12-24",
+      "updatedOn": "2026-12-24",
+      "validity": "DRAFT",
+      "tags": [
+        "ifc",
+        "step",
+        "real",
+        "ponto-decimal",
+        "quantitativos",
+        "regressao"
+      ],
+      "evidence": [
+        "../src/EngineeringBim.Application/Features/VisualExports/IfcRoofQuantityCorrection.cs",
+        "../tests/EngineeringBim.Application.Tests/IfcRoofQuantityCorrectionTests.cs"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [],
+      "relatedLessons": [
+        "EBIM-LES-0015"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0015"
+      ],
+      "severity": "LOW",
+      "nonObvious": true
+    },
+    {
+      "id": "EBIM-LES-0015",
+      "type": "lesson",
+      "path": "lessons/EBIM-LES-0015.md",
+      "status": "DRAFT",
+      "title": "Conferir o texto gravado e não só o valor em memória",
+      "stage": "VIS-004 / correção do IFC exportado",
+      "category": "formato IFC",
+      "context": "IfcRoofQuantityCorrection na main 7b14799; .NET 10; independente da versão do Revit",
+      "createdOn": "2026-12-24",
+      "updatedOn": "2026-12-24",
+      "validity": "DRAFT",
+      "tags": [
+        "ifc",
+        "step",
+        "real",
+        "ponto-decimal",
+        "quantitativos",
+        "regressao"
+      ],
+      "evidence": [
+        "../src/EngineeringBim.Application/Features/VisualExports/IfcRoofQuantityCorrection.cs",
+        "../tests/EngineeringBim.Application.Tests/IfcRoofQuantityCorrectionTests.cs"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0015"
+      ],
+      "relatedLessons": [],
+      "relatedRegressions": [
+        "EBIM-REG-0015"
+      ]
+    },
+    {
+      "id": "EBIM-REG-0015",
+      "type": "regression",
+      "path": "regressions/EBIM-REG-0015.md",
+      "status": "PASSED",
+      "title": "Gravar REAL do STEP com ponto decimal em qualquer grandeza e cultura",
+      "stage": "VIS-004 / correção do IFC exportado",
+      "category": "formato IFC",
+      "context": "IfcRoofQuantityCorrection na main 7b14799; .NET 10; independente da versão do Revit",
+      "createdOn": "2026-12-24",
+      "updatedOn": "2026-12-24",
+      "validity": "DRAFT",
+      "tags": [
+        "ifc",
+        "step",
+        "real",
+        "ponto-decimal",
+        "quantitativos",
+        "regressao"
+      ],
+      "evidence": [
+        "../src/EngineeringBim.Application/Features/VisualExports/IfcRoofQuantityCorrection.cs",
+        "../tests/EngineeringBim.Application.Tests/IfcRoofQuantityCorrectionTests.cs"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0015"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0015"
+      ],
+      "relatedRegressions": [],
+      "mode": "AUTOMATED",
+      "testRef": "tests/EngineeringBim.Application.Tests/IfcRoofQuantityCorrectionTests.cs::WritesCorrectedQuantitiesAsStepReals"
     }
   ]
 }

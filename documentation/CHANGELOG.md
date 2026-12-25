@@ -1,5 +1,11 @@
 # Engineering-BIM | Histórico de entregas
 
+## 24/12/2026 — Ponto decimal nos quantitativos IFC corrigidos
+
+A correção dos quantitativos de cobertura passou a gravar todo número REAL com ponto decimal, como exige o formato STEP. O cálculo não mudou. Três testes novos falharam antes da correção e passaram depois; os 142 testes locais passaram, nenhum ignorado. Issue #43, PR #44.
+
+A validação no Revit e em leitor IFC rigoroso está pendente. O plugin instalado só recebe a correção em nova distribuição. O erro, a lição e a regressão estão em EBIM-ERR/LES/REG-0015, e o IA Memory passa a ter 90 registros.
+
 ## 24/12/2026 — Correção IFC publicada e plugin padrão validado
 
 O PR #41 integrou a reconciliação dos quantitativos de partes extrudadas de cobertura, preservando IFC bruto, geometria e GUIDs. A distribuição vis-004-roof-92b8ad4 foi registrada como padrão e validada em nova sessão Revit com cópia do RES-001, sem salvar ou alterar o original. V01/V02 passaram nas auditorias independentes; áreas e volumes conferiram com a geometria e o volume nativo.
