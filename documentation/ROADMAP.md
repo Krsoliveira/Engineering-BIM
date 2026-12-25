@@ -71,7 +71,7 @@ A prioridade após a primeira integração é consolidar as instruções, os age
 | FND-006.E | Opcional | Avaliar regras por subdiretório quando houver necessidade e raiz identificável |
 | FND-007 | Configurado localmente | Agente de documentação definido em .codex/agents/documentation.toml. Descoberta no cliente ainda não validada |
 | FND-008 | Pendente | Planejar skills reutilizáveis com entradas, procedimentos e critérios de aceitação |
-| FND-009 | Parcial | Git local vinculado ao repositório privado, labels, milestones e issues criadas. Revisão do conteúdo e regras de branch acompanhadas nas issues de governança |
+| FND-009 | Parcial | Git local vinculado ao repositório do GitHub, público desde 25/12/2026, labels, milestones e issues criadas. Revisão do conteúdo e regras de branch acompanhadas nas issues de governança |
 | FND-010 | Parcial | Workflow preparado. Os 26 testes portáteis passaram localmente. Execução no GitHub e revisão completa de segurança pendentes |
 | EDU-001 | Pendente | Trilha personalizada de C#, Revit API, BIM e engenharia com exercícios e avaliação |
 | RES-001 | Piloto iniciado | V01 e V02 produzidas em cópia de trabalho. Estudos técnicos, demais vistas e automação pendentes |
