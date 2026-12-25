@@ -1,8 +1,8 @@
 # Engineering-BIM | Histórico de entregas
 
-## 25/12/2026 — Propostas de ADR sobre unidades e escrita
+## 25/12/2026 — ADRs sobre unidades e escrita no modelo
 
-O ADR-026 propõe milímetros nos contratos de cotas e metros nos cálculos. O ADR-027 propõe classes e regras para comandos que gravam no modelo e lista quatro diferenças no código atual. As duas propostas aguardam decisão. Nenhum código mudou.
+O ADR-026 define milímetros nos contratos de cotas e metros nos cálculos. O ADR-027 define classes e regras para comandos que gravam no modelo. Os dois foram aceitos. Nenhum código mudou, e os quatro ajustes exigidos pelo ADR-027 continuam pendentes.
 
 ## 25/12/2026 — Regra de uso do volume das paredes no IFC
 
