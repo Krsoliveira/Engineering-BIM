@@ -8,6 +8,8 @@ public sealed record IfcEntity(int Id, string Type, string[] Fields, int Start, 
 /// <summary>Entities of an ISO 10303-21 file. A reader for the entities used here, not a schema validator.</summary>
 public sealed class IfcStepDocument
 {
+    // A comment before an entity must not hide it.
+    internal const string LeadingTrivia = @"^(?:\s|/\*.*?\*/)*";
     private readonly Dictionary<int, IfcEntity> _entities = [];
 
     private IfcStepDocument() { }
@@ -20,7 +22,7 @@ public sealed class IfcStepDocument
         var document = new IfcStepDocument();
         foreach (var slice in IfcStepValue.Split(step, ';'))
         {
-            var m = Regex.Match(slice.Text, @"^\s*#(\d+)\s*=\s*(IFC[A-Z0-9_]+)\s*\((.*)\)\s*$",
+            var m = Regex.Match(slice.Text, LeadingTrivia + @"#(\d+)\s*=\s*(IFC[A-Z0-9_]+)\s*\((.*)\)\s*$",
                 RegexOptions.Singleline | RegexOptions.CultureInvariant);
             if (!m.Success) continue;
             int id = int.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture);

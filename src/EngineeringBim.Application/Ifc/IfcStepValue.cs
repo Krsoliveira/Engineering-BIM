@@ -1,4 +1,6 @@
 using System.Globalization;
+using System.Text;
+using System.Text.RegularExpressions;
 
 namespace EngineeringBim.Application.Ifc;
 
@@ -12,6 +14,20 @@ public static class IfcStepValue
         double n = double.Parse(s, NumberStyles.Float, CultureInfo.InvariantCulture);
         if (!double.IsFinite(n)) throw new InvalidDataException("Número IFC não finito.");
         return n;
+    }
+
+    /// <summary>Decodes a STEP string, or returns null for an omitted value.</summary>
+    public static string? Text(string s)
+    {
+        s = s.Trim();
+        if (s == "$") return null;
+        if (s.Length < 2 || s[0] != '\'' || s[^1] != '\'') throw new InvalidDataException("Texto IFC inválido.");
+        return Regex.Replace(s[1..^1], @"''|\\\\|\\S\\(.)|\\X\\([0-9A-F]{2})|\\X2\\((?:[0-9A-F]{4})+)\\X0\\", m =>
+            m.Value == "''" ? "'"
+            : m.Value == @"\\" ? @"\"
+            : m.Groups[1].Success ? ((char)(m.Groups[1].Value[0] + 128)).ToString()
+            : m.Groups[2].Success ? ((char)Convert.ToByte(m.Groups[2].Value, 16)).ToString()
+            : Encoding.BigEndianUnicode.GetString(Convert.FromHexString(m.Groups[3].Value)));
     }
 
     public static int Reference(string s) => int.Parse(s.Trim().TrimStart('#'), CultureInfo.InvariantCulture);
