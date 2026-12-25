@@ -2,7 +2,7 @@
 
 O comando Engineering BIM > Quantitativos > Levantar paredes mede a área líquida das paredes de um IFC já exportado, pelo critério do [ADR-028](../governance/decisions/ADR-028.md). Ele não lê nem altera o modelo aberto.
 
-**O resultado não está liberado para orçamento.** O IFC não informa a fase, então paredes existentes, a demolir e a construir não são separadas. Falta também a comparação com um levantamento manual.
+**O resultado não está liberado para orçamento.** Falta a comparação com um levantamento manual. O IFC exportado pelo plugin ainda não traz a fase, então paredes existentes, a demolir e a construir não são separadas.
 
 ## Como usar
 
@@ -25,10 +25,22 @@ Cada execução cria uma pasta nova.
 
 | Arquivo | Conteúdo |
 |---|---|
-| `resumo.csv` | Subtotais por categoria, tipo e espessura |
-| `paredes.csv` | Área líquida e conferência de cada parede |
+| `resumo.csv` | Subtotais por categoria, tipo, espessura e fase de criação |
+| `paredes.csv` | Área líquida, conferência e fases de cada parede |
 | `vaos.csv` | Largura, altura e área de cada vão |
 | `levantamento.json` | Todos os dados, com os hashes do IFC e da classificação e as limitações |
+
+## Fase das paredes
+
+O levantamento lê a fase no conjunto `EBIM_Fase` do IFC, conforme o [ADR-029](../governance/decisions/ADR-029.md). A exportação do plugin ainda não grava esse conjunto.
+
+| Fase no resultado | Significado |
+|---|---|
+| Nome da fase | Fase de criação, como está no modelo |
+| não informada no IFC | O IFC não traz o conjunto |
+| pendente | Dado repetido, vazio ou incompleto. O motivo está em `paredes.csv` |
+
+A fase não muda a área: toda parede continua medida, e o total de alvenaria soma todas as fases. Parede com fase de demolição fica no subtotal da fase em que foi criada. O IFC não traz a ordem das fases nem as paredes demolidas, temporárias ou futuras na fase da vista exportada.
 
 ## Quando uma parede ou vão fica pendente
 

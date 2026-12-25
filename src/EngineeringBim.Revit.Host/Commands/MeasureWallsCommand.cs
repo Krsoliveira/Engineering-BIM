@@ -49,17 +49,19 @@ public sealed class MeasureWallsCommand : IExternalCommand
         var takeoff = result.Takeoff;
         var details = new StringBuilder();
         foreach (var s in takeoff.Subtotals)
-            details.AppendLine($"{s.Category} · {s.TypeName ?? "sem tipo"}: {Format(s.NetAreaSquareMeters)} m² em {s.MeasuredWalls} parede(s), {s.WallsForReview} a revisar");
+            details.AppendLine($"{s.Category} · {s.TypeName ?? "sem tipo"} · fase {WallTakeoffReport.DescribePhase(s.PhaseStatus, s.CreatedPhase)}: {Format(s.NetAreaSquareMeters)} m² em {s.MeasuredWalls} parede(s), {s.WallsForReview} a revisar");
         foreach (var line in takeoff.Lines.Where(line => !line.CountsInSubtotal))
             details.AppendLine($"Revisar parede {line.Wall.Tag}: " + (line.Check.Status == WallAreaStatus.Divergent
                 ? $"a área difere do volume em {Format(line.Check.DifferenceSquareMeters!.Value)} m²." : line.Wall.PendingReason));
+        foreach (var line in takeoff.Lines.Where(line => line.Wall.Phase.PendingReason is not null))
+            details.AppendLine($"Fase pendente na parede {line.Wall.Tag}: {line.Wall.Phase.PendingReason}");
         int pendingOpenings = takeoff.Lines.Sum(line => line.Wall.Openings.Count(opening => opening.PendingReason is not null));
         using var dialog = new TaskDialog(Title)
         {
             TitleAutoPrefix = false,
             MainInstruction = $"Alvenaria: {Format(takeoff.MasonryNetAreaSquareMeters)} m² de área líquida",
             MainContent = $"Paredes a revisar: {takeoff.Subtotals.Sum(s => s.WallsForReview)} · Vãos pendentes: {pendingOpenings}"
-                + $"\nFase {WallTakeoffReport.Phase} · Resultado {WallTakeoffReport.Release}.\nArquivos em {result.Directory}",
+                + $"\nFase {WallTakeoffReport.DescribePhases(takeoff)}. O total soma todas as fases.\nResultado {WallTakeoffReport.Release}.\nArquivos em {result.Directory}",
             ExpandedContent = details.ToString(),
             FooterText = "Engineering BIM · Consulta somente leitura",
             CommonButtons = TaskDialogCommonButtons.Close

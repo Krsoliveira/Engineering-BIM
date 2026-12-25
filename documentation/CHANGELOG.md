@@ -1,5 +1,11 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Levantamento de paredes por fase
+
+O levantamento passa a ler a fase de criação e a de demolição no conjunto `EBIM_Fase` do IFC e separa os subtotais pelo nome da fase de criação, conforme o [ADR-029](../governance/decisions/ADR-029.md). Parede sem fase ou com fase pendente continua medida. No piloto, os 62,318 m² não mudam.
+
+Os 240 testes locais passaram, nenhum ignorado. A exportação do plugin ainda não grava a fase, e o comando não foi executado no Revit com esta mudança. A versão instalada não mudou.
+
 ## 25/12/2026 — Distribuição com o levantamento de paredes instalada
 
 A distribuição `paredes-538d6a5`, gerada da main no commit 538d6a5, foi instalada como padrão no Revit 2026, com backup do manifesto e recibo. Ela substitui a `escrita-adr027-f66d827`, mantida para restauração. Em cópia do RES-001, o levantamento de paredes repetiu os 62,318 m² e o inventário de níveis funcionou. As DLLs Host, Application, Domain e Revit vieram da pasta nova, com hashes corretos, e a cópia foi fechada sem alterações. Os demais comandos não foram repetidos nessa conferência. Não foi concedida confiança permanente.

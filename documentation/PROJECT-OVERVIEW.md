@@ -37,6 +37,6 @@ O núcleo usa `net10.0`. Os dois projetos Autodesk usam `net10.0-windows`, x64 e
 
 ## Referências para manutenção
 
-- [Estado de implementação dos ADRs](Estado-ADRs.md) e [ADRs 001–015](../governance/decisions/ADR-001-015.md) e [ADRs 016–025](../governance/decisions/ADR-016-025.md), além dos [ADRs 026 e 027](../governance/decisions/ADR-026-027.md) e do [ADR 028](../governance/decisions/ADR-028.md), registram decisões e o estágio de implementação na data de cada registro.
+- [Estado de implementação dos ADRs](Estado-ADRs.md) e [ADRs 001–015](../governance/decisions/ADR-001-015.md) e [ADRs 016–025](../governance/decisions/ADR-016-025.md), além dos [ADRs 026 e 027](../governance/decisions/ADR-026-027.md), do [ADR 028](../governance/decisions/ADR-028.md) e do [ADR 029](../governance/decisions/ADR-029.md), registram decisões e o estágio de implementação na data de cada registro.
 - [global.json](../global.json) seleciona SDK e Microsoft Testing Platform. [Directory.Build.props](../Directory.Build.props) define propriedades comuns. [Directory.Packages.props](../Directory.Packages.props) centraliza versões e [NuGet.Config](../NuGet.Config) define a fonte e o cache.
 - Os testes de Domain, Application e arquitetura são independentes da execução do Revit. A solução completa requer as bibliotecas Autodesk locais. Para engenharia, documentar unidades, hipóteses, limites, normas consultadas e revisão técnica antes de qualquer uso executivo.

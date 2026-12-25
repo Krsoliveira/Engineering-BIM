@@ -152,6 +152,62 @@ public sealed class WallTakeoffTests
         Assert.Equal(24, takeoff.MasonryNetAreaSquareMeters, 9);
     }
 
+    // Phase set written by the exporter, on the same wall. The names are the ones of the file, never "existing" or "new".
+    private static string WithPhase(string properties, string references) =>
+        Change("ENDSEC;", properties + $"#62=IFCPROPERTYSET('f',$,'EBIM_Fase',$,({references}));"
+            + "#63=IFCRELDEFINESBYPROPERTIES('r7',$,$,$,(#10),#62);\nENDSEC;");
+
+    private static string Label(int id, string name, string value) => $"#{id}=IFCPROPERTYSINGLEVALUE('{name}',$,{value},$);";
+
+    [Fact]
+    public void ReadsTheCreationAndDemolitionPhases()
+    {
+        var step = WithPhase(Label(60, "FaseCriacao", @"IFCLABEL('Constru\X\E7\X\E3o; =1 d''\X2\00E1\X0\gua')") + Label(61, "FaseDemolicao", "IFCLABEL('Etapa (2)')"), "#60,#61");
+        Assert.Equal(new WallPhase("Construção; =1 d'água", "Etapa (2)", null), Single(step).Phase);
+        Assert.Equal(WallPhaseStatus.Informed, Single(step).Phase.Status);
+    }
+
+    [Fact]
+    public void WallWithoutThePhaseSetIsMeasuredAsNotInformed()
+    {
+        var takeoff = WallTakeoff.Build(IfcWallReader.Read(Sample), Rules("alvenaria"));
+        Assert.Equal((WallPhaseStatus.NotInformed, null, 12d),
+            (takeoff.Subtotals[0].PhaseStatus, takeoff.Subtotals[0].CreatedPhase, takeoff.MasonryNetAreaSquareMeters));
+    }
+
+    public static TheoryData<string, string> UnreliablePhases => new()
+    {
+        { Label(60, "FaseCriacao", "IFCLABEL('A')") + Label(61, "FaseCriacao", "IFCLABEL('B')"), "#60,#61" }, // contradictory
+        { Label(60, "FaseDemolicao", "IFCLABEL('A')"), "#60" }, // demolition without creation
+        { Label(60, "FaseCriacao", "$"), "#60" },
+        { Label(60, "FaseCriacao", "IFCLABEL(' ')"), "#60" },
+        { Label(60, "FaseCriacao", "IFCREAL(1.)"), "#60" },
+        { Label(60, "FaseCriacao", "IFCLABEL('A')") + "#64=IFCRELDEFINESBYPROPERTIES('r8',$,$,$,(#10),#62);", "#60" }
+    };
+
+    [Theory]
+    [MemberData(nameof(UnreliablePhases))]
+    public void UnreliablePhaseIsPendingAndTheAreaIsStillMeasured(string properties, string references)
+    {
+        var wall = Single(WithPhase(properties, references));
+        Assert.Equal(WallPhaseStatus.Pending, wall.Phase.Status);
+        var takeoff = WallTakeoff.Build([wall], Rules("alvenaria"));
+        Assert.Equal(12, takeoff.MasonryNetAreaSquareMeters, 9);
+        Assert.Equal(WallPhaseStatus.Pending, Assert.Single(takeoff.Subtotals).PhaseStatus);
+    }
+
+    [Fact]
+    public void SeparatesTheSameTypeByCreationPhaseWithoutChangingTheTotal()
+    {
+        var wall = Single(Sample);
+        var takeoff = WallTakeoff.Build([wall with { Phase = new("Nova", null, null) }, wall with { Phase = new("Antiga", "Nova", null) },
+            wall with { Phase = new("Antiga", null, null) }, wall, wall with { Phase = WallPhase.Pending("x") }, wall with { Phase = WallPhase.Pending("y") }],
+            Rules("alvenaria"));
+        Assert.Equal(["Antiga", "Nova", null, null], takeoff.Subtotals.Select(s => s.CreatedPhase));
+        Assert.Equal([24d, 12d, 12d, 24d], takeoff.Subtotals.Select(s => s.NetAreaSquareMeters));
+        Assert.Equal(72, takeoff.MasonryNetAreaSquareMeters, 9);
+    }
+
     [Fact]
     public void WallAfterACommentIsNotLost() =>
         Assert.Equal("w1", Single(Change("#10=IFCWALL(", "/* nota; */ #10=IFCWALL(")).GlobalId);
@@ -188,6 +244,7 @@ public sealed class WallTakeoffTests
         var takeoff = WallTakeoff.Build(IfcWallReader.Read(File.ReadAllText(file)),
             new(1, "RES-001", [new(masonry, "alvenaria"), new(beam, "fora"), new(closing, "separado")]));
         Assert.Equal(62.318, takeoff.MasonryNetAreaSquareMeters, 6);
+        Assert.Equal("não informada no IFC", WallTakeoffReport.DescribePhases(takeoff));
         Assert.Equal(["alvenaria", "fora", "separado"], takeoff.Subtotals.Select(s => s.Category));
         Assert.Equal([6, 4, 2], takeoff.Subtotals.Select(s => s.MeasuredWalls));
         Assert.Equal([6.982, 0, 0], takeoff.Subtotals.Select(s => Math.Round(s.OpeningAreaSquareMeters, 6)));

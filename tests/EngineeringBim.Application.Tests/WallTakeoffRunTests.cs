@@ -51,6 +51,25 @@ public sealed class WallTakeoffRunTests : IDisposable
         Assert.Equal("100;200;o1;2000,0;1500,0;3,000;", File.ReadAllLines(Path.Combine(folder, "vaos.csv"))[1]);
     }
 
+    [Fact]
+    public void WritesThePhaseNamesAndTheirLimits()
+    {
+        const string phase = "#60=IFCPROPERTYSINGLEVALUE('FaseCriacao',$,IFCLABEL('=Etapa;1'),$);"
+            + "#61=IFCPROPERTYSINGLEVALUE('FaseDemolicao',$,IFCLABEL('Etapa 2'),$);#62=IFCPROPERTYSET('f',$,'EBIM_Fase',$,(#60,#61));"
+            + "#63=IFCRELDEFINESBYPROPERTIES('r7',$,$,$,(#10),#62);\nENDSEC;";
+        var folder = Run(WallTakeoffTests.Sample.Replace("ENDSEC;", phase, StringComparison.Ordinal)).Directory;
+        Assert.EndsWith(";\"'=Etapa;1\";não liberado para orçamento", File.ReadAllLines(Path.Combine(folder, "resumo.csv"))[1], StringComparison.Ordinal);
+        Assert.EndsWith(";\"'=Etapa;1\";não liberado para orçamento;Etapa 2;", File.ReadAllLines(Path.Combine(folder, "paredes.csv"))[1], StringComparison.Ordinal);
+        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(folder, "levantamento.json")));
+        var root = json.RootElement;
+        Assert.Equal("informada no IFC", root.GetProperty("phase").GetString());
+        Assert.Equal("=Etapa;1", root.GetProperty("subtotals")[0].GetProperty("createdPhase").GetString());
+        Assert.Equal("Etapa 2", root.GetProperty("walls")[0].GetProperty("wall").GetProperty("phase").GetProperty("demolished").GetString());
+        var limits = root.GetProperty("limitations").EnumerateArray().Select(item => item.GetString()!).ToArray();
+        Assert.Contains(limits, text => text.Contains("fase de demolição", StringComparison.Ordinal));
+        Assert.DoesNotContain(limits, text => text.Contains("sem fase confiável", StringComparison.Ordinal));
+    }
+
     [Theory]
     [InlineData("'=1+1'", "'=1+1;w1;")]
     [InlineData("'a;\"b'", "\"a;\"\"b\";w1;")]
