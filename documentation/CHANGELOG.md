@@ -1,5 +1,11 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Núcleo para criar paredes a partir de medidas
+
+O núcleo lê um arquivo JSON com linhas de parede e vãos livres, calcula os eixos, recusa medidas inconsistentes e compara o resultado com o modelo, conforme o [ADR-030](../governance/decisions/ADR-030.md), ainda em proposta. Uma casa de 42 m² descrita só pelas medidas internas reproduz os 89,842 m² de alvenaria já conferidos no Revit.
+
+Ainda não há botão nem escrita no modelo. Os 325 testes locais passaram, nenhum ignorado. Nada foi executado no Revit.
+
 ## 25/12/2026 — Distribuição com o enquadramento das imagens instalada
 
 A distribuição `enquadramento-74a452e`, gerada da main no commit 74a452e, foi instalada como padrão no Revit 2026, com backup do manifesto e recibo. Ela substitui a `aviso-a5eeb4b`, mantida para restauração. Em cópia do RES-001, Vistas V01 / V02 atualizou as duas vistas e a repetição não alterou nada. A exportação saiu com os níveis ocultos e com PNGs idênticos aos da validação anterior, e o levantamento da V01 repetiu os 62,318 m². As DLLs Host, Application, Domain e Revit vieram da pasta nova, com hashes corretos, e a cópia foi fechada sem salvar. Os demais comandos não foram repetidos nessa conferência. Não foi concedida confiança permanente.

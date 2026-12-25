@@ -1,0 +1,60 @@
+using System.Globalization;
+
+namespace EngineeringBim.Application.Features.WallPlanning;
+
+/// <summary>Text shown before creating walls. The preview and the confirmation use the same one.</summary>
+public static class WallPlanSummary
+{
+    public const int MaximumListed = 8;
+    private static readonly CultureInfo Culture = CultureInfo.GetCultureInfo("pt-BR");
+
+    public static string Format(WallPlanConfiguration configuration, WallPlanPreviewResult preview)
+    {
+        ArgumentNullException.ThrowIfNull(configuration);
+        ArgumentNullException.ThrowIfNull(preview);
+        var lines = new List<string>();
+        if (preview.Layout is { } layout)
+        {
+            var create = preview.Items.Where(item => item.Action == WallPlanAction.Create).ToArray();
+            lines.Add($"Nível {configuration.BaseLevel} · Fase {configuration.Phase} · Altura {Number(configuration.WallHeightMillimeters!.Value)} mm");
+            lines.Add($"Origem: X {Number(configuration.Origin!.XMillimeters!.Value)} mm, Y {Number(configuration.Origin.YMillimeters!.Value)} mm");
+            lines.Add($"Largura total: {Number(layout.WidthMillimeters)} mm{Closure(layout.WidthDifferenceMillimeters)}");
+            lines.Add($"Comprimento total: {Number(layout.DepthMillimeters)} mm{Closure(layout.DepthDifferenceMillimeters)}");
+            lines.Add($"Criar: {create.Length} parede(s), {create.Sum(item => item.Wall.Openings.Count)} vão(s), {preview.TypesToCreate.Count} tipo(s) de parede");
+            lines.Add($"Reutilizar: {preview.Items.Count(item => item.Action == WallPlanAction.Reuse)} parede(s)");
+        }
+        var conflicts = preview.Conflicts.Concat(preview.Items.Where(item => item.Action == WallPlanAction.Conflict)
+            .Select(item => $"Parede {item.Wall.Mark}: {item.Explanation}")).ToArray();
+        AddList(lines, "Conflitos", conflicts);
+        AddList(lines, "Avisos", preview.Warnings);
+        return string.Join("\n", lines);
+    }
+
+    public static string FormatWalls(WallPlanPreviewResult preview)
+    {
+        ArgumentNullException.ThrowIfNull(preview);
+        return string.Join("\n", preview.Items.Select(item =>
+            $"{item.Wall.Mark} · {item.Wall.WallType} · {Number(item.Wall.LengthMillimeters)} mm entre eixos · {item.Wall.Openings.Count} vão(s) · {Describe(item.Action)}"));
+    }
+
+    private static string Describe(WallPlanAction action) => action switch
+    {
+        WallPlanAction.Create => "Criar",
+        WallPlanAction.Reuse => "Reutilizar",
+        _ => "Conflito"
+    };
+
+    private static void AddList(List<string> lines, string title, IReadOnlyList<string> items)
+    {
+        if (items.Count == 0) return;
+        lines.Add($"\n{title} ({items.Count}):");
+        lines.AddRange(items.Take(MaximumListed).Select(item => $"• {item}"));
+        if (items.Count > MaximumListed) lines.Add($"Mais {items.Count - MaximumListed} não listados.");
+    }
+
+    private static string Closure(double? difference) => difference is not double value ? ", sem medida para conferir"
+        : Math.Abs(value) <= WallLayoutResolver.ToleranceMillimeters ? ", confere com a informada"
+        : $", {Number(Math.Abs(value))} mm {(value > 0 ? "maior" : "menor")} que a informada";
+
+    private static string Number(double value) => value.ToString("#,##0.#", Culture);
+}
