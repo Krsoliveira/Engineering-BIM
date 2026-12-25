@@ -1,10 +1,14 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Distribuição com a fase das paredes instalada
+
+A distribuição `fase-4b76859`, gerada da main no commit 4b76859, foi instalada como padrão no Revit 2026, com backup do manifesto e recibo. Ela substitui a `paredes-538d6a5`, mantida para restauração. Em cópia do RES-001, a exportação gravou a fase nas 14 paredes de cada IFC, e o levantamento da V01 repetiu os 62,318 m², agora em "Construção nova". As DLLs Host, Application, Domain e Revit vieram da pasta nova, com hashes corretos, e a cópia foi fechada sem alterações. Os demais comandos não foram repetidos nessa conferência. Não foi concedida confiança permanente.
+
 ## 25/12/2026 — Fase das paredes na exportação IFC
 
 A exportação grava a fase de criação e a de demolição de cada parede, relê o IFC e termina com erro se alguma fase não conferir com o modelo. Antes de confirmar, mostra a fase de cada vista e as paredes que ficarão fora. As omitidas são registradas no manifesto e no relatório. Regras no [ADR-029](../governance/decisions/ADR-029.md).
 
-Os 258 testes locais passaram, nenhum ignorado. A exportação e o levantamento por fase foram validados em cópia do RES-001 no Revit 2026.5, com as fases originais e com fases simuladas. A cópia foi fechada sem salvar e o manifesto foi restaurado. A mudança não está na versão instalada.
+Os 258 testes locais passaram, nenhum ignorado. A exportação e o levantamento por fase foram validados em cópia do RES-001 no Revit 2026.5, com as fases originais e com fases simuladas. A cópia foi fechada sem salvar e o manifesto foi restaurado. A instalação está na entrega acima.
 
 O teste mostrou que o aviso conta só paredes: cobertura e piso fora do IFC pela fase não são informados. Detalhes e limites no ADR-029.
 
@@ -12,7 +16,7 @@ O teste mostrou que o aviso conta só paredes: cobertura e piso fora do IFC pela
 
 O levantamento passa a ler a fase de criação e a de demolição no conjunto `EBIM_Fase` do IFC e separa os subtotais pelo nome da fase de criação, conforme o [ADR-029](../governance/decisions/ADR-029.md). Parede sem fase ou com fase pendente continua medida. No piloto, os 62,318 m² não mudam.
 
-Os 240 testes locais passaram, nenhum ignorado. A validação no Revit está na entrega acima. A versão instalada não mudou.
+Os 240 testes locais passaram, nenhum ignorado. A validação no Revit e a instalação estão nas entregas acima.
 
 ## 25/12/2026 — Distribuição com o levantamento de paredes instalada
 
