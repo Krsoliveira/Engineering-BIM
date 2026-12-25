@@ -25,7 +25,7 @@ Prévia de paredes e a confirmação de Criar paredes mostram a casa desenhada a
 
 Confira se cada espaço tem porta: o plugin não avisa quando falta. Se as medidas não permitem calcular a casa, a janela mostra só os erros. Só o botão **Criar paredes** confirma; Não, Enter, Esc e fechar a janela não criam nada.
 
-A janela com a planta e a leitura da planilha ainda não foram testadas dentro do Revit.
+A janela não foi testada com zoom do Windows em 150% nem com dois monitores.
 
 ## Como preencher a planilha
 
