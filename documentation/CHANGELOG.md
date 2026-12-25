@@ -4,7 +4,7 @@
 
 Os onze botões da aba Engineering BIM ganham ícones próprios, com uma cor por painel e versões para os temas claro e escuro. Antes, sem imagem, o espaço do ícone ficava vazio. Os nomes passam a ocupar duas linhas. Os comandos não mudam. Nenhuma dependência nova.
 
-Conferido por testes automatizados e pela leitura dos ícones na DLL compilada. Falta validar no Revit, inclusive a troca de tema com o programa aberto. Nesta entrega, os ícones ainda não faziam parte da versão instalada.
+Conferido por testes automatizados e no Revit 2026, em cópia de um projeto de teste: os onze ícones apareceram no tema escuro e trocaram junto com o tema, com o programa aberto, na ida para o claro e na volta. O botão Model Inspector abriu normalmente; os outros dez não foram clicados. Não foram vistos os ícones pequenos nem a troca pela tela de Opções. Nesta entrega, os ícones ainda não faziam parte da versão instalada.
 
 ## 25/12/2026 — Distribuição com os pisos instalada
 
