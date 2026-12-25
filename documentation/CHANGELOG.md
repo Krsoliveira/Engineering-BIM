@@ -4,7 +4,7 @@
 
 A exportação passa a informar, antes e depois, as coberturas e os pisos que a fase da vista deixa fora do IFC. O manifesto ganha o campo `elementPhases`; os campos existentes não mudam. O conteúdo do IFC é o mesmo. Regras e limites no [ADR-029](../governance/decisions/ADR-029.md).
 
-Os 266 testes locais passaram, nenhum ignorado. A regra foi conferida com quatro IFC reais do piloto. Falta validar no Revit, e a mudança não está na versão instalada.
+Os 267 testes locais passaram, nenhum ignorado. O aviso foi validado em cópia do RES-001 no Revit 2026.5, com as fases originais e em dois cenários simulados. A cópia foi fechada sem salvar e o manifesto foi restaurado. A concordância do texto dos pisos foi corrigida depois do teste. A mudança não está na versão instalada.
 
 ## 25/12/2026 — Distribuição com a fase das paredes instalada
 
