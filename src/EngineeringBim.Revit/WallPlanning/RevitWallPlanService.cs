@@ -1,14 +1,16 @@
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using EngineeringBim.Application.Features.WallPlanning;
+using EngineeringBim.Revit.FloorPlanning;
 using EngineeringBim.Revit.ModelWriting;
 using EngineeringBim.Revit.VisualViews;
 
 namespace EngineeringBim.Revit.WallPlanning;
 
-public sealed record WallPlanResult(int CreatedWalls, int CreatedOpenings, int CreatedTypes, int ReusedWalls, IReadOnlyList<string> Warnings);
+public sealed record WallPlanResult(int CreatedWalls, int CreatedOpenings, int CreatedTypes, int ReusedWalls,
+    int CreatedFloors, int CreatedFloorTypes, int ReusedFloors, IReadOnlyList<string> Warnings);
 
-/// <summary>ADR-030: creates the missing walls in one transaction. Existing walls are only read.</summary>
+/// <summary>ADR-030 and ADR-032: creates the missing walls and floors in one transaction. Existing ones are only read.</summary>
 public sealed class RevitWallPlanService(UIApplication application)
 {
     private sealed record Target(Level Level, Phase Phase, WallType? TypeToDuplicate, string ProjectCode);
@@ -16,23 +18,21 @@ public sealed class RevitWallPlanService(UIApplication application)
     public WallPlanPreviewResult Preview(Document document, WallPlanConfiguration configuration)
     {
         ValidateDocument(document);
-        // Sem esta recusa, as paredes seriam criadas e os pisos do arquivo ficariam de fora em silêncio.
-        if (configuration.Floors is { Length: > 0 })
-            throw new InvalidOperationException("O arquivo informa pisos, e esta versão ainda não os cria. Nada foi criado.");
         return WallPlanPreview.Create(configuration, RevitWallPlanReader.Read(document, configuration.Phase));
     }
 
     public WallPlanResult Apply(Document document, WallPlanConfiguration configuration)
     {
         var plan = Preview(document, configuration);
-        if (!plan.CanApply) throw new InvalidOperationException("Resolva todos os conflitos antes de criar paredes.");
+        if (!plan.CanApply) throw new InvalidOperationException("Resolva todos os conflitos antes de criar.");
         var items = plan.Items.Where(item => item.Action == WallPlanAction.Create).ToArray();
-        int reused = plan.Items.Count - items.Length;
-        if (items.Length == 0) return new WallPlanResult(0, 0, 0, reused, []);
+        var floors = RevitFloorCreator.FindItemsToCreate(plan.Floors);
+        int reused = plan.Items.Count - items.Length, reusedFloors = (plan.Floors?.Items.Count ?? 0) - floors.Length;
+        if (items.Length == 0 && floors.Length == 0) return new WallPlanResult(0, 0, 0, reused, 0, 0, reusedFloors, []);
         var target = FindTarget(document, configuration, plan);
         EnsureWithinRevitLimits(items);
 
-        using var transaction = new Transaction(document, "Criar paredes por medidas");
+        using var transaction = new Transaction(document, "Criar paredes e pisos por medidas");
         if (transaction.Start() != TransactionStatus.Started)
             throw new InvalidOperationException("Não foi possível iniciar a transação.");
 
@@ -46,14 +46,20 @@ public sealed class RevitWallPlanService(UIApplication application)
             transaction.SetFailureHandlingOptions(options);
 
             foreach (var type in plan.TypesToCreate) CreateType(target.TypeToDuplicate!, type);
-            CreateWalls(document, items, target);
+            if (items.Length > 0) CreateWalls(document, items, target);
+            if (floors.Length > 0)
+            {
+                RevitFloorCreator.CreateTypes(document, plan.Floors!.TypesToCreate);
+                RevitFloorCreator.CreateFloors(document, floors, plan.Floors.Outline!, target.Level, target.Phase, target.ProjectCode);
+            }
             EnsureModelMatchesTheFile(document, configuration);
 
             var status = transaction.Commit();
             if (status != TransactionStatus.Committed)
                 throw new InvalidOperationException("A transação não foi confirmada. " +
                     (failures.Messages.Count == 0 ? status.ToString() : string.Join(" | ", failures.Messages)));
-            return new WallPlanResult(items.Length, items.Sum(item => item.Wall.Openings.Count), plan.TypesToCreate.Count, reused, failures.Warnings);
+            return new WallPlanResult(items.Length, items.Sum(item => item.Wall.Openings.Count), plan.TypesToCreate.Count, reused,
+                floors.Length, plan.Floors?.TypesToCreate.Count ?? 0, reusedFloors, failures.Warnings);
         }
         catch (Exception error)
         {
@@ -92,7 +98,7 @@ public sealed class RevitWallPlanService(UIApplication application)
     private static void CreateWalls(Document document, WallPlanItem[] items, Target target)
     {
         var types = BasicTypes(document).ToLookup(type => type.Name, StringComparer.OrdinalIgnoreCase);
-        var schema = ManagedWallStorage.GetOrCreateSchema();
+        var schema = ManagedElementStorage.Walls.GetOrCreateSchema();
         var created = items.Select(item => (Definition: item.Wall, Wall: CreateWall(document, item, types[item.Wall.WallType].First(), target, schema))).ToArray();
         document.Regenerate();
         foreach (var (definition, wall) in created)
@@ -111,7 +117,7 @@ public sealed class RevitWallPlanService(UIApplication application)
         if (!wall.IsPhaseCreatedValid(target.Phase.Id))
             throw new InvalidOperationException($"A parede {definition.Mark} não aceita a fase {target.Phase.Name}.");
         wall.CreatedPhaseId = target.Phase.Id;
-        ManagedWallStorage.Mark(wall, item.Key, schema);
+        ManagedElementStorage.Walls.Mark(wall, item.Key, schema);
         return wall;
     }
 
@@ -126,14 +132,12 @@ public sealed class RevitWallPlanService(UIApplication application)
         document.Create.NewOpening(wall, Corner(opening.StartMillimeters, opening.SillMillimeters), Corner(opening.EndMillimeters, opening.TopMillimeters));
     }
 
-    // Relê o modelo e repete a comparação: depois de criar, toda parede do arquivo precisa ser reutilizável.
+    // Relê o modelo e repete a comparação: depois de criar, toda parede e todo piso do arquivo precisam ser reutilizáveis.
     private static void EnsureModelMatchesTheFile(Document document, WallPlanConfiguration configuration)
     {
         var check = WallPlanPreview.Create(configuration, RevitWallPlanReader.Read(document, configuration.Phase));
-        var divergent = check.Items.FirstOrDefault(item => item.Action != WallPlanAction.Reuse);
-        if (!check.CanApply || check.TypesToCreate.Count > 0 || divergent is not null)
-            throw new InvalidOperationException("O resultado diverge do arquivo de medidas. " +
-                (divergent is null ? string.Join(" ", check.Conflicts) : $"Parede {divergent.Wall.Mark}: {divergent.Explanation}"));
+        if (!check.IsAlreadyInTheModel)
+            throw new InvalidOperationException($"O resultado diverge do arquivo de medidas. {WallPlanSummary.DescribeDivergence(check)}");
     }
 
     private static XYZ ToPoint(double x, double y, double z) =>

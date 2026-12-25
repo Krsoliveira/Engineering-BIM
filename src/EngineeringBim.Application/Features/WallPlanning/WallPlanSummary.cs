@@ -48,6 +48,16 @@ public static class WallPlanSummary
             $"{item.Floor.Mark} · {item.Floor.Type.Name} · {Number(item.Floor.Type.ThicknessMillimeters)} mm · topo {Number(item.Floor.TopOffsetMillimeters)} mm · {Describe(item.Action, preview.CanApply)}"));
     }
 
+    /// <summary>What differs from the file after creating, for the error that undoes everything.</summary>
+    public static string DescribeDivergence(WallPlanPreviewResult preview)
+    {
+        ArgumentNullException.ThrowIfNull(preview);
+        return string.Join(" ", preview.Conflicts.Concat(preview.Floors?.Conflicts ?? [])
+            .Concat(preview.Items.Where(item => item.Action != WallPlanAction.Reuse).Select(item => $"Parede {item.Wall.Mark}: {item.Explanation}"))
+            .Concat((preview.Floors?.Items ?? []).Where(item => item.Action != WallPlanAction.Reuse).Select(item => $"Piso {item.Floor.Mark}: {item.Explanation}"))
+            .Take(MaximumListed));
+    }
+
     public static string Describe(WallPlanAction action, bool canApply) => action switch
     {
         WallPlanAction.Create => canApply ? "Criar" : "Sem conflito",

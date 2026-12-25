@@ -12,7 +12,7 @@ namespace EngineeringBim.Revit.Host.Commands;
 [Transaction(TransactionMode.Manual)]
 public sealed class ApplyWallPlanCommand : IExternalCommand
 {
-    private const string Title = "Criar paredes";
+    private const string Title = "Criar paredes e pisos";
 
     public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
     {
@@ -22,7 +22,7 @@ public sealed class ApplyWallPlanCommand : IExternalCommand
             var document = app.ActiveUIDocument?.Document;
             if (document is null || document.IsFamilyDocument)
             {
-                TaskDialog.Show(Title, "Abra um projeto para criar as paredes.");
+                TaskDialog.Show(Title, "Abra um projeto para criar paredes e pisos.");
                 return Result.Cancelled;
             }
             if (WallPlanFileDialog.Select() is not { } file) return Result.Cancelled;
@@ -45,6 +45,7 @@ public sealed class ApplyWallPlanCommand : IExternalCommand
             var warnings = ModelWarningSummary.Format(result.Warnings);
             TaskDialog.Show(Title,
                 $"Paredes criadas: {result.CreatedWalls}\nVãos criados: {result.CreatedOpenings}\nTipos de parede criados: {result.CreatedTypes}\nParedes reutilizadas: {result.ReusedWalls}"
+                + $"\nPisos criados: {result.CreatedFloors}\nTipos de piso criados: {result.CreatedFloorTypes}\nPisos reutilizados: {result.ReusedFloors}"
                 + (warnings.Length == 0 ? "" : $"\n\n{warnings}")
                 + "\n\nO arquivo não foi salvo.");
             return Result.Succeeded;
@@ -55,12 +56,12 @@ public sealed class ApplyWallPlanCommand : IExternalCommand
         }
         catch (Exception error)
         {
-            message = $"Não foi possível criar as paredes. {error.Message}";
+            message = $"Não foi possível criar paredes e pisos. {error.Message}";
             return Result.Failed;
         }
     }
 
     private static bool Confirm(UIApplication app, Document document, string summary, WallPlanPreviewResult preview) =>
-        new WallPlanPreviewDialog(Title, $"Criar paredes em {document.Title}?",
-            summary + "\n\nAs paredes existentes não serão alteradas. O arquivo não será salvo automaticamente.", preview, "Criar paredes").ShowOver(app.MainWindowHandle);
+        new WallPlanPreviewDialog(Title, $"Criar paredes e pisos em {document.Title}?",
+            summary + "\n\nAs paredes e os pisos existentes não serão alterados. O arquivo não será salvo automaticamente.", preview, Title).ShowOver(app.MainWindowHandle);
 }

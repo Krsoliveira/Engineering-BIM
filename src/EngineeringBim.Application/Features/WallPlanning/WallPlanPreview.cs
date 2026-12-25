@@ -25,6 +25,10 @@ public sealed record WallPlanPreviewResult(WallLayout? Layout, IReadOnlyList<Wal
 {
     public bool CanApply => Layout is not null && Conflicts.Count == 0 && Items.All(item => item.Action != WallPlanAction.Conflict)
         && Floors?.CanApply != false;
+
+    /// <summary>True when applying the file again would create nothing.</summary>
+    public bool IsAlreadyInTheModel => CanApply && TypesToCreate.Count == 0 && Items.All(item => item.Action == WallPlanAction.Reuse)
+        && (Floors is null || Floors.TypesToCreate.Count == 0 && Floors.Items.All(item => item.Action == WallPlanAction.Reuse));
 }
 
 /// <summary>ADR-030: compares the measures with the model. Existing walls are never changed, only reused or reported.</summary>
