@@ -1,12 +1,14 @@
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using EngineeringBim.Application.Features.LevelPlanning;
+using EngineeringBim.Revit.ModelWriting;
 using EngineeringBim.Revit.Readers;
 using EngineeringBim.Revit.VisualViews;
 
 namespace EngineeringBim.Revit.LevelPlanning;
 
-public sealed record LevelPlanResult(int CreatedLevels, int CreatedPlans, int ReusedLevels);
+public sealed record LevelPlanResult(
+    int CreatedLevels, int CreatedPlans, int ReusedLevels, IReadOnlyList<string> Warnings);
 
 public sealed class RevitLevelPlanService(UIApplication application)
 {
@@ -32,7 +34,7 @@ public sealed class RevitLevelPlanService(UIApplication application)
                 ?? throw new InvalidOperationException("O projeto não possui tipo de planta de piso.")
             : null;
         if (plan.All(item => item.Action == LevelPlanAction.Reuse && !item.NeedsFloorPlan))
-            return new LevelPlanResult(0, 0, plan.Count);
+            return new LevelPlanResult(0, 0, plan.Count, []);
 
         using var transaction = new Transaction(document, "Criar níveis e plantas");
         if (transaction.Start() != TransactionStatus.Started)
@@ -85,20 +87,19 @@ public sealed class RevitLevelPlanService(UIApplication application)
             if (status != TransactionStatus.Committed)
                 throw new InvalidOperationException("A transação não foi confirmada. " +
                     (failures.Messages.Count == 0 ? status.ToString() : string.Join(" | ", failures.Messages)));
-            return new LevelPlanResult(levelsCreated, plansCreated, reused);
+            return new LevelPlanResult(levelsCreated, plansCreated, reused, failures.Warnings);
         }
-        catch
+        catch (Exception error)
         {
-            if (transaction.GetStatus() == TransactionStatus.Started) transaction.RollBack();
+            RevitModelWriting.RollBackOrWarn(transaction, error);
             throw;
         }
     }
 
     private void ValidateDocument(Document document)
     {
-        if (document is null || !document.IsValidObject || document.IsFamilyDocument
-            || document.IsLinked || document.IsReadOnly
-            || !document.Equals(application.ActiveUIDocument?.Document))
-            throw new InvalidOperationException("Abra um projeto válido e editável.");
+        RevitModelWriting.EnsureWritable(document);
+        if (!document.Equals(application.ActiveUIDocument?.Document))
+            throw new InvalidOperationException("O documento ativo mudou. Execute o comando novamente.");
     }
 }

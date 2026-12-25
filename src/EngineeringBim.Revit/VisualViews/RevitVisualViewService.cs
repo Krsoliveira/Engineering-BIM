@@ -1,10 +1,12 @@
 using Autodesk.Revit.DB;
 using View = Autodesk.Revit.DB.View;
 using EngineeringBim.Application.Features.VisualViews;
+using EngineeringBim.Revit.ModelWriting;
 
 namespace EngineeringBim.Revit.VisualViews;
 
-public sealed record VisualViewResult(int Created, int Updated, int Unchanged);
+public sealed record VisualViewResult(
+    int Created, int Updated, int Unchanged, IReadOnlyList<string> Warnings);
 
 public sealed class RevitVisualViewService
 {
@@ -36,7 +38,7 @@ public sealed class RevitVisualViewService
             return (Item: item, View: view, NeedsChange: view is null || NeedsChange(view, item.Definition, roofId));
         }).ToArray();
 
-        if (work.All(item => !item.NeedsChange)) return new VisualViewResult(0, 0, work.Length);
+        if (work.All(item => !item.NeedsChange)) return new VisualViewResult(0, 0, work.Length, []);
 
         var type = new FilteredElementCollector(document).OfClass(typeof(ViewFamilyType))
             .Cast<ViewFamilyType>().Where(t => t.ViewFamily == ViewFamily.ThreeDimensional)
@@ -84,24 +86,18 @@ public sealed class RevitVisualViewService
             if (status != TransactionStatus.Committed)
                 throw new InvalidOperationException("A transação das vistas não foi confirmada. "
                     + (failures.Messages.Count == 0 ? status.ToString() : string.Join(" | ", failures.Messages)));
-            return new VisualViewResult(created, updated, unchanged);
+            return new VisualViewResult(created, updated, unchanged, failures.Warnings);
         }
         catch (Exception error)
         {
-            if (transaction.GetStatus() == TransactionStatus.Started)
-            {
-                var status = transaction.RollBack();
-                if (status != TransactionStatus.RolledBack)
-                    throw new InvalidOperationException($"A reversão da transação retornou {status}.", error);
-            }
+            RevitModelWriting.RollBackOrWarn(transaction, error);
             throw;
         }
     }
 
     private static void ValidateDocument(Document document)
     {
-        if (document is null || !document.IsValidObject || document.IsFamilyDocument || document.IsLinked || document.IsReadOnly)
-            throw new InvalidOperationException("Abra um projeto válido e editável para gerenciar as vistas.");
+        RevitModelWriting.EnsureWritable(document);
         if (new FilteredElementCollector(document).OfClass(typeof(RevitLinkInstance)).Any())
             throw new InvalidOperationException("O projeto contém vínculos RVT. A visibilidade de coberturas vinculadas exige validação específica.");
     }
