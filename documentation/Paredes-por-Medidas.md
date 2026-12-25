@@ -2,7 +2,7 @@
 
 Os comandos de Engineering BIM > Modelagem desenham paredes e vãos a partir de um arquivo de medidas, pelas regras do [ADR-030](../governance/decisions/ADR-030.md).
 
-Os comandos foram testados no Revit 2026.5 em 25/12/2026, em projeto novo e em cópias. **A espessura mínima, a Marca com o código da obra e o texto da prévia com conflito mudaram depois desse teste e ainda não foram conferidos no Revit.** As quantidades não estão liberadas para orçamento e nenhuma verificação estrutural é feita.
+Os comandos foram testados no Revit 2026.5 em 25/12/2026, em projeto novo e em cópias. Ainda não fazem parte da versão instalada. As quantidades não estão liberadas para orçamento e nenhuma verificação estrutural é feita.
 
 ## Como usar
 
@@ -45,6 +45,7 @@ Com qualquer conflito, nada é criado. O plugin não altera, não move e não ap
 
 ## Limites
 
+- O Revit decide qual parede ocupa cada canto. A área de cada parede pode variar, mas o total não mudou nos testes.
 - Dois pavimentos da mesma obra com os mesmos códigos repetem a Marca e geram um aviso do Revit. Use códigos diferentes por pavimento.
 - Só paredes retas, em ângulo reto e de um pavimento por arquivo.
 - Paredes curvas já existentes, portas e janelas de família não entram na comparação. Confira essas regiões na vista.

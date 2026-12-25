@@ -4,7 +4,9 @@
 
 Os dois comandos foram aprovados no Revit 2026.5, com o pacote de teste do commit `a77ecae`. A casa de 42 m² saiu com 9 paredes, 10 vãos e 89,842 m² de alvenaria medidos no IFC. Repetir não duplicou, um só Desfazer removeu tudo, uma falha provocada não deixou nada no modelo e as paredes existentes das cópias ficaram iguais.
 
-O teste gerou três ajustes: a prévia recusa espessura menor que a aceita pelo Revit, o parâmetro Marca recebe obra e código, como `CASA-42-C1`, e a prévia informa que nada é criado enquanto houver conflitos. **Os três ainda não foram conferidos no Revit.**
+O teste gerou três ajustes: a prévia recusa espessura menor que a aceita pelo Revit, o parâmetro Marca recebe obra e código, como `CASA-42-C1`, e a prévia informa que nada é criado enquanto houver conflitos. Os três foram conferidos no Revit em seguida, com o pacote de teste do commit `707eb3b`: 0,5 mm é recusado, 0,8 mm é criado e duas casas com os mesmos códigos não repetem a Marca.
+
+Os comandos ainda não fazem parte da versão instalada.
 
 ## 25/12/2026 — Comandos Prévia de paredes e Criar paredes
 
