@@ -4,7 +4,9 @@
 
 O comando [Levantar paredes](Levantamento-Paredes.md) aplica o ADR-028 a um IFC exportado e grava a memória de cálculo em JSON e CSV. No piloto, reproduz os 62,318 m² de alvenaria e sinaliza as paredes 9538 e 9542. O leitor de IFC da correção da cobertura foi separado para uso comum, e o IFC corrigido continua idêntico byte a byte.
 
-Os 230 testes locais passaram, nenhum ignorado. O comando não foi executado no Revit nem instalado. O IFC não informa a fase, e os resultados saem como não liberados para orçamento.
+Os 230 testes locais passaram, nenhum ignorado. O comando ainda não está instalado. O IFC não informa a fase, e os resultados saem como não liberados para orçamento.
+
+O comando foi validado em cópia do RES-001 no Revit 2026.5: medição, repetição, cancelamento, tipo sem classificação, entradas inválidas e IFC exportado na mesma sessão. A cópia foi fechada sem alterações, o RVT original foi preservado e o manifesto foi restaurado. Os limites estão no [ADR-028](../governance/decisions/ADR-028.md).
 
 ## 25/12/2026 — Critério de medição das paredes
 
