@@ -30,6 +30,13 @@ public sealed class WallPlanPreviewTests
     }
 
     [Fact]
+    public void TheVisibleMarkSeparatesHousesWithTheSameWallCodes()
+    {
+        Assert.Equal("CASA-42-C1", WallPlanPreview.VisibleMarkOf("CASA-42", "C1"));
+        Assert.NotEqual(WallPlanPreview.VisibleMarkOf("CASA-43", "C1"), WallPlanPreview.VisibleMarkOf("CASA-42", "C1"));
+    }
+
+    [Fact]
     public void RepeatingReusesEveryWall()
     {
         var configuration = RoomWithWindow();
@@ -110,6 +117,20 @@ public sealed class WallPlanPreviewTests
         var preview = WallPlanPreview.Create(WallPlanSamples.Room(), project);
         Assert.False(preview.CanApply);
         Assert.Equal(4, preview.Conflicts.Count);
+    }
+
+    [Theory]
+    [InlineData(0.5, true)]
+    [InlineData(0.79, true)]
+    [InlineData(0.8, false)]
+    [InlineData(100d, false)]
+    public void RefusesANewTypeThinnerThanRevitAllows(double thickness, bool isRefused)
+    {
+        var configuration = WallPlanSamples.Room() with { WallTypes = [new("Grossa", 200), new("Fina", thickness)] };
+        var preview = WallPlanPreview.Create(configuration, EmptyProject with { MinimumTypeThicknessMillimeters = 0.79375 });
+        Assert.Equal(!isRefused, preview.CanApply);
+        Assert.Equal(isRefused ? ["O tipo Fina não pode ser criado: a menor espessura aceita pelo Revit é 0,8 mm."] : [], preview.Conflicts);
+        Assert.Equal(isRefused ? 1 : 2, preview.TypesToCreate.Count);
     }
 
     [Fact]

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "projectCode": "CASA-EXEMPLO",
+  "origin": { "xMillimeters": 0, "yMillimeters": 0 },
+  "baseLevel": "Térreo",
+  "phase": "Construção nova",
+  "wallHeightMillimeters": 2600,
+  "wallTypes": [ { "name": "Bloco concreto 90 mm", "thicknessMillimeters": 90 } ],
+  "verticalLines": [
+    { "id": "A", "wallType": "Bloco concreto 90 mm" },
+    { "id": "B", "wallType": "Bloco concreto 90 mm", "from": "A", "clearMillimeters": 1910 },
+    { "id": "C", "wallType": "Bloco concreto 90 mm", "from": "A", "clearMillimeters": 2860 },
+    { "id": "D", "wallType": "Bloco concreto 90 mm", "from": "C", "clearMillimeters": 2860 }
+  ],
+  "horizontalLines": [
+    { "id": "1", "wallType": "Bloco concreto 90 mm" },
+    { "id": "2", "wallType": "Bloco concreto 90 mm", "from": "1", "clearMillimeters": 3160 },
+    { "id": "3", "wallType": "Bloco concreto 90 mm", "from": "2", "clearMillimeters": 1100 },
+    { "id": "4", "wallType": "Bloco concreto 90 mm", "from": "3", "clearMillimeters": 2370 }
+  ],
+  "walls": [
+    { "mark": "C1", "line": "4", "start": "A", "end": "D" },
+    { "mark": "C2", "line": "1", "start": "A", "end": "D" },
+    { "mark": "C3", "line": "A", "start": "1", "end": "4" },
+    { "mark": "C4", "line": "D", "start": "1", "end": "4" },
+    { "mark": "C5", "line": "C", "start": "1", "end": "4" },
+    { "mark": "C6", "line": "2", "start": "C", "end": "D" },
+    { "mark": "C7", "line": "3", "start": "A", "end": "B" },
+    { "mark": "C8", "line": "2", "start": "A", "end": "B" },
+    { "mark": "C9", "line": "B", "start": "2", "end": "3" }
+  ],
+  "openings": [
+    { "mark": "J2", "wall": "C1", "fromLine": "A", "clearMillimeters": 895, "widthMillimeters": 1000, "heightMillimeters": 1200, "sillMillimeters": 1200 },
+    { "mark": "P1a", "wall": "C2", "fromLine": "A", "clearMillimeters": 30, "widthMillimeters": 800, "heightMillimeters": 2100, "sillMillimeters": 0 },
+    { "mark": "J1a", "wall": "C2", "fromLine": "A", "clearMillimeters": 1110, "widthMillimeters": 1400, "heightMillimeters": 1400, "sillMillimeters": 1000 },
+    { "mark": "J1b", "wall": "C2", "fromLine": "C", "clearMillimeters": 750, "widthMillimeters": 1400, "heightMillimeters": 1400, "sillMillimeters": 1000 },
+    { "mark": "P1b", "wall": "C3", "fromLine": "3", "clearMillimeters": 1510, "widthMillimeters": 800, "heightMillimeters": 2100, "sillMillimeters": 0 },
+    { "mark": "J3", "wall": "C3", "fromLine": "2", "clearMillimeters": 250, "widthMillimeters": 600, "heightMillimeters": 800, "sillMillimeters": 1600 },
+    { "mark": "J1c", "wall": "C4", "fromLine": "2", "clearMillimeters": 857, "widthMillimeters": 1400, "heightMillimeters": 1400, "sillMillimeters": 1000 },
+    { "mark": "P2a", "wall": "C5", "fromLine": "2", "clearMillimeters": 35, "widthMillimeters": 700, "heightMillimeters": 2100, "sillMillimeters": 0 },
+    { "mark": "P2b", "wall": "C5", "fromLine": "1", "clearMillimeters": 2450, "widthMillimeters": 700, "heightMillimeters": 2100, "sillMillimeters": 0 },
+    { "mark": "P3", "wall": "C9", "fromLine": "2", "clearMillimeters": 70, "widthMillimeters": 600, "heightMillimeters": 2100, "sillMillimeters": 0 }
+  ],
+  "checks": { "totalWidthMillimeters": 5990, "totalDepthMillimeters": 6990 }
+}

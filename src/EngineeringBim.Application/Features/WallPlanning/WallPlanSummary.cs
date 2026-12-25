@@ -20,7 +20,9 @@ public static class WallPlanSummary
             lines.Add($"Origem: X {Number(configuration.Origin!.XMillimeters!.Value)} mm, Y {Number(configuration.Origin.YMillimeters!.Value)} mm");
             lines.Add($"Largura total: {Number(layout.WidthMillimeters)} mm{Closure(layout.WidthDifferenceMillimeters)}");
             lines.Add($"Comprimento total: {Number(layout.DepthMillimeters)} mm{Closure(layout.DepthDifferenceMillimeters)}");
-            lines.Add($"Criar: {create.Length} parede(s), {create.Sum(item => item.Wall.Openings.Count)} vão(s), {preview.TypesToCreate.Count} tipo(s) de parede");
+            lines.Add(preview.CanApply
+                ? $"Criar: {create.Length} parede(s), {create.Sum(item => item.Wall.Openings.Count)} vão(s), {preview.TypesToCreate.Count} tipo(s) de parede"
+                : "Criar: nada enquanto houver conflitos");
             lines.Add($"Reutilizar: {preview.Items.Count(item => item.Action == WallPlanAction.Reuse)} parede(s)");
         }
         var conflicts = preview.Conflicts.Concat(preview.Items.Where(item => item.Action == WallPlanAction.Conflict)
@@ -34,12 +36,12 @@ public static class WallPlanSummary
     {
         ArgumentNullException.ThrowIfNull(preview);
         return string.Join("\n", preview.Items.Select(item =>
-            $"{item.Wall.Mark} · {item.Wall.WallType} · {Number(item.Wall.LengthMillimeters)} mm entre eixos · {item.Wall.Openings.Count} vão(s) · {Describe(item.Action)}"));
+            $"{item.Wall.Mark} · {item.Wall.WallType} · {Number(item.Wall.LengthMillimeters)} mm entre eixos · {item.Wall.Openings.Count} vão(s) · {Describe(item.Action, preview.CanApply)}"));
     }
 
-    private static string Describe(WallPlanAction action) => action switch
+    private static string Describe(WallPlanAction action, bool canApply) => action switch
     {
-        WallPlanAction.Create => "Criar",
+        WallPlanAction.Create => canApply ? "Criar" : "Sem conflito",
         WallPlanAction.Reuse => "Reutilizar",
         _ => "Conflito"
     };
@@ -56,5 +58,5 @@ public static class WallPlanSummary
         : Math.Abs(value) <= WallLayoutResolver.ToleranceMillimeters ? ", confere com a informada"
         : $", {Number(Math.Abs(value))} mm {(value > 0 ? "maior" : "menor")} que a informada";
 
-    private static string Number(double value) => value.ToString("#,##0.#", Culture);
+    internal static string Number(double value) => value.ToString("#,##0.#", Culture);
 }

@@ -32,6 +32,6 @@ Revisão em 24/12/2026, sobre a main `e821dba`. As decisões originais permanece
 | 026 | Implementado no escopo atual | Contratos de cotas em milímetros. A conversão para cálculo será feita e testada com o primeiro cálculo que usar cotas |
 | 027 | Implementado no escopo atual | Regras na criação de níveis e na geração de vistas, com testes automatizados e validação em cópia do RES-001. Modelo compartilhado continua recusado |
 | 028 | Parcial | Regras 1, 2, 6, 7 e 8 aplicadas pelo [levantamento de paredes](Levantamento-Paredes.md), com testes automatizados e validação em cópia do RES-001. Faltam vergas, revestimento e comparação manual |
-| 030 | Proposto | Núcleo de leitura, cálculo e prévia das paredes em Application, com testes automatizados. Faltam a aceitação, os comandos e a validação no Revit |
+| 030 | Parcial | Leitura das medidas, cálculo, prévia e comandos Prévia de paredes e Criar paredes, com testes automatizados do núcleo e teste aprovado no Revit em 25/12/2026. Falta instalar a versão |
 
 As evidências estão na [solução](../EngineeringBim.slnx), nos [adaptadores](../src/EngineeringBim.Revit), no [Host](../src/EngineeringBim.Revit.Host), nos [testes](../tests) e no [workflow](../.github/workflows/ci.yml). A revisão registra o estado de implementação sem alterar as decisões aprovadas.
