@@ -51,6 +51,62 @@ public sealed class IfcRoofQuantityCorrectionTests
     }
 
     [Fact]
+    public void WritesCorrectedQuantitiesAsStepReals()
+    {
+        string step = IfcRoofQuantityCorrection.Correct(Sample).Step;
+        Assert.Equal("6.", WrittenValue(step, 21));
+        Assert.Equal(.72, WrittenReal(step, 22), 10);
+        Assert.Equal(.72, WrittenReal(step, 23), 10);
+    }
+
+    [Fact]
+    public void WritesExponentialQuantitiesWithDecimalPoint()
+    {
+        // 6 m² x 0.01 mm = 6E-05 m³, which .NET formats without a decimal point.
+        var thin = ReplaceRequired(Sample, "#19,150.)", "#19,0.01)");
+        thin = ReplaceRequired(thin, "(0.,3.,4.)", "(0.,0.,1.)");
+        thin = ReplaceRequired(thin, "0.0668901888", "5.5741824E-06");
+        string step = IfcRoofQuantityCorrection.Correct(thin).Step;
+        Assert.Equal(6e-5, WrittenReal(step, 22), 15);
+        Assert.Equal(6e-5, WrittenReal(step, 23), 15);
+    }
+
+    [Fact]
+    public void WritesStepRealsRegardlessOfCurrentCulture()
+    {
+        var original = System.Globalization.CultureInfo.CurrentCulture;
+        try
+        {
+            System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.GetCultureInfo("pt-BR");
+            string step = IfcRoofQuantityCorrection.Correct(Sample).Step;
+            Assert.Equal("6.", WrittenValue(step, 21));
+            Assert.Equal(.72, WrittenReal(step, 22), 10);
+        }
+        finally { System.Globalization.CultureInfo.CurrentCulture = original; }
+    }
+
+    private static string ReplaceRequired(string text, string before, string after)
+    {
+        Assert.Contains(before, text, StringComparison.Ordinal);
+        return text.Replace(before, after, StringComparison.Ordinal);
+    }
+
+    private static string WrittenValue(string step, int id)
+    {
+        var match = System.Text.RegularExpressions.Regex.Match(step, $@"#{id}=IFCQUANTITY\w+\('\w+',\$,\$,([^,]*),\$\);");
+        Assert.True(match.Success, $"Quantitativo #{id} ausente ou malformado.");
+        return match.Groups[1].Value;
+    }
+
+    private static double WrittenReal(string step, int id)
+    {
+        string value = WrittenValue(step, id);
+        // ISO 10303-21 REAL: the decimal point is mandatory, also before an exponent.
+        Assert.Matches(@"^[+-]?[0-9]+\.[0-9]*(E[+-]?[0-9]+)?$", value);
+        return double.Parse(value, System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    [Fact]
     public void SupportsMetersAndAsymmetricProfiles()
     {
         var meter = Sample.Replace(".MILLI.,.METRE.", "$,.METRE.", StringComparison.Ordinal)
