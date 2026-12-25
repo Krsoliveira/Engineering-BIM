@@ -11,6 +11,27 @@ internal static class RevitModelWriting
             throw new InvalidOperationException(refusal);
     }
 
+    // Reverte depois de uma falha. O chamador relança a causa quando a reversão termina.
+    internal static void RollBackOrWarn(Transaction transaction, Exception cause)
+    {
+        TransactionStatus status;
+        try
+        {
+            status = transaction.GetStatus();
+            if (status == TransactionStatus.Started) status = transaction.RollBack();
+        }
+        catch (Exception rollbackError)
+        {
+            throw new InvalidOperationException(DescribeIncompleteRollback(rollbackError.Message, cause),
+                new AggregateException(cause, rollbackError));
+        }
+        if (status != TransactionStatus.RolledBack)
+            throw new InvalidOperationException(DescribeIncompleteRollback(status.ToString(), cause), cause);
+    }
+
+    private static string DescribeIncompleteRollback(string detail, Exception cause) =>
+        $"A reversão não foi confirmada ({detail}). Não salve o modelo. Causa inicial: {cause.Message}";
+
     private static ModelWriteState ReadState(Document? document)
     {
         // As demais propriedades não podem ser lidas em um documento fechado.

@@ -89,12 +89,7 @@ public sealed class RevitVisualViewService
         }
         catch (Exception error)
         {
-            if (transaction.GetStatus() == TransactionStatus.Started)
-            {
-                var status = transaction.RollBack();
-                if (status != TransactionStatus.RolledBack)
-                    throw new InvalidOperationException($"A reversão da transação retornou {status}.", error);
-            }
+            RevitModelWriting.RollBackOrWarn(transaction, error);
             throw;
         }
     }

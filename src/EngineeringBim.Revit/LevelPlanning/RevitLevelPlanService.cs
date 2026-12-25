@@ -88,9 +88,9 @@ public sealed class RevitLevelPlanService(UIApplication application)
                     (failures.Messages.Count == 0 ? status.ToString() : string.Join(" | ", failures.Messages)));
             return new LevelPlanResult(levelsCreated, plansCreated, reused);
         }
-        catch
+        catch (Exception error)
         {
-            if (transaction.GetStatus() == TransactionStatus.Started) transaction.RollBack();
+            RevitModelWriting.RollBackOrWarn(transaction, error);
             throw;
         }
     }

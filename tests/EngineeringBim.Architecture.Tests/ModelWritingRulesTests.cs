@@ -26,6 +26,18 @@ public sealed class ModelWritingRulesTests
     public void AdapterReadsTheStateRequiredByTheRules(string property) =>
         Assert.Contains(property, Read(Adapter), StringComparison.Ordinal);
 
+    [Theory]
+    [InlineData(LevelService)]
+    [InlineData(ViewService)]
+    public void WritingServicesConfirmTheRollbackAfterAFailure(string service) =>
+        AssertInOrder(Read(service), "transaction.Commit()", "catch (Exception error)",
+            "RevitModelWriting.RollBackOrWarn(transaction, error);", "throw;");
+
+    [Fact]
+    public void IncompleteRollbackTellsTheUserNotToSave() =>
+        AssertInOrder(Read(Adapter), "void RollBackOrWarn(", "transaction.RollBack()",
+            "status != TransactionStatus.RolledBack", "Não salve o modelo");
+
     private static void AssertInOrder(string source, params string[] fragments)
     {
         var position = 0;
