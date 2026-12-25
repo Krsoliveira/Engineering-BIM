@@ -93,7 +93,7 @@ public static class IfcRoofQuantityCorrection
                     throw new InvalidDataException("Quantitativo compartilhado não pode ser corrigido isoladamente.");
                 var fields = (string[])q.Fields.Clone();
                 fields[3] = StepReal(value);
-                string whitespace = Regex.Match(step.Substring(q.Start, q.Length), @"^\s*").Value;
+                string whitespace = Regex.Match(step.Substring(q.Start, q.Length), IfcStepDocument.LeadingTrivia, RegexOptions.Singleline).Value;
                 patches.Add(q.Id, whitespace + $"#{q.Id}={q.Type}({string.Join(',', fields)})");
                 changes.Add(new(slab.Id, q.Id, q.Fields[0].Trim('\''), Number(q.Fields[3]), value));
             }
