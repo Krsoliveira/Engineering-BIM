@@ -6,7 +6,7 @@ As vistas V01 e V02 passam a ocultar os níveis. As linhas de nível, maiores qu
 
 O verificador passa a tratar conteúdo pequeno demais e a usar a cor de fundo definida no Revit, em vez de supor que os cantos da imagem são fundo.
 
-Os 277 testes locais passaram, nenhum ignorado. Em cópia no Revit 2026.5, com os níveis ocultados à parte, a casa passou a ocupar 88% da largura nas duas imagens e o conteúdo dos IFCs não mudou. O código novo ainda não foi executado no Revit nem instalado.
+Os 277 testes locais passaram, nenhum ignorado. Em cópias do projeto de teste e do RES-001 no Revit 2026.5, pelos botões do plugin, a primeira execução de Vistas V01 / V02 atualizou as duas vistas e a segunda não alterou nada. As imagens saíram centradas, com o fundo correto e sem linhas de nível. O conteúdo dos IFCs não mudou e os levantamentos repetiram 96,121 m² e 62,318 m². As cópias foram fechadas sem salvar. Não foram testados a criação das vistas do zero com esta versão, vistas com fundo próprio, eixos, planos de referência e CAD distante. A versão instalada não mudou.
 
 ## 25/12/2026 — Distribuição com o aviso de coberturas e pisos instalada
 
