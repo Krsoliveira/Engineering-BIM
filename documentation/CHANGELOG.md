@@ -1,5 +1,11 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Ícones nos botões do Revit
+
+Os onze botões da aba Engineering BIM ganham ícones próprios, com uma cor por painel e versões para os temas claro e escuro. Antes, sem imagem, o espaço do ícone ficava vazio. Os nomes passam a ocupar duas linhas. Os comandos não mudam. Nenhuma dependência nova.
+
+Conferido por testes automatizados e no Revit 2026, em cópia de um projeto de teste: os onze ícones apareceram no tema escuro e trocaram junto com o tema, com o programa aberto, na ida para o claro e na volta. O botão Model Inspector abriu normalmente; os outros dez não foram clicados. Não foram vistos os ícones pequenos nem a troca pela tela de Opções. Nesta entrega, os ícones ainda não faziam parte da versão instalada.
+
 ## 25/12/2026 — Distribuição com os pisos instalada
 
 A distribuição `pisos-a2c086b`, gerada da main no commit a2c086b, foi instalada como padrão no Revit 2026, com backup do manifesto e recibo. Ela substitui a `planilha-medidas-d675541`, mantida para restauração. Em cópia de um projeto de teste de 42 m², a prévia listou os três erros de uma planilha na aba Pisos, com a célula, e mostrou o contorno de 41,870 m² de um arquivo correto em JSON. Criar paredes e pisos criou 9 paredes, 10 vãos e 2 pisos sem avisos, a repetição da prévia reutilizou tudo e as paredes antigas ficaram iguais. Vistas V01 / V02 atualizou as duas vistas e Levantar paredes repetiu os 89,842 m² em um IFC já exportado. As DLLs Host, Application, Domain e Revit vieram da pasta nova, com hashes corretos, e a cópia foi fechada sem salvar. Os demais comandos não foram repetidos nessa conferência. Não foi concedida confiança permanente.

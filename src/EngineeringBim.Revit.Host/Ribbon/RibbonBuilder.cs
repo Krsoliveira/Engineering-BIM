@@ -1,144 +1,81 @@
 using Autodesk.Revit.UI;
+using Autodesk.Revit.UI.Events;
 using EngineeringBim.Revit.Host.Commands;
 
 namespace EngineeringBim.Revit.Host.Ribbon;
 
 internal static class RibbonBuilder
 {
+    private const string Tab = "Engineering BIM";
+    private const string IdPrefix = "EngineeringBim.";
+
     internal static void Register(UIControlledApplication app)
     {
-        const string tab = "Engineering BIM";
-        try { app.CreateRibbonTab(tab); }
+        try { app.CreateRibbonTab(Tab); }
         catch (Autodesk.Revit.Exceptions.ArgumentException)
         {
             // A aba já existe.
         }
 
-        var diagnostic = app.GetRibbonPanels(tab).FirstOrDefault(p => p.Name == "Diagnóstico")
-            ?? app.CreateRibbonPanel(tab, "Diagnóstico");
-        const string inspectorId = "EngineeringBim.InspectModel";
-        if (!diagnostic.GetItems().Any(item => item.Name == inspectorId))
-        {
-            var command = typeof(InspectModelCommand);
-            diagnostic.AddItem(new PushButtonData(inspectorId, "Model Inspector",
-                command.Assembly.Location, command.FullName!)
-            {
-                ToolTip = "Consulte o documento ativo e a versão do Revit sem alterar o modelo."
-            });
-        }
+        var diagnostic = GetOrCreatePanel(app, "Diagnóstico");
+        AddButton<InspectModelCommand>(diagnostic, "InspectModel", "Model\nInspector",
+            "Consulte o documento ativo e a versão do Revit sem alterar o modelo.");
+        AddButton<InspectLevelsCommand>(diagnostic, "InspectLevels", "Inventário\nde níveis",
+            "Consulte níveis, plantas e restrições de paredes sem alterar o modelo.");
+        AddButton<PreviewLevelPlanCommand>(diagnostic, "PreviewLevelPlan", "Prévia\nde níveis",
+            "Compare uma proposta JSON com os níveis do projeto em modo somente leitura.");
+        AddButton<ApplyLevelPlanCommand>(diagnostic, "ApplyLevelPlan", "Criar níveis\ne plantas",
+            "Crie níveis e plantas a partir de uma proposta revisada.");
+        AddButton<InspectProjectProfileCommand>(diagnostic, "InspectProjectProfile", "Perfil\ndo projeto",
+            "Consulte e valide um perfil JSON do projeto.");
+        AddButton<InspectMunicipalProfileCommand>(diagnostic, "InspectMunicipalProfile", "Regras\nmunicipais",
+            "Consulte fontes e dados de regras municipais do projeto.");
 
-        const string levelsId = "EngineeringBim.InspectLevels";
-        if (!diagnostic.GetItems().Any(item => item.Name == levelsId))
-        {
-            var command = typeof(InspectLevelsCommand);
-            diagnostic.AddItem(new PushButtonData(levelsId, "Inventário de níveis",
-                command.Assembly.Location, command.FullName!)
-            {
-                ToolTip = "Consulte níveis, plantas e restrições de paredes sem alterar o modelo."
-            });
-        }
+        var visual = GetOrCreatePanel(app, "Visualização");
+        AddButton<GenerateVisualViewsCommand>(visual, "GenerateVisualViews", "Vistas\nV01 / V02",
+            "Crie ou atualize as vistas 3D gerenciadas V01 e V02.");
+        AddButton<ExportVisualViewsCommand>(visual, "ExportVisualViews", "Exportar\nV01 / V02",
+            "Prepare a exportação das vistas gerenciadas para PNG e IFC.");
 
-        const string previewId = "EngineeringBim.PreviewLevelPlan";
-        if (!diagnostic.GetItems().Any(item => item.Name == previewId))
-        {
-            var command = typeof(PreviewLevelPlanCommand);
-            diagnostic.AddItem(new PushButtonData(previewId, "Prévia de níveis",
-                command.Assembly.Location, command.FullName!)
-            {
-                ToolTip = "Compare uma proposta JSON com os níveis do projeto em modo somente leitura."
-            });
-        }
+        var modeling = GetOrCreatePanel(app, "Modelagem");
+        AddButton<PreviewWallPlanCommand>(modeling, "PreviewWallPlan", "Prévia\nde paredes",
+            "Compare um arquivo de medidas com as paredes e os pisos do projeto, sem alterar o modelo.");
+        AddButton<ApplyWallPlanCommand>(modeling, "ApplyWallPlan", "Criar paredes\ne pisos",
+            "Crie paredes, vãos e pisos a partir de um arquivo de medidas revisado. O que já existe não é alterado.");
 
-        const string applyLevelsId = "EngineeringBim.ApplyLevelPlan";
-        if (!diagnostic.GetItems().Any(item => item.Name == applyLevelsId))
-        {
-            var command = typeof(ApplyLevelPlanCommand);
-            diagnostic.AddItem(new PushButtonData(applyLevelsId, "Criar níveis e plantas",
-                command.Assembly.Location, command.FullName!)
-            {
-                ToolTip = "Crie níveis e plantas a partir de uma proposta revisada."
-            });
-        }
+        var quantities = GetOrCreatePanel(app, "Quantitativos");
+        AddButton<MeasureWallsCommand>(quantities, "MeasureWalls", "Levantar\nparedes",
+            "Meça a área líquida das paredes de um IFC exportado, sem alterar o modelo.");
 
-        const string profileId = "EngineeringBim.InspectProjectProfile";
-        if (!diagnostic.GetItems().Any(item => item.Name == profileId))
+        ApplyIcons(app);
+        app.ThemeChanged += (_, change) =>
         {
-            var command = typeof(InspectProjectProfileCommand);
-            diagnostic.AddItem(new PushButtonData(profileId, "Perfil do projeto",
-                command.Assembly.Location, command.FullName!)
-            {
-                ToolTip = "Consulte e valide um perfil JSON do projeto."
-            });
-        }
+            if (change.ThemeChangedType == ThemeType.UITheme) ApplyIcons(app);
+        };
+    }
 
-        const string municipalId = "EngineeringBim.InspectMunicipalProfile";
-        if (!diagnostic.GetItems().Any(item => item.Name == municipalId))
-        {
-            var command = typeof(InspectMunicipalProfileCommand);
-            diagnostic.AddItem(new PushButtonData(municipalId, "Regras municipais",
-                command.Assembly.Location, command.FullName!)
-            {
-                ToolTip = "Consulte fontes e dados de regras municipais do projeto."
-            });
-        }
+    private static RibbonPanel GetOrCreatePanel(UIControlledApplication app, string name) =>
+        app.GetRibbonPanels(Tab).FirstOrDefault(panel => panel.Name == name) ?? app.CreateRibbonPanel(Tab, name);
 
-        var visual = app.GetRibbonPanels(tab).FirstOrDefault(p => p.Name == "Visualização")
-            ?? app.CreateRibbonPanel(tab, "Visualização");
-        const string visualId = "EngineeringBim.GenerateVisualViews";
-        if (!visual.GetItems().Any(item => item.Name == visualId))
-        {
-            var command = typeof(GenerateVisualViewsCommand);
-            visual.AddItem(new PushButtonData(visualId, "Vistas V01 / V02",
-                command.Assembly.Location, command.FullName!)
-            {
-                ToolTip = "Crie ou atualize as vistas 3D gerenciadas V01 e V02."
-            });
-        }
-        const string exportId = "EngineeringBim.ExportVisualViews";
-        if (!visual.GetItems().Any(item => item.Name == exportId))
-        {
-            var command = typeof(ExportVisualViewsCommand);
-            visual.AddItem(new PushButtonData(exportId, "Exportar V01 / V02",
-                command.Assembly.Location, command.FullName!)
-            {
-                ToolTip = "Prepare a exportação das vistas gerenciadas para PNG e IFC."
-            });
-        }
+    private static void AddButton<TCommand>(RibbonPanel panel, string name, string text, string toolTip)
+        where TCommand : IExternalCommand
+    {
+        string id = IdPrefix + name;
+        if (panel.GetItems().Any(item => item.Name == id)) return;
+        var command = typeof(TCommand);
+        panel.AddItem(new PushButtonData(id, text, command.Assembly.Location, command.FullName!) { ToolTip = toolTip });
+    }
 
-        var modeling = app.GetRibbonPanels(tab).FirstOrDefault(p => p.Name == "Modelagem")
-            ?? app.CreateRibbonPanel(tab, "Modelagem");
-        const string previewWallsId = "EngineeringBim.PreviewWallPlan";
-        if (!modeling.GetItems().Any(item => item.Name == previewWallsId))
+    private static void ApplyIcons(UIControlledApplication app)
+    {
+        bool dark = UIThemeManager.CurrentTheme == UITheme.Dark;
+        var buttons = app.GetRibbonPanels(Tab).SelectMany(panel => panel.GetItems()).OfType<PushButton>()
+            .Where(button => button.Name.StartsWith(IdPrefix, StringComparison.Ordinal));
+        foreach (var button in buttons)
         {
-            var command = typeof(PreviewWallPlanCommand);
-            modeling.AddItem(new PushButtonData(previewWallsId, "Prévia de paredes",
-                command.Assembly.Location, command.FullName!)
-            {
-                ToolTip = "Compare um arquivo de medidas com as paredes e os pisos do projeto, sem alterar o modelo."
-            });
-        }
-        const string applyWallsId = "EngineeringBim.ApplyWallPlan";
-        if (!modeling.GetItems().Any(item => item.Name == applyWallsId))
-        {
-            var command = typeof(ApplyWallPlanCommand);
-            modeling.AddItem(new PushButtonData(applyWallsId, "Criar paredes\ne pisos",
-                command.Assembly.Location, command.FullName!)
-            {
-                ToolTip = "Crie paredes, vãos e pisos a partir de um arquivo de medidas revisado. O que já existe não é alterado."
-            });
-        }
-
-        var quantities = app.GetRibbonPanels(tab).FirstOrDefault(p => p.Name == "Quantitativos")
-            ?? app.CreateRibbonPanel(tab, "Quantitativos");
-        const string wallsId = "EngineeringBim.MeasureWalls";
-        if (!quantities.GetItems().Any(item => item.Name == wallsId))
-        {
-            var command = typeof(MeasureWallsCommand);
-            quantities.AddItem(new PushButtonData(wallsId, "Levantar paredes",
-                command.Assembly.Location, command.FullName!)
-            {
-                ToolTip = "Meça a área líquida das paredes de um IFC exportado, sem alterar o modelo."
-            });
+            string name = button.Name[IdPrefix.Length..];
+            button.LargeImage = RibbonIcons.Load(name, dark, RibbonIcons.LargeSize);
+            button.Image = RibbonIcons.Load(name, dark, RibbonIcons.SmallSize);
         }
     }
 }
