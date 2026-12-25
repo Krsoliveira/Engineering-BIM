@@ -16,3 +16,7 @@ O SDK é definido em global.json. No ambiente local aprovado, execute scripts/Ac
 ## Governança
 
 Consulte [o fluxo de GitHub e releases](documentation/GitHub-Governanca.md). Preserve modelos originais, credenciais e bibliotecas Autodesk fora do repositório. Operações com o Revit e publicações exigem autorização conforme AGENTS.md.
+
+## Licença
+
+O código e a documentação deste repositório usam a [licença MIT](LICENSE): podem ser usados, alterados e distribuídos, inclusive para fins comerciais, com o aviso de autoria e sem garantia. O Revit e as bibliotecas Autodesk não fazem parte do repositório e seguem os termos da Autodesk.
