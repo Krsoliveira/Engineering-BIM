@@ -5,6 +5,7 @@ namespace EngineeringBim.Revit.VisualViews;
 internal sealed class RollBackOnViewErrors : IFailuresPreprocessor
 {
     internal List<string> Messages { get; } = [];
+    internal List<string> Warnings { get; } = [];
 
     public FailureProcessingResult PreprocessFailures(FailuresAccessor accessor)
     {
@@ -15,6 +16,10 @@ internal sealed class RollBackOnViewErrors : IFailuresPreprocessor
             {
                 hasError = true;
                 Messages.Add(failure.GetDescriptionText());
+            }
+            else if (failure.GetSeverity() == FailureSeverity.Warning)
+            {
+                Warnings.Add(failure.GetDescriptionText());
             }
         }
         return hasError ? FailureProcessingResult.ProceedWithRollBack : FailureProcessingResult.Continue;

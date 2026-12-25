@@ -5,7 +5,8 @@ using EngineeringBim.Revit.ModelWriting;
 
 namespace EngineeringBim.Revit.VisualViews;
 
-public sealed record VisualViewResult(int Created, int Updated, int Unchanged);
+public sealed record VisualViewResult(
+    int Created, int Updated, int Unchanged, IReadOnlyList<string> Warnings);
 
 public sealed class RevitVisualViewService
 {
@@ -37,7 +38,7 @@ public sealed class RevitVisualViewService
             return (Item: item, View: view, NeedsChange: view is null || NeedsChange(view, item.Definition, roofId));
         }).ToArray();
 
-        if (work.All(item => !item.NeedsChange)) return new VisualViewResult(0, 0, work.Length);
+        if (work.All(item => !item.NeedsChange)) return new VisualViewResult(0, 0, work.Length, []);
 
         var type = new FilteredElementCollector(document).OfClass(typeof(ViewFamilyType))
             .Cast<ViewFamilyType>().Where(t => t.ViewFamily == ViewFamily.ThreeDimensional)
@@ -85,7 +86,7 @@ public sealed class RevitVisualViewService
             if (status != TransactionStatus.Committed)
                 throw new InvalidOperationException("A transação das vistas não foi confirmada. "
                     + (failures.Messages.Count == 0 ? status.ToString() : string.Join(" | ", failures.Messages)));
-            return new VisualViewResult(created, updated, unchanged);
+            return new VisualViewResult(created, updated, unchanged, failures.Warnings);
         }
         catch (Exception error)
         {

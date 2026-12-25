@@ -3,6 +3,7 @@ using Autodesk.Revit.Attributes;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using TaskDialog = Autodesk.Revit.UI.TaskDialog;
+using EngineeringBim.Application.Features.ModelWriting;
 using EngineeringBim.Application.Features.VisualViews;
 using EngineeringBim.Revit.VisualViews;
 
@@ -46,8 +47,11 @@ public sealed class GenerateVisualViewsCommand : IExternalCommand
                 throw new InvalidOperationException("O documento ativo mudou. Execute o comando novamente.");
 
             var result = service.Apply(document, configuration);
+            var warnings = ModelWarningSummary.Format(result.Warnings);
             TaskDialog.Show("V01 / V02",
-                $"Criadas {result.Created} · Atualizadas {result.Updated} · Sem alteração {result.Unchanged}.");
+                $"Criadas {result.Created} · Atualizadas {result.Updated} · Sem alteração {result.Unchanged}."
+                + (warnings.Length == 0 ? "" : $"\n\n{warnings}")
+                + "\n\nO arquivo não foi salvo.");
             return Result.Succeeded;
         }
         catch (Autodesk.Revit.Exceptions.OperationCanceledException)

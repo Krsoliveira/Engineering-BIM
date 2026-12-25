@@ -7,7 +7,8 @@ using EngineeringBim.Revit.VisualViews;
 
 namespace EngineeringBim.Revit.LevelPlanning;
 
-public sealed record LevelPlanResult(int CreatedLevels, int CreatedPlans, int ReusedLevels);
+public sealed record LevelPlanResult(
+    int CreatedLevels, int CreatedPlans, int ReusedLevels, IReadOnlyList<string> Warnings);
 
 public sealed class RevitLevelPlanService(UIApplication application)
 {
@@ -33,7 +34,7 @@ public sealed class RevitLevelPlanService(UIApplication application)
                 ?? throw new InvalidOperationException("O projeto não possui tipo de planta de piso.")
             : null;
         if (plan.All(item => item.Action == LevelPlanAction.Reuse && !item.NeedsFloorPlan))
-            return new LevelPlanResult(0, 0, plan.Count);
+            return new LevelPlanResult(0, 0, plan.Count, []);
 
         using var transaction = new Transaction(document, "Criar níveis e plantas");
         if (transaction.Start() != TransactionStatus.Started)
@@ -86,7 +87,7 @@ public sealed class RevitLevelPlanService(UIApplication application)
             if (status != TransactionStatus.Committed)
                 throw new InvalidOperationException("A transação não foi confirmada. " +
                     (failures.Messages.Count == 0 ? status.ToString() : string.Join(" | ", failures.Messages)));
-            return new LevelPlanResult(levelsCreated, plansCreated, reused);
+            return new LevelPlanResult(levelsCreated, plansCreated, reused, failures.Warnings);
         }
         catch (Exception error)
         {

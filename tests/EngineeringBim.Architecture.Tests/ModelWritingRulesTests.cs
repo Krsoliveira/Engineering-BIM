@@ -38,6 +38,19 @@ public sealed class ModelWritingRulesTests
         AssertInOrder(Read(Adapter), "void RollBackOrWarn(", "transaction.RollBack()",
             "status != TransactionStatus.RolledBack", "Não salve o modelo");
 
+    [Theory]
+    [InlineData("EngineeringBim.Revit.Host/Commands/ApplyLevelPlanCommand.cs")]
+    [InlineData("EngineeringBim.Revit.Host/Commands/GenerateVisualViewsCommand.cs")]
+    public void WritingCommandsReportWarningsAndThatTheFileWasNotSaved(string command) =>
+        AssertInOrder(Read(command), "service.Apply(document, configuration);",
+            "ModelWarningSummary.Format(result.Warnings)", "O arquivo não foi salvo.");
+
+    [Theory]
+    [InlineData(LevelService)]
+    [InlineData(ViewService)]
+    public void WritingServicesReturnTheCollectedWarnings(string service) =>
+        AssertInOrder(Read(service), "transaction.Commit()", "failures.Warnings);");
+
     private static void AssertInOrder(string source, params string[] fragments)
     {
         var position = 0;

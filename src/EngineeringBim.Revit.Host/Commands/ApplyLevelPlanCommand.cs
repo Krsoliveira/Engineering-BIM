@@ -4,6 +4,7 @@ using Autodesk.Revit.Attributes;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using EngineeringBim.Application.Features.LevelPlanning;
+using EngineeringBim.Application.Features.ModelWriting;
 using EngineeringBim.Revit.LevelPlanning;
 using OpenFileDialog = Microsoft.Win32.OpenFileDialog;
 using TaskDialog = Autodesk.Revit.UI.TaskDialog;
@@ -59,7 +60,11 @@ public sealed class ApplyLevelPlanCommand : IExternalCommand
                 throw new InvalidOperationException("O documento ativo mudou. Execute novamente.");
 
             var result = service.Apply(document, configuration);
-            TaskDialog.Show("Criar níveis", $"Níveis criados: {result.CreatedLevels}\nPlantas criadas: {result.CreatedPlans}\nNíveis reutilizados: {result.ReusedLevels}");
+            var warnings = ModelWarningSummary.Format(result.Warnings);
+            TaskDialog.Show("Criar níveis",
+                $"Níveis criados: {result.CreatedLevels}\nPlantas criadas: {result.CreatedPlans}\nNíveis reutilizados: {result.ReusedLevels}"
+                + (warnings.Length == 0 ? "" : $"\n\n{warnings}")
+                + "\n\nO arquivo não foi salvo.");
             return Result.Succeeded;
         }
         catch (Autodesk.Revit.Exceptions.OperationCanceledException)
