@@ -2,6 +2,12 @@
 
 [Estado atual](PROJECT-STATUS.md) · [Visão geral](PROJECT-OVERVIEW.md) · [Histórico](CHANGELOG.md)
 
+## Situação atual em 24/12/2026
+
+- A issue #9 foi encerrada. O [PR #44](https://github.com/Krsoliveira/Engineering-BIM/pull/44) passou a gravar os quantitativos IFC corrigidos com ponto decimal; a mudança ainda não está na distribuição instalada.
+- O IA Memory tem 112 registros após o [PR #46](https://github.com/Krsoliveira/Engineering-BIM/pull/46). Os números 87 e 65 citados abaixo são das datas de cada seção.
+- As seções marcadas como históricas preservam o estado de cada data.
+
 ## Conferência VIS-004 em 24/12/2026
 
 A correção dos quantitativos de cobertura foi integrada à main pelo [PR #41](https://github.com/Krsoliveira/Engineering-BIM/pull/41), commit de código 92b8ad4, instalada como plugin padrão e validada em nova sessão Revit, preservando o RVT original. A versão instalada exportou V01/V02: 19,386593306 m² e 2,326391197 m³ por água, total 4,652782393 m³, coerente com geometria IFC e volume nativo. Somente seis Qto da V01 mudaram; V02, geometria e GUIDs preservados.
@@ -13,6 +19,8 @@ A [issue #9](https://github.com/Krsoliveira/Engineering-BIM/issues/9) teve seus 
 Pendências independentes: serialização localizada EBIM-REG-0012 PLANNED, evolução de alturas por projeto/pavimento na issue #21 e demais itens do roadmap.
 
 ## Situação histórica em 21/12/2026
+
+Nota de 24/12/2026: depois desta tabela, a VIS-004 foi concluída (#9) e a criação de níveis foi integrada pelo PR #38.
 
 | Trabalho | Estado atual | Próxima ação |
 |---|---|---|
@@ -31,13 +39,18 @@ Pendências independentes: serialização localizada EBIM-REG-0012 PLANNED, evol
 
 O fluxo usa parâmetros por obra e cobre projeto novo e ampliação. As issues registram critérios e dependências.
 
-1. [Níveis e plantas #17](https://github.com/Krsoliveira/Engineering-BIM/issues/17), com inventário e prévia integrados.
-2. [Dados iniciais #21](https://github.com/Krsoliveira/Engineering-BIM/issues/21), [regras municipais #22](https://github.com/Krsoliveira/Engineering-BIM/issues/22) e [viabilidade #23](https://github.com/Krsoliveira/Engineering-BIM/issues/23).
+1. [Níveis e plantas #17](https://github.com/Krsoliveira/Engineering-BIM/issues/17): inventário, prévia e criação integrados pelos PRs #20, #36 e #38. Pendentes as cotas por projeto e a validação no modelo de produção.
+2. Dados do projeto e do terreno:
+   - [Dados iniciais #21](https://github.com/Krsoliveira/Engineering-BIM/issues/21): perfil integrado pelo PR #39. Pendentes as alturas explícitas por pavimento e a comparação com o modelo.
+   - [Regras municipais #22](https://github.com/Krsoliveira/Engineering-BIM/issues/22): consulta integrada pelo PR #40. Pendentes regras reais, localidade real e cópia de ampliação.
+   - [Viabilidade #23](https://github.com/Krsoliveira/Engineering-BIM/issues/23): não iniciada.
 3. [Plantas e cortes #24](https://github.com/Krsoliveira/Engineering-BIM/issues/24) e [quadro de áreas e prancha #25](https://github.com/Krsoliveira/Engineering-BIM/issues/25).
 4. [Ambientes #26](https://github.com/Krsoliveira/Engineering-BIM/issues/26), [esquadrias #27](https://github.com/Krsoliveira/Engineering-BIM/issues/27), [documentação #28](https://github.com/Krsoliveira/Engineering-BIM/issues/28) e [câmeras #29](https://github.com/Krsoliveira/Engineering-BIM/issues/29).
 5. Trilhas de [estruturas #30](https://github.com/Krsoliveira/Engineering-BIM/issues/30), [fundações #31](https://github.com/Krsoliveira/Engineering-BIM/issues/31), [instalações #32](https://github.com/Krsoliveira/Engineering-BIM/issues/32), [compatibilização #33](https://github.com/Krsoliveira/Engineering-BIM/issues/33), [quantitativos #34](https://github.com/Krsoliveira/Engineering-BIM/issues/34) e [orçamento #35](https://github.com/Krsoliveira/Engineering-BIM/issues/35).
 
 ## Sequência histórica aprovada em 18/12/2026
+
+Nota de 24/12/2026: a tabela preserva os estados registrados na época. O workflow roda no GitHub desde 20/12/2026 (#3 encerrada), e a main exige o check `portable-tests`.
 
 A prioridade após a primeira integração é consolidar as instruções, os agentes e a aprendizagem. Cada etapa de alteração requer autorização de escopo. A numeração preserva as referências originais.
 
@@ -72,7 +85,7 @@ A prioridade após a primeira integração é consolidar as instruções, os age
 - Manter o IA Memory restrito ao Engineering-BIM no D:. Evitar credenciais, dados de clientes e cópias de modelos. Referenciar a evidência em vez de duplicar documentos inteiros.
 - O agente de documentação deverá comparar entregas e resultados com status, roadmap, changelog, visão geral e ADRs aplicáveis. Conferir vínculos entre erros, testes e lições, apontar lacunas e propor atualizações. Só gravar documentos dentro do escopo autorizado.
 
-O IA Memory está disponível localmente. O agente de documentação foi definido. Os próximos trabalhos exigem escopo autorizado. A automação das vistas permanece em VIS-003 e depende de aprovação.
+O IA Memory está disponível localmente. O agente de documentação foi definido. Os próximos trabalhos exigem escopo autorizado. A automação das vistas foi concluída na VIS-003.
 
 ## Visualização residencial
 
@@ -81,8 +94,8 @@ O IA Memory está disponível localmente. O agente de documentação foi definid
 | VIS-001 | Diagnóstico aprovado na conversa | Inventário e planejamento do piloto |
 | VIS-002 | Piloto produzido | V01 e V02 em RVT de trabalho, com conferência visual da V02 |
 | VIS-003 | Concluída | Vistas gerenciadas integradas, com 44 testes portáteis aprovados no CI e validação local no Revit |
-| VIS-004 | Exportação integrada à main; referência arquitetônica em revisão | Consistência dimensional interna conferida. Comparação DWG identificou diferenças documentadas na issue 9 e no IA Memory |
-| [Níveis dos projetos](https://github.com/Krsoliveira/Engineering-BIM/issues/17) | Planejamento | Inventariar níveis e cotas, propor convenção por projeto e validar cortes e vistas 3D após aprovação |
+| VIS-004 | Concluída em 24/12/2026 | Exportação PNG/IFC, comparação com o DWG e correção dos quantitativos de cobertura, restrita à geometria documentada. Não libera quantitativos para orçamento |
+| [Níveis dos projetos](https://github.com/Krsoliveira/Engineering-BIM/issues/17) | Em andamento | Inventário, prévia e criação integrados. Falta definir cotas por projeto e validar no modelo de produção |
 | VIS-005 | Opcional | Renderização com Blender mediante demanda |
 | VIS-006 | Pendente | Consolidar entregas, evidências e reprodução |
 

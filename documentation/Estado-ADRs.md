@@ -1,6 +1,6 @@
 # Estado de implementação dos ADRs
 
-Revisão local em 21/12/2026. As decisões originais permanecem nos [ADRs 001 a 015](../governance/decisions/ADR-001-015.md) e [016 a 025](../governance/decisions/ADR-016-025.md). Os estados abaixo descrevem a implementação observada nesta branch.
+Revisão em 24/12/2026, sobre a main `e821dba`. As decisões originais permanecem nos [ADRs 001 a 015](../governance/decisions/ADR-001-015.md) e [016 a 025](../governance/decisions/ADR-016-025.md). Os estados abaixo descrevem a implementação observada nessa revisão.
 
 | ADR | Estado | Evidência ou limite |
 |---|---|---|
@@ -12,13 +12,13 @@ Revisão local em 21/12/2026. As decisões originais permanecem nos [ADRs 001 a 
 | 006 | Implementado | Domain e Application sem referência Autodesk |
 | 007 | Implementado | Composição explícita no Host |
 | 008 | Implementado | xUnit e testes de arquitetura executados localmente e no CI |
-| 009 | Parcial | Conversão de posições na exportação. Cálculos de engenharia ainda exigem casos e tolerâncias |
+| 009 | Parcial | Conversão de posições na exportação. Cálculos de engenharia ainda exigem casos e tolerâncias. **Decisão pendente:** o ADR prevê comprimentos em metros, e os contratos de níveis usam milímetros, com a unidade no nome |
 | 010 | Implementado | SDK e caches isolados no D |
 | 011 | Parcial | Build 26.5.10.38 validado. Outras builds exigem nova verificação |
-| 012 | Implementado no escopo inicial | Model Inspector somente leitura. Comandos de vistas usam transações autorizadas |
+| 012 | Implementado no escopo inicial | Cinco comandos de consulta são somente leitura. A criação de níveis, as vistas e a exportação usam transação; a configuração temporária da exportação é revertida. **Decisão pendente:** o ADR exige decisão posterior para escrita, ainda não registrada em ADR |
 | 013 | Implementado | Identificadores em inglês e documentação em português |
-| 014 | Parcial | Orientações documentadas. Regras normativas de cálculo ainda não implementadas |
-| 015 | Parcial | Model Inspector básico validado. Níveis e quantitativos seguem em planejamento |
+| 014 | Parcial | O perfil municipal registra fonte, dispositivo e vigência, sem regra real cadastrada. Regras normativas de cálculo ainda não implementadas |
+| 015 | Parcial | Model Inspector, inventário, prévia e criação de níveis implementados. Consulta geral de elementos e quantitativos pendente |
 | 016 | Implementado | Adapter e Host em projetos separados |
 | 017 | Parcial | Contexto separado no manifesto. Convivência com pyRevit observada na validação inicial |
 | 018 | Implementado localmente | Manifesto por usuário do Revit 2026 |
