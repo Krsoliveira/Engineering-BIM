@@ -10,6 +10,9 @@ public sealed record VisualViewResult(
 
 public sealed class RevitVisualViewService
 {
+    // Os níveis se estendem além da casa e definem o enquadramento da imagem exportada.
+    private static readonly ElementId LevelsId = new(BuiltInCategory.OST_Levels);
+
     public IReadOnlyList<VisualViewPlanItem> Preview(Document document, VisualViewConfiguration configuration)
     {
         ValidateDocument(document);
@@ -131,22 +134,26 @@ public sealed class RevitVisualViewService
     {
         if (!view.CanCategoryBeHidden(roofId))
             throw new InvalidOperationException($"Não é possível controlar a cobertura em {definition.Id}.");
+        if (!view.CanCategoryBeHidden(LevelsId))
+            throw new InvalidOperationException($"Não é possível controlar os níveis em {definition.Id}.");
         using var saved = view.GetSavedOrientation();
         using var current = view.GetOrientation();
         return view.Name != definition.Name || view.DisplayStyle != DisplayStyle.ShadingWithEdges
-            || view.GetCategoryHidden(roofId) != (definition.Id == "V02")
+            || view.GetCategoryHidden(roofId) != (definition.Id == "V02") || !view.GetCategoryHidden(LevelsId)
             || !Matches(saved, definition.Id) || !Matches(current, definition.Id);
     }
 
     private static void Configure(View3D view, VisualViewDefinition definition, ElementId roofId, bool isNew)
     {
-        if (view.IsLocked || !view.CanSaveOrientation() || !view.CanCategoryBeHidden(roofId))
+        if (view.IsLocked || !view.CanSaveOrientation() || !view.CanCategoryBeHidden(roofId)
+            || !view.CanCategoryBeHidden(LevelsId))
             throw new InvalidOperationException($"Não foi possível configurar {definition.Id}.");
 
         if (view.Name != definition.Name) view.Name = definition.Name;
         if (view.DisplayStyle != DisplayStyle.ShadingWithEdges) view.DisplayStyle = DisplayStyle.ShadingWithEdges;
         var hideRoofs = definition.Id == "V02";
         if (view.GetCategoryHidden(roofId) != hideRoofs) view.SetCategoryHidden(roofId, hideRoofs);
+        if (!view.GetCategoryHidden(LevelsId)) view.SetCategoryHidden(LevelsId, true);
 
         using var current = view.GetOrientation();
         var needsOrientation = isNew;

@@ -16,7 +16,13 @@ public sealed record VisualExportView(
     string? PhaseFilter = null,
     PhaseOmissions? WallsOutOfPhase = null,
     PhaseOmissions? RoofsOutOfPhase = null,
-    PhaseOmissions? FloorsOutOfPhase = null);
+    PhaseOmissions? FloorsOutOfPhase = null,
+    bool? LevelsHidden = null)
+{
+    public string? DescribeVisibleLevels() => LevelsHidden == false
+        ? $"Os níveis estão visíveis na {Id} e podem reduzir a casa na imagem. Execute Vistas V01 / V02 antes de exportar."
+        : null;
+}
 
 public sealed record VisualExportArtifact(
     string ViewId,

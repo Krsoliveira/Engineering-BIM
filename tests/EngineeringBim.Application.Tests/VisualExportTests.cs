@@ -112,6 +112,22 @@ public sealed class VisualExportTests
         Assert.Equal(1920, document.RootElement.GetProperty("requestedImageWidthPixels").GetInt32());
         Assert.Equal(3, document.RootElement.GetProperty("views")[0].GetProperty("forwardDirection").GetProperty("z").GetInt32());
     }
+    [Theory]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    [InlineData(null, false)]
+    public void VisibleLevelsAreReported(bool? levelsHidden, bool reported)
+    {
+        var vector = new ExportVector(1, 2, 3);
+        var view = new VisualExportView("V02", "Superior", "uid", 50, "ShadingWithEdges", true, vector, vector, vector,
+            LevelsHidden: levelsHidden);
+
+        var notice = view.DescribeVisibleLevels();
+
+        Assert.Equal(reported, notice is not null);
+        if (reported) Assert.Contains("V02", notice);
+    }
+
     [Fact]
     public void PngHeaderReturnsActualDimensions()
     {
