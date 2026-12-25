@@ -79,6 +79,16 @@ public sealed class WallPlanSpreadsheetTests
         Assert.Contains("Mais 2 não listados", message, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void ANoteBesideATableDoesNotHideTheOtherProblems()
+    {
+        var sheets = With("Vãos", 2, 9, "conferir");
+        sheets["Tipos"] = With("Tipos", 3, 2, "90 mm")["Tipos"];
+        sheets["Obra"] = With("Obra", 3, 2, null)["Obra"];
+        var message = Refusal(sheets);
+        foreach (var address in new[] { "Obra!B3", "Tipos!B3", "Vãos!I2" }) Assert.Contains(address, message, StringComparison.Ordinal);
+    }
+
     [Theory]
     [InlineData("<f>1/0</f><v>#DIV/0!</v>", "t=\"e\"", "a fórmula tem erro (#DIV/0!)")]
     [InlineData("<f>90+0</f>", "", "a fórmula está sem resultado")]

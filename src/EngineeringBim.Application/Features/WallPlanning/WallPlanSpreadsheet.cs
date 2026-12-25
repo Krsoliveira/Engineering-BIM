@@ -33,6 +33,7 @@ public static class WallPlanSpreadsheet
         ThrowIfAny(problems);
 
         var configuration = ReadConfiguration(sheets, work, problems);
+        foreach (var name in Titles.Keys) CheckNotesBesideTheTable(sheets[name], problems);
         ThrowIfAny(problems);
         configuration.ValidateStructure();
         return configuration;
@@ -77,8 +78,12 @@ public static class WallPlanSpreadsheet
         var titles = Titles[name];
         for (int column = 1; column <= titles.Length; column++)
             if (sheet.Find(1, column)?.Text != titles[column - 1]) problems.Add($"{sheet.AddressOf(1, column)}: o título deve ser \"{titles[column - 1]}\".");
-        // Content beside the table would be silently ignored.
-        foreach (var (row, column) in sheet.Cells.Keys.Where(position => position.Column > titles.Length).Order())
+    }
+
+    // Content beside the table would be silently ignored.
+    private static void CheckNotesBesideTheTable(SpreadsheetSheet sheet, List<string> problems)
+    {
+        foreach (var (row, column) in sheet.Cells.Keys.Where(position => position.Column > Titles[sheet.Name].Length).Order())
             problems.Add($"{sheet.AddressOf(row, column)}: há conteúdo fora das colunas do modelo. Use outra aba para anotações.");
     }
 
