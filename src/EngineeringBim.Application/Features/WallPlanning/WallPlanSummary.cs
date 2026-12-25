@@ -39,7 +39,7 @@ public static class WallPlanSummary
             $"{item.Wall.Mark} · {item.Wall.WallType} · {Number(item.Wall.LengthMillimeters)} mm entre eixos · {item.Wall.Openings.Count} vão(s) · {Describe(item.Action, preview.CanApply)}"));
     }
 
-    private static string Describe(WallPlanAction action, bool canApply) => action switch
+    public static string Describe(WallPlanAction action, bool canApply) => action switch
     {
         WallPlanAction.Create => canApply ? "Criar" : "Sem conflito",
         WallPlanAction.Reuse => "Reutilizar",

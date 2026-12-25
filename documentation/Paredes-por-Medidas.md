@@ -12,6 +12,21 @@ Os comandos foram testados no Revit 2026.5 em 25/12/2026, em projeto novo e em c
 4. Execute **Criar paredes** com o mesmo arquivo e confirme.
 5. Revise o resultado e salve o arquivo. O plugin não salva.
 
+## A planta da prévia
+
+Prévia de paredes e a confirmação de Criar paredes mostram a casa desenhada ao lado do resumo. O desenho usa a mesma geometria que cria as paredes.
+
+| No desenho | Significado |
+|---|---|
+| Letras em cima e números à esquerda | Linhas do arquivo |
+| Parede escura, clara ou vermelha | A criar, reutilizada ou em conflito. A legenda mostra as que aparecem |
+| Vão laranja | Vai até o piso (peitoril zero) |
+| Vão azul | Tem peitoril |
+
+Confira se cada espaço tem porta: o plugin não avisa quando falta. Se as medidas não permitem calcular a casa, a janela mostra só os erros. Só o botão **Criar paredes** confirma; Não, Enter, Esc e fechar a janela não criam nada.
+
+A janela com a planta ainda não foi testada dentro do Revit.
+
 ## Como preencher
 
 Todas as medidas são em milímetros.

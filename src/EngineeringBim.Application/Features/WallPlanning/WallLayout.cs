@@ -15,8 +15,16 @@ public sealed record LayoutWall(string Mark, string WallType, double ThicknessMi
     public double LengthMillimeters => Math.Abs(EndX - StartX) + Math.Abs(EndY - StartY); // axis-aligned
 }
 
+/// <summary>Named line by its axis: X when vertical, Y when horizontal.</summary>
+public sealed record LayoutLine(string Id, bool IsVertical, double AxisMillimeters, double ThicknessMillimeters)
+{
+    public double NearMillimeters => AxisMillimeters - ThicknessMillimeters / 2;
+    public double FarMillimeters => AxisMillimeters + ThicknessMillimeters / 2;
+}
+
 public sealed record WallLayout(IReadOnlyList<LayoutWall> Walls, double WidthMillimeters, double DepthMillimeters,
-    double? WidthDifferenceMillimeters, double? DepthDifferenceMillimeters, IReadOnlyList<string> Warnings);
+    double? WidthDifferenceMillimeters, double? DepthDifferenceMillimeters, IReadOnlyList<string> Warnings,
+    IReadOnlyList<LayoutLine> Lines);
 
 /// <summary>Either a layout or the reasons that prevent it, never both.</summary>
 public sealed record WallLayoutResult(WallLayout? Layout, IReadOnlyList<string> Problems);

@@ -14,6 +14,23 @@ public sealed class WallPlanCommandTests
         Assert.DoesNotContain("RevitWallPlanService", source, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void WallsAreCreatedOnlyAfterThePlanIsConfirmed()
+    {
+        var source = Read("src/EngineeringBim.Revit.Host/Commands/ApplyWallPlanCommand.cs");
+        int confirmation = source.IndexOf("if (!Confirm(app, document, configuration, preview)) return Result.Cancelled;", StringComparison.Ordinal);
+        Assert.InRange(confirmation, 0, source.IndexOf("service.Apply(document, configuration)", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void TheWindowRefusesUnlessTheConfirmationButtonIsPressed()
+    {
+        var source = Read("src/EngineeringBim.Revit.Host/Dialogs/WallPlanPreviewDialog.cs");
+        Assert.Contains("(refuse.IsDefault, refuse.IsCancel) = (true, true);", source, StringComparison.Ordinal);
+        Assert.Contains("return ShowDialog() == true;", source, StringComparison.Ordinal);
+        Assert.Equal(2, source.Split("DialogResult = true").Length);
+    }
+
     [Theory]
     [InlineData("RevitWallPlanReader.cs")]
     [InlineData("RevitWallPlanService.cs")]
