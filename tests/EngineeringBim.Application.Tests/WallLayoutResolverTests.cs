@@ -107,7 +107,7 @@ public sealed class WallLayoutResolverTests
         var room = WallPlanSamples.Room();
         AssertRefused(room with { VerticalLines = [new("A", "Grossa"), new("B", "Fina")] }, "exatamente uma linha inicial");
         AssertRefused(room with { VerticalLines = [new("A", "Grossa"), new("B", "Fina", "1", 3000)] }, "não existe na mesma direção");
-        AssertRefused(room with { VerticalLines = [new("A", "Outra"), new("B", "Fina", "A", 3000)] }, "tipo de parede não informado");
+        AssertRefused(room with { VerticalLines = [new("A", "Outra"), new("B", "Fina", "A", 3000)] }, "tipo de parede não está na lista");
         AssertRefused(room with { VerticalLines = [new("A", "Grossa", null, 10), new("B", "Fina", "A", 3000)] }, "falta a linha de referência");
         AssertRefused(room with { VerticalLines = [new("A", "Grossa"), new("B", "Fina", "C", 1), new("C", "Fina", "B", 1)] }, "Referência circular");
         AssertRefused(room with { VerticalLines = [new("A", "Grossa"), new("1", "Fina", "A", 3000)] }, "Linha 1: nome repetido");
