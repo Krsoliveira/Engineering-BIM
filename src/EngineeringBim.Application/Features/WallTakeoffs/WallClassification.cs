@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using EngineeringBim.Application.Features.VisualExports;
 
 namespace EngineeringBim.Application.Features.WallTakeoffs;
 
@@ -32,7 +33,7 @@ public sealed record WallClassification(int SchemaVersion, string? ProjectCode, 
     private void Validate()
     {
         if (SchemaVersion != 1) throw new InvalidOperationException("A versão da classificação deve ser 1.");
-        if (string.IsNullOrWhiteSpace(ProjectCode)) throw new InvalidOperationException("Informe o código do projeto.");
+        VisualExportRequest.ValidateToken(ProjectCode, "Projeto"); // it also names the output folder
         if (WallTypes is null || WallTypes.Length == 0) throw new InvalidOperationException("Informe pelo menos um tipo de parede.");
         var names = new HashSet<string>(StringComparer.Ordinal);
         foreach (var rule in WallTypes)

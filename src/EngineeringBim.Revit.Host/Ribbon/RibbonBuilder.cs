@@ -104,5 +104,18 @@ internal static class RibbonBuilder
                 ToolTip = "Prepare a exportação das vistas gerenciadas para PNG e IFC."
             });
         }
+
+        var quantities = app.GetRibbonPanels(tab).FirstOrDefault(p => p.Name == "Quantitativos")
+            ?? app.CreateRibbonPanel(tab, "Quantitativos");
+        const string wallsId = "EngineeringBim.MeasureWalls";
+        if (!quantities.GetItems().Any(item => item.Name == wallsId))
+        {
+            var command = typeof(MeasureWallsCommand);
+            quantities.AddItem(new PushButtonData(wallsId, "Levantar paredes",
+                command.Assembly.Location, command.FullName!)
+            {
+                ToolTip = "Meça a área líquida das paredes de um IFC exportado, sem alterar o modelo."
+            });
+        }
     }
 }

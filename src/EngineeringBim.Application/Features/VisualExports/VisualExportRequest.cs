@@ -10,7 +10,7 @@ public sealed record VisualExportRequest(string ProjectCode, string Revision, st
             throw new InvalidOperationException("Selecione uma pasta de saída absoluta.");
     }
 
-    private static void ValidateToken(string? value, string label)
+    internal static void ValidateToken(string? value, string label)
     {
         if (string.IsNullOrEmpty(value) || value.Length > 40 || !char.IsAsciiLetterOrDigit(value[0])
             || value.Any(c => !char.IsAsciiLetterOrDigit(c) && c is not ('-' or '_')))

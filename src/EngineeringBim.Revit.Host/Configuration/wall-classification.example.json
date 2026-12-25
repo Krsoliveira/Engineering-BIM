@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "projectCode": "EXEMPLO",
+  "wallTypes": [
+    { "name": "Parede básica:Alvenaria 150 mm", "category": "alvenaria" },
+    { "name": "Parede básica:Fechamento 150 mm", "category": "separado" },
+    { "name": "Parede básica:Viga representada como parede", "category": "fora" }
+  ]
+}
