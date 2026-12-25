@@ -47,6 +47,17 @@ public sealed class WallPlanSummaryTests
     }
 
     [Fact]
+    public void WithAConflictItDoesNotAnnounceAnyCreation()
+    {
+        var project = EmptyProject with { Phases = [] };
+        var text = Summary(WallPlanSamples.Room(), project);
+        Assert.Contains("Criar: nada enquanto houver conflitos", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("parede(s), ", text, StringComparison.Ordinal);
+        var walls = WallPlanSummary.FormatWalls(WallPlanPreview.Create(WallPlanSamples.Room(), project)).Split('\n');
+        Assert.All(walls, line => Assert.EndsWith("· Sem conflito", line, StringComparison.Ordinal));
+    }
+
+    [Fact]
     public void ListsEveryWallWithItsAction()
     {
         var lines = WallPlanSummary.FormatWalls(WallPlanPreview.Create(WallPlanSamples.Room(), EmptyProject)).Split('\n');
