@@ -1,10 +1,16 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Teste no Revit e ajustes de Prévia de paredes e Criar paredes
+
+Os dois comandos foram aprovados no Revit 2026.5, com o pacote de teste do commit `a77ecae`. A casa de 42 m² saiu com 9 paredes, 10 vãos e 89,842 m² de alvenaria medidos no IFC. Repetir não duplicou, um só Desfazer removeu tudo, uma falha provocada não deixou nada no modelo e as paredes existentes das cópias ficaram iguais.
+
+O teste gerou três ajustes: a prévia recusa espessura menor que a aceita pelo Revit, o parâmetro Marca recebe obra e código, como `CASA-42-C1`, e a prévia informa que nada é criado enquanto houver conflitos. **Os três ainda não foram conferidos no Revit.**
+
 ## 25/12/2026 — Comandos Prévia de paredes e Criar paredes
 
 O painel Modelagem ganha dois comandos. Prévia de paredes compara um arquivo de medidas com o projeto aberto, sem alterá-lo. Criar paredes cria as paredes, os vãos retangulares e os tipos que faltam em uma só transação e relê o modelo antes de confirmar. Com qualquer conflito, nada é criado, e paredes existentes nunca são alteradas. O uso está no [guia](Paredes-por-Medidas.md) e as regras, no [ADR-030](../governance/decisions/ADR-030.md), agora aceito.
 
-**Os comandos ainda não foram executados no Revit.** Falta validá-los em cópia antes de gerar uma distribuição.
+Nesta entrega os comandos ainda não tinham sido executados no Revit.
 
 ## 25/12/2026 — Núcleo para criar paredes a partir de medidas
 
