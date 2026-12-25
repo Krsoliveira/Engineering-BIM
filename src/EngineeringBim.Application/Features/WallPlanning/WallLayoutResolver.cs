@@ -195,7 +195,8 @@ public static class WallLayoutResolver
         var all = lines.ToArray();
         double width = Extent(all.Where(line => line.IsVertical)), depth = Extent(all.Where(line => !line.IsVertical));
         return new([.. segments.Select(segment => ToWall(segment, height, [.. openings[segment.Mark]]))], width, depth,
-            width - configuration.Checks?.TotalWidthMillimeters, depth - configuration.Checks?.TotalDepthMillimeters, FindFreeEnds(segments));
+            width - configuration.Checks?.TotalWidthMillimeters, depth - configuration.Checks?.TotalDepthMillimeters, FindFreeEnds(segments),
+            [.. all.Select(line => new LayoutLine(line.Id, line.IsVertical, line.Position, line.Thickness))]);
     }
 
     private static LayoutWall ToWall(Segment segment, double height, LayoutOpening[] openings)
