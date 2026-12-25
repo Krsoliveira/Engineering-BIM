@@ -1,4 +1,3 @@
-using System.Text.RegularExpressions;
 using EngineeringBim.Application.Ifc;
 using static EngineeringBim.Application.Ifc.IfcStepValue;
 
@@ -13,12 +12,12 @@ public sealed class IfcWallReader
     private const string WallQuantitySet = "Qto_WallBaseQuantities";
     private const string OpeningQuantitySet = "Qto_OpeningElementBaseQuantities";
     private const double ToleranceMillimeters = 1;
-    private static readonly HashSet<string> WallTypes = ["IFCWALL", "IFCWALLSTANDARDCASE", "IFCWALLELEMENTEDCASE"];
 
     private readonly IfcStepDocument _document;
     private readonly double _millimeters, _squareMeters, _cubicMeters;
     private readonly ILookup<int, IfcEntity> _definitions, _types, _storeys, _openings;
     private readonly HashSet<int> _composed;
+    private readonly IfcWallPhaseReader _phases;
 
     private IfcWallReader(IfcStepDocument document)
     {
@@ -31,6 +30,7 @@ public sealed class IfcWallReader
         _storeys = Relate("IFCRELCONTAINEDINSPATIALSTRUCTURE", objects: 4, target: 5);
         _openings = OfType("IFCRELVOIDSELEMENT").ToLookup(e => Reference(e.Fields[4]), e => document.Get(e.Fields[5]));
         _composed = OfType("IFCRELAGGREGATES").Select(e => Reference(e.Fields[4])).ToHashSet();
+        _phases = new IfcWallPhaseReader(document);
     }
 
     public static IReadOnlyList<WallQuantities> Read(string step)
@@ -38,8 +38,7 @@ public sealed class IfcWallReader
         try
         {
             var reader = new IfcWallReader(IfcStepDocument.Parse(step));
-            var walls = reader._document.Entities.Values.Where(e => WallTypes.Contains(e.Type))
-                .OrderBy(e => e.Id).Select(reader.ReadWall).ToArray();
+            var walls = IfcWallPhaseReader.Walls(reader._document).Select(reader.ReadWall).ToArray();
             return walls.Length > 0 ? walls : throw new InvalidDataException("O IFC não contém paredes.");
         }
         catch (Exception error) when (error is FormatException or OverflowException or IndexOutOfRangeException
@@ -61,31 +60,7 @@ public sealed class IfcWallReader
             problem ??= "Espessura, área líquida ou volume líquido ausente ou inválido.";
         return new(Text(wall.Fields[0]), Text(wall.Fields[7]), NameOf(_types[wall.Id]), NameOf(_storeys[wall.Id]), thickness, area, volume,
             _openings[wall.Id].OrderBy(e => e.Id).Select(opening => ReadOpening(opening, thickness)).ToArray(), problem)
-        { Phase = ReadPhase(wall) };
-    }
-
-    /// <summary>A phase problem never removes the wall from the measurement: the area does not depend on it.</summary>
-    private WallPhase ReadPhase(IfcEntity wall)
-    {
-        var sets = _definitions[wall.Id].Where(e => e.Type == "IFCPROPERTYSET" && Text(e.Fields[2]) == WallPhase.PropertySetName).ToArray();
-        if (sets.Length == 0) return WallPhase.NotInformed;
-        if (sets.Length > 1) return WallPhase.Pending($"{WallPhase.PropertySetName} duplicado.");
-        var properties = References(sets[0].Fields[4]).Select(Entity).ToLookup(e => Text(e.Fields[0]));
-        foreach (string name in new[] { WallPhase.CreatedPropertyName, WallPhase.DemolishedPropertyName })
-        {
-            if (properties[name].Count() > 1) return WallPhase.Pending($"{name} duplicada.");
-            if (properties[name].Any(e => PhaseName(e) is null)) return WallPhase.Pending($"{name} vazia ou em formato inesperado.");
-        }
-        return properties[WallPhase.CreatedPropertyName].SingleOrDefault() is { } created
-            ? new(PhaseName(created), properties[WallPhase.DemolishedPropertyName].Select(PhaseName).SingleOrDefault(), null)
-            : WallPhase.Pending($"{WallPhase.CreatedPropertyName} ausente.");
-    }
-
-    private static string? PhaseName(IfcEntity property)
-    {
-        if (property.Type != "IFCPROPERTYSINGLEVALUE") return null;
-        var value = Regex.Match(property.Fields[2].Trim(), @"^IFC(?:LABEL|TEXT)\(('.*')\)$", RegexOptions.Singleline);
-        return value.Success && Text(value.Groups[1].Value) is { } name && !string.IsNullOrWhiteSpace(name) ? name : null;
+        { Phase = _phases.PhaseOf(wall) };
     }
 
     private WallOpening ReadOpening(IfcEntity opening, double? wallThickness)
