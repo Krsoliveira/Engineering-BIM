@@ -1,0 +1,43 @@
+# Levantamento de paredes
+
+O comando Engineering BIM > Quantitativos > Levantar paredes mede a área líquida das paredes de um IFC já exportado, pelo critério do [ADR-028](../governance/decisions/ADR-028.md). Ele não lê nem altera o modelo aberto.
+
+**O resultado não está liberado para orçamento.** O IFC não informa a fase, então paredes existentes, a demolir e a construir não são separadas. Falta também a comparação com um levantamento manual.
+
+## Como usar
+
+1. Exporte o IFC. Use um arquivo por levantamento: V01 e V02 podem repetir as mesmas paredes.
+2. Copie o [exemplo de classificação](../src/EngineeringBim.Revit.Host/Configuration/wall-classification.example.json) para a pasta da obra e preencha os tipos.
+3. Execute o comando e selecione o IFC, a classificação e a pasta de saída.
+
+O nome de cada tipo é o do IFC, com a família: `Parede básica:Alvenaria 150 mm`. Na dúvida, execute uma vez e copie o nome da coluna Tipo em `resumo.csv`.
+
+| Categoria | Efeito |
+|---|---|
+| `alvenaria` | Entra no total |
+| `separado` | Tem subtotal próprio, fora do total de alvenaria |
+| `fora` | Só aparece na memória |
+| não classificado | Tipo ausente do arquivo. Fica fora do total até ser classificado |
+
+## Arquivos gerados
+
+Cada execução cria uma pasta nova.
+
+| Arquivo | Conteúdo |
+|---|---|
+| `resumo.csv` | Subtotais por categoria, tipo e espessura |
+| `paredes.csv` | Área líquida e conferência de cada parede |
+| `vaos.csv` | Largura, altura e área de cada vão |
+| `levantamento.json` | Todos os dados, com os hashes do IFC e da classificação e as limitações |
+
+## Quando uma parede ou vão fica pendente
+
+- Parede com diferença maior que 0,01 m² entre `NetSideArea` e `NetVolume` dividido pela espessura fica fora do total.
+- Parede sem um desses dados, ou composta por outras, também fica fora. Os valores brutos nunca substituem o líquido.
+- Vão que não seja um retângulo com as medidas declaradas, ou que não atravesse a parede, fica sem área. A área líquida da parede não muda, porque ela já vem descontada.
+
+Largura e altura do vão são as declaradas no IFC. O programa confere se o sólido tem esses dois lados, mas não qual deles é a altura. Vergas, contravergas, revestimento e perdas não são calculados.
+
+## Validação
+
+O IFC V01 do RES-001 R01 reproduz os valores do ADR-028: 62,318 m² de alvenaria em seis paredes, 6,982 m² de vãos e as paredes 9538 e 9542 sinalizadas. O comando ainda não foi executado dentro do Revit.

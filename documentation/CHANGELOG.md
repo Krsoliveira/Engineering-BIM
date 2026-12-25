@@ -1,5 +1,11 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Levantamento de paredes pelo IFC
+
+O comando [Levantar paredes](Levantamento-Paredes.md) aplica o ADR-028 a um IFC exportado e grava a memória de cálculo em JSON e CSV. No piloto, reproduz os 62,318 m² de alvenaria e sinaliza as paredes 9538 e 9542. O leitor de IFC da correção da cobertura foi separado para uso comum, e o IFC corrigido continua idêntico byte a byte.
+
+Os 230 testes locais passaram, nenhum ignorado. O comando não foi executado no Revit nem instalado. O IFC não informa a fase, e os resultados saem como não liberados para orçamento.
+
 ## 25/12/2026 — Critério de medição das paredes
 
 O ADR-028 define a área líquida, com desconto de todos os vãos, como critério padrão de medição da alvenaria. No piloto, as seis paredes de 150 mm somam 62,318 m². Nenhum código mudou, e os quantitativos continuam sem liberação para orçamento. O caderno vigente do SINAPI ainda precisa ser conferido.
