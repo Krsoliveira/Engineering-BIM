@@ -6,6 +6,7 @@ using System.Text.Json;
 using Autodesk.Revit.DB;
 using EngineeringBim.Application.Features.VisualExports;
 using EngineeringBim.Application.Features.WallTakeoffs;
+using EngineeringBim.Application.Ifc;
 using EngineeringBim.Revit.VisualViews;
 using View = Autodesk.Revit.DB.View;
 
@@ -48,6 +49,7 @@ public sealed class RevitVisualExportService
         {
             var artifacts = new List<VisualExportArtifact>();
             var wallPhases = new List<WallPhaseAudit>();
+            var elementPhases = new List<ElementPhaseAudit>();
             foreach (var (id, view) in views)
             {
                 var stem = VisualExportNames.FileStem(request, id);
@@ -66,7 +68,9 @@ public sealed class RevitVisualExportService
                         throw new InvalidDataException($"O arquivo {stem}.ifc não apresenta cabeçalho IFC4.");
                     artifacts.Add(DescribeFile(id, "IFC4RV", path, null, null));
                     artifacts.Add(DescribeFile(id, "IFC-QTO-AUDIT", Path.ChangeExtension(path, "roof-quantities.json"), null, null));
-                    wallPhases.Add(CheckWallPhases(document, view, id, path));
+                    var file = IfcStepDocument.Parse(File.ReadAllText(path));
+                    wallPhases.Add(CheckWallPhases(document, view, id, file));
+                    elementPhases.AddRange(CheckElementPhases(document, view, id, file));
                 }
             }
 
@@ -79,6 +83,8 @@ public sealed class RevitVisualExportService
                 "A correção de dupla conversão de área em partes extrudadas de cobertura é registrada nos arquivos roof-quantities.json. Outros cenários exigem conferência específica."
             };
             limitations.AddRange(wallPhases.Select(audit => $"Fases das paredes. {audit.Describe()}"));
+            limitations.AddRange(elementPhases.Select(audit => $"Fases de coberturas e pisos. {audit.Describe()}"));
+            if (configuration.IncludesIfc) limitations.Add(ElementPhaseExport.Scope);
             if (artifacts.Any(a => a.Format == "PNG" && a.WidthPixels != configuration.ImageWidthPixels))
                 limitations.Add("A largura real de pelo menos uma imagem difere da largura solicitada.");
             if (configuration.IncludesPng)
@@ -87,7 +93,7 @@ public sealed class RevitVisualExportService
             var units = document.GetUnits().GetFormatOptions(SpecTypeId.Length).GetUnitTypeId().TypeId;
             var manifest = new VisualExportManifest(1, request.ProjectCode, request.Revision, createdUtc,
                 document.Application.VersionNumber, document.Application.VersionBuild, units,
-                "Origem interna do projeto, posições em metros", configuration.IncludesPng ? configuration.ImageWidthPixels : null, descriptions, artifacts, limitations, wallPhases);
+                "Origem interna do projeto, posições em metros", configuration.IncludesPng ? configuration.ImageWidthPixels : null, descriptions, artifacts, limitations, wallPhases, elementPhases);
             WriteNew(Path.Combine(output, "manifest.json"), JsonSerializer.Serialize(manifest,
                 new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase, WriteIndented = true }));
             WriteNew(Path.Combine(output, "relatorio.md"), MakeReport(manifest));
@@ -141,39 +147,55 @@ public sealed class RevitVisualExportService
         return new VisualExportView(id, view.Name, view.UniqueId, view.Scale, view.DisplayStyle.ToString(), roofHidden,
             Position(orientation.EyePosition), Direction(orientation.UpDirection), Direction(orientation.ForwardDirection),
             phase?.Name, view.Document.GetElement(filter)?.Name,
-            WallPhaseOmissions.Count(CollectWalls(view.Document).Select(wall => Describe(wall, phase))));
+            OutOfPhase(BuiltInCategory.OST_Walls), OutOfPhase(BuiltInCategory.OST_Roofs), OutOfPhase(BuiltInCategory.OST_Floors));
+
+        PhaseOmissions OutOfPhase(BuiltInCategory category) =>
+            PhaseOmissions.Count(Collect(view.Document, category).Select(element => SituationOf(element, phase)));
     }
 
     private static ElementId ViewPhaseId(View view) =>
         view.get_Parameter(BuiltInParameter.VIEW_PHASE)?.AsElementId() ?? ElementId.InvalidElementId;
 
-    private static IEnumerable<Element> CollectWalls(Document document) =>
-        new FilteredElementCollector(document).OfCategory(BuiltInCategory.OST_Walls).WhereElementIsNotElementType();
+    private static IEnumerable<Element> Collect(Document document, BuiltInCategory category) =>
+        new FilteredElementCollector(document).OfCategory(category).WhereElementIsNotElementType();
 
     private static ModelWall Describe(Element wall, Phase? viewPhase)
     {
         string? NameOf(ElementId id) => wall.Document.GetElement(id)?.Name;
-        var tag = wall.Id.Value.ToString(CultureInfo.InvariantCulture);
-        if (wall.CreatedPhaseId == ElementId.InvalidElementId) return new(tag, null, null, WallSituation.InPhase);
-        var situation = viewPhase is null ? WallSituation.InPhase : wall.GetPhaseStatus(viewPhase.Id) switch
-        {
-            ElementOnPhaseStatus.Demolished or ElementOnPhaseStatus.Past => WallSituation.Demolished,
-            ElementOnPhaseStatus.Temporary => WallSituation.Temporary,
-            ElementOnPhaseStatus.Future => WallSituation.Future,
-            _ => WallSituation.InPhase
-        };
-        return new(tag, NameOf(wall.CreatedPhaseId), NameOf(wall.DemolishedPhaseId), situation);
+        var tag = TagOf(wall);
+        return wall.CreatedPhaseId == ElementId.InvalidElementId ? new(tag, null, null, PhaseSituation.InPhase)
+            : new(tag, NameOf(wall.CreatedPhaseId), NameOf(wall.DemolishedPhaseId), SituationOf(wall, viewPhase));
     }
 
-    private static WallPhaseAudit CheckWallPhases(Document document, View3D view, string id, string path)
+    private static string TagOf(Element element) => element.Id.Value.ToString(CultureInfo.InvariantCulture);
+
+    private static PhaseSituation SituationOf(Element element, Phase? viewPhase) =>
+        viewPhase is null || element.CreatedPhaseId == ElementId.InvalidElementId ? PhaseSituation.InPhase : element.GetPhaseStatus(viewPhase.Id) switch
+        {
+            ElementOnPhaseStatus.Demolished or ElementOnPhaseStatus.Past => PhaseSituation.Demolished,
+            ElementOnPhaseStatus.Temporary => PhaseSituation.Temporary,
+            ElementOnPhaseStatus.Future => PhaseSituation.Future,
+            _ => PhaseSituation.InPhase
+        };
+
+    private static WallPhaseAudit CheckWallPhases(Document document, View3D view, string id, IfcStepDocument step)
     {
         var phase = document.GetElement(ViewPhaseId(view)) as Phase;
-        var file = IfcWallPhaseReader.Read(File.ReadAllText(path));
+        var file = IfcWallPhaseReader.Read(step);
         // Elements of other categories can also be exported as walls, so the file is checked against the element it points to.
         var exported = file.Select(wall => long.TryParse(wall.Tag, CultureInfo.InvariantCulture, out long value)
             ? document.GetElement(new ElementId(value)) : null).OfType<Element>();
-        var model = CollectWalls(document).Concat(exported).DistinctBy(wall => wall.Id.Value).Select(wall => Describe(wall, phase)).ToArray();
+        var model = Collect(document, BuiltInCategory.OST_Walls).Concat(exported).DistinctBy(wall => wall.Id.Value).Select(wall => Describe(wall, phase)).ToArray();
         return WallPhaseExport.Check(id, phase?.Name, file, model);
+    }
+
+    private static IEnumerable<ElementPhaseAudit> CheckElementPhases(Document document, View3D view, string id, IfcStepDocument step)
+    {
+        var phase = document.GetElement(ViewPhaseId(view)) as Phase;
+        var tags = ElementPhaseExport.ReadTags(step);
+        return new (string Name, BuiltInCategory Category)[] { (ElementPhaseExport.Roofs, BuiltInCategory.OST_Roofs), (ElementPhaseExport.Floors, BuiltInCategory.OST_Floors) }
+            .Select(item => ElementPhaseExport.Check(id, item.Name, tags,
+                Collect(document, item.Category).Select(element => new ModelElement(TagOf(element), SituationOf(element, phase))).ToArray()));
     }
 
     private static ExportVector Position(XYZ value) => new(

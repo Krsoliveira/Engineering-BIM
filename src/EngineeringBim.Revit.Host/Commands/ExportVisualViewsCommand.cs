@@ -35,7 +35,7 @@ public sealed class ExportVisualViewsCommand : IExternalCommand
             if (dialog.ShowDialog() != true || dialog.Request is not { } request) return Result.Cancelled;
 
             var details = string.Join("\n", preview.Select(view => $"{view.Id} — {view.Name}\n    Fase {view.Phase ?? "não definida"}"
-                + (configuration.IncludesIfc && view.WallsOutOfPhase is { Total: > 0 } walls ? $" · Paredes fora do IFC pela fase: {walls.Describe()}" : "")));
+                + (configuration.IncludesIfc ? string.Concat(ElementPhaseExport.DescribeOmissions(view).Select(line => $"\n    {line}")) : "")));
             using var confirmation = new TaskDialog("Exportar vistas")
             {
                 TitleAutoPrefix = false,
@@ -57,6 +57,7 @@ public sealed class ExportVisualViewsCommand : IExternalCommand
             var result = service.Export(document, configuration, request, preview);
             TaskDialog.Show("Exportar vistas", $"Arquivos exportados em {result.Directory}\n"
                 + string.Concat((result.Manifest.WallPhases ?? []).Select(audit => $"\n{audit.Describe()}\n"))
+                + string.Concat((result.Manifest.ElementPhases ?? []).Where(audit => audit.OmittedByPhase.Total > 0).Select(audit => $"\n{audit.Describe()}\n"))
                 + "\nA conferência visual e geométrica ainda deve ser realizada.");
             return Result.Succeeded;
         }
