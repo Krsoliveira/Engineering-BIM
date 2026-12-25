@@ -2438,7 +2438,7 @@
       "category": "exportação IFC",
       "context": "Revit 2026.5.10.38, exportação IFC4RV das vistas gerenciadas do piloto",
       "createdOn": "2026-12-21",
-      "updatedOn": "2026-12-24",
+      "updatedOn": "2026-12-25",
       "validity": "DRAFT",
       "tags": [
         "revit",
@@ -2482,7 +2482,8 @@
         "EBIM-REG-0013",
         "EBIM-ERR-0014",
         "EBIM-LES-0014",
-        "EBIM-REG-0014"
+        "EBIM-REG-0014",
+        "EBIM-OBS-0014"
       ],
       "relatedErrors": [
         "EBIM-ERR-0006"
@@ -3982,6 +3983,40 @@
       "relatedRegressions": [],
       "mode": "MANUAL",
       "testRef": "Protocolo EBIM-REG-0008"
+    },
+    {
+      "id": "EBIM-OBS-0014",
+      "type": "observation",
+      "path": "observations/EBIM-OBS-0014.md",
+      "status": "DRAFT",
+      "title": "GrossVolume de parede desconta vão até o piso e não desconta vão com peitoril",
+      "stage": "VIS-004 / quantitativos IFC",
+      "category": "quantitativos IFC",
+      "context": "IFC4RV da V01 do piloto RES-001 R01, exportado no Revit 2026.5 com o plugin d35b62b",
+      "createdOn": "2026-12-25",
+      "updatedOn": "2026-12-25",
+      "validity": "DRAFT",
+      "tags": [
+        "ifc",
+        "quantitativos",
+        "paredes",
+        "vaos",
+        "gross-volume",
+        "orcamento"
+      ],
+      "evidence": [
+        "../../sandbox/IFC-paredes-20261225/conferencia-volume-bruto.md",
+        "../../sandbox/IFC-paredes-20261225/paredes.json",
+        "../../sandbox/IFC-paredes-20261225/volumes.py",
+        "../../sandbox/IFC-decimal-20261225-065715/VIS-004_RES-001_R01_20261225T100223Z_9a0074cec0fb4c60b63a4883b8a77947/RES-001_R01_V01.ifc"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-OBS-0011"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
     }
   ]
 }

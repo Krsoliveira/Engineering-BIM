@@ -1,5 +1,9 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Regra de uso do volume das paredes no IFC
+
+A conferência da V01 do RES-001 mostrou que o volume bruto das paredes já desconta vãos até o piso, mas não vãos com peitoril. O volume líquido coincide com a geometria nas 14 paredes. A regra de uso foi documentada e o fato registrado em EBIM-OBS-0014; o IA Memory passa a ter 113 registros. Nenhum código mudou, e os quantitativos continuam sem liberação para orçamento.
+
 ## 25/12/2026 — Distribuição com ponto decimal instalada
 
 A distribuição `vis-004-decimal-d35b62b`, gerada da main no commit d35b62b, foi validada em cópia do RES-001 no Revit 2026.5 e instalada como padrão, com backup do manifesto e recibo. Em duas exportações, V01 e V02 diferiram da referência de 24/12/2026 só em três linhas de data e identificador de versão, e os PNGs foram idênticos. O RVT original foi preservado e não foi concedida confiança permanente.

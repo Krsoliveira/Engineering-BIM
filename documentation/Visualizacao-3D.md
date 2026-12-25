@@ -128,3 +128,14 @@ O candidato foi validado no Revit e em 138 testes portáteis, com geometria/GUID
 ### Instalação padrão validada em 24/12/2026
 
 A pendência de publicação e instalação do candidato descrita acima foi resolvida pelo PR #41 (commit de código 92b8ad4). O manifesto padrão aponta para artifacts/releases/revit/vis-004-roof-92b8ad4/EngineeringBim. Nova sessão confirmou DLLs e versão informativa; a exportação instalada de V01/V02 passou na auditoria geométrica, de quantitativos e de preservação. Original preservado e cópia fechada sem salvar. CI/SBOM passaram; 139 testes locais aprovados. A correção mantém os limites de geometria descritos nesta seção. Evidências no [IA Memory](../memory/observations/EBIM-OBS-0011.md).
+
+## Volume das paredes no IFC
+
+No piloto RES-001, `GrossVolume` e `GrossSideArea` das paredes já descontam os vãos que chegam ao piso, mas não os vãos com peitoril. Os valores vêm assim do exportador da Autodesk; o plugin não os altera.
+
+- Para volume líquido, usar `NetVolume`, depois de compará-lo com a geometria do arquivo.
+- Não usar `GrossVolume` nem `GrossSideArea` como parede sem desconto de vãos.
+- Não subtrair os vãos do bruto, porque os vãos até o piso seriam descontados duas vezes.
+- Se o critério de medição pedir a parede cheia, somar os vãos ao líquido.
+
+A amostra tem cinco paredes com vão, em um único projeto. Repetir a conferência em cada obra. Medidas e limites em [EBIM-OBS-0014](../memory/observations/EBIM-OBS-0014.md).

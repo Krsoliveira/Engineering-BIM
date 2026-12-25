@@ -13,7 +13,7 @@
   "category": "exportação IFC",
   "context": "Revit 2026.5.10.38, exportação IFC4RV das vistas gerenciadas do piloto",
   "createdOn": "2026-12-21",
-  "updatedOn": "2026-12-24",
+  "updatedOn": "2026-12-25",
   "validity": "DRAFT",
   "tags": [
     "revit",
@@ -57,7 +57,8 @@
     "EBIM-REG-0013",
     "EBIM-ERR-0014",
     "EBIM-LES-0014",
-    "EBIM-REG-0014"
+    "EBIM-REG-0014",
+    "EBIM-OBS-0014"
   ],
   "relatedErrors": [
     "EBIM-ERR-0006"
