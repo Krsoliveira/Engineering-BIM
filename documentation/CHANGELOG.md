@@ -1,10 +1,16 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Fase das paredes na exportação IFC
+
+A exportação grava a fase de criação e a de demolição de cada parede, relê o IFC e termina com erro se alguma fase não conferir com o modelo. Antes de confirmar, mostra a fase de cada vista e as paredes que ficarão fora. As omitidas são registradas no manifesto e no relatório. Regras no [ADR-029](../governance/decisions/ADR-029.md).
+
+Os 258 testes locais passaram, nenhum ignorado. A mudança não foi executada no Revit e não está na versão instalada.
+
 ## 25/12/2026 — Levantamento de paredes por fase
 
 O levantamento passa a ler a fase de criação e a de demolição no conjunto `EBIM_Fase` do IFC e separa os subtotais pelo nome da fase de criação, conforme o [ADR-029](../governance/decisions/ADR-029.md). Parede sem fase ou com fase pendente continua medida. No piloto, os 62,318 m² não mudam.
 
-Os 240 testes locais passaram, nenhum ignorado. A exportação do plugin ainda não grava a fase, e o comando não foi executado no Revit com esta mudança. A versão instalada não mudou.
+Os 240 testes locais passaram, nenhum ignorado. O comando não foi executado no Revit com esta mudança. A versão instalada não mudou.
 
 ## 25/12/2026 — Distribuição com o levantamento de paredes instalada
 

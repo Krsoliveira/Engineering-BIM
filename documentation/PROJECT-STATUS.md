@@ -13,7 +13,7 @@
 
 - Conferir a gravação de valor inteiro (`6.`) em um leitor IFC rigoroso, com amostra fictícia.
 - Definir as cotas da próxima obra ([#17](https://github.com/Krsoliveira/Engineering-BIM/issues/17)) e as alturas explícitas por pavimento ([#21](https://github.com/Krsoliveira/Engineering-BIM/issues/21)). Alterações no RVT exigem autorização específica.
-- Comparar o [levantamento de paredes](Levantamento-Paredes.md) com um levantamento manual. Antes de usar em orçamento, faltam também gravar a fase na exportação ([ADR-029](../governance/decisions/ADR-029.md)) e a conferência do caderno vigente do SINAPI. Ver também a [regra de uso do IFC](Visualizacao-3D.md#volume-das-paredes-no-ifc).
+- Comparar o [levantamento de paredes](Levantamento-Paredes.md) com um levantamento manual. Antes de usar em orçamento, faltam também validar no Revit e instalar a gravação da fase ([ADR-029](../governance/decisions/ADR-029.md)) e a conferência do caderno vigente do SINAPI. Ver também a [regra de uso do IFC](Visualizacao-3D.md#volume-das-paredes-no-ifc).
 - Decidir a retomada do validador da memória, a validação do agente de documentação e os cenários adicionais do Model Inspector.
 
 O planejamento está no [roadmap](ROADMAP.md) e o backlog, nas [issues](https://github.com/Krsoliveira/Engineering-BIM/issues).
