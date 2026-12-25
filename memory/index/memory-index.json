@@ -3256,6 +3256,732 @@
       "relatedRegressions": [],
       "mode": "AUTOMATED",
       "testRef": "tests/EngineeringBim.Application.Tests/IfcRoofQuantityCorrectionTests.cs::WritesCorrectedQuantitiesAsStepReals"
+    },
+    {
+      "stage": "VIS-003",
+      "category": "visualização BIM",
+      "context": "Implementação local de vistas gerenciadas e validação de compilação",
+      "createdOn": "2026-12-17",
+      "updatedOn": "2026-12-24",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "visualizacao",
+        "vis-003"
+      ],
+      "evidence": [
+        "../documentation/Visualizacao-3D.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-SUC-0011"
+      ],
+      "relatedErrors": [
+        "EBIM-ERR-0016"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0016"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0016"
+      ],
+      "id": "EBIM-SES-0019",
+      "type": "session",
+      "path": "sessions/EBIM-SES-0019.md",
+      "status": "COMPLETED",
+      "title": "Implementação local da automação V01 e V02"
+    },
+    {
+      "stage": "VIS-003",
+      "category": "visualização BIM",
+      "context": "Implementação local de vistas gerenciadas e validação de compilação",
+      "createdOn": "2026-12-17",
+      "updatedOn": "2026-12-17",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "visualizacao",
+        "vis-003"
+      ],
+      "evidence": [
+        "sessions/EBIM-SES-0019.md",
+        "../documentation/CHANGELOG.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-SES-0019"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": [],
+      "id": "EBIM-SUC-0011",
+      "type": "success",
+      "path": "successes/EBIM-SUC-0011.md",
+      "status": "DRAFT",
+      "title": "Compilação Release e 41 testes aprovados no VIS-003"
+    },
+    {
+      "stage": "VIS-003",
+      "category": "ferramentas de teste",
+      "context": "Execução de dotnet test com caminho de projeto inexistente",
+      "createdOn": "2026-12-17",
+      "updatedOn": "2026-12-24",
+      "validity": "DRAFT",
+      "tags": [
+        "dotnet",
+        "mtp",
+        "testes"
+      ],
+      "evidence": [
+        "sessions/EBIM-SES-0019.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [],
+      "relatedLessons": [
+        "EBIM-LES-0016"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0016"
+      ],
+      "id": "EBIM-ERR-0016",
+      "type": "error",
+      "path": "errors/EBIM-ERR-0016.md",
+      "status": "INVESTIGATING",
+      "title": "Caminho de projeto inexistente produziu execução de testes da solução",
+      "severity": "LOW",
+      "nonObvious": true
+    },
+    {
+      "stage": "VIS-003",
+      "category": "ferramentas de teste",
+      "context": "Execução de dotnet test com caminho de projeto inexistente",
+      "createdOn": "2026-12-17",
+      "updatedOn": "2026-12-24",
+      "validity": "DRAFT",
+      "tags": [
+        "dotnet",
+        "mtp",
+        "testes"
+      ],
+      "evidence": [
+        "errors/EBIM-ERR-0016.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0016"
+      ],
+      "relatedLessons": [],
+      "relatedRegressions": [
+        "EBIM-REG-0016"
+      ],
+      "id": "EBIM-LES-0016",
+      "type": "lesson",
+      "path": "lessons/EBIM-LES-0016.md",
+      "status": "DRAFT",
+      "title": "Conferir o arquivo do projeto antes de executar dotnet test"
+    },
+    {
+      "stage": "VIS-003",
+      "category": "ferramentas de teste",
+      "context": "Protocolo de verificação do caminho de projeto de teste",
+      "createdOn": "2026-12-17",
+      "updatedOn": "2026-12-24",
+      "validity": "DRAFT",
+      "tags": [
+        "dotnet",
+        "mtp",
+        "regressao"
+      ],
+      "evidence": [],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0016"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0016"
+      ],
+      "relatedRegressions": [],
+      "id": "EBIM-REG-0016",
+      "type": "regression",
+      "path": "regressions/EBIM-REG-0016.md",
+      "status": "PLANNED",
+      "title": "Interromper a execução quando o projeto de teste não existe",
+      "mode": "MANUAL",
+      "testRef": "Protocolo EBIM-REG-0016"
+    },
+    {
+      "stage": "VIS-003",
+      "category": "visualização BIM",
+      "context": "Validação em cópia do piloto com configuração de teste",
+      "createdOn": "2026-12-17",
+      "updatedOn": "2026-12-24",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "vis-003",
+        "visualizacao"
+      ],
+      "evidence": [
+        "../documentation/Visualizacao-3D.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-SUC-0012",
+        "EBIM-OBS-0012",
+        "EBIM-SES-0019"
+      ],
+      "relatedErrors": [
+        "EBIM-ERR-0017"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0017"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0017"
+      ],
+      "id": "EBIM-SES-0020",
+      "type": "session",
+      "path": "sessions/EBIM-SES-0020.md",
+      "status": "COMPLETED",
+      "title": "Validação visual de V01 e V02 em cópia do piloto"
+    },
+    {
+      "stage": "VIS-003",
+      "category": "visualização BIM",
+      "context": "Validação em cópia do piloto com configuração de teste",
+      "createdOn": "2026-12-17",
+      "updatedOn": "2026-12-24",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "vis-003",
+        "visualizacao"
+      ],
+      "evidence": [
+        "sessions/EBIM-SES-0020.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-SES-0020",
+        "EBIM-OBS-0012"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": [],
+      "id": "EBIM-SUC-0012",
+      "type": "success",
+      "path": "successes/EBIM-SUC-0012.md",
+      "status": "DRAFT",
+      "title": "V01 e V02 geradas e conferidas na cópia residencial"
+    },
+    {
+      "stage": "VIS-003",
+      "category": "visualização BIM",
+      "context": "Validação em cópia do piloto com configuração de teste",
+      "createdOn": "2026-12-17",
+      "updatedOn": "2026-12-24",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "vis-003",
+        "visualizacao"
+      ],
+      "evidence": [
+        "sessions/EBIM-SES-0020.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-SES-0020",
+        "EBIM-SUC-0012",
+        "EBIM-OBS-0009"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": [],
+      "id": "EBIM-OBS-0012",
+      "type": "observation",
+      "path": "observations/EBIM-OBS-0012.md",
+      "status": "DRAFT",
+      "title": "Estilo gráfico e nomes das vistas no piloto"
+    },
+    {
+      "stage": "VIS-003",
+      "category": "automação da interface",
+      "context": "Navegador de projeto do Revit 2026 com WebView2",
+      "createdOn": "2026-12-17",
+      "updatedOn": "2026-12-24",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "uia",
+        "navegador"
+      ],
+      "evidence": [
+        "sessions/EBIM-SES-0020.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [],
+      "relatedLessons": [
+        "EBIM-LES-0017"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0017"
+      ],
+      "id": "EBIM-ERR-0017",
+      "type": "error",
+      "path": "errors/EBIM-ERR-0017.md",
+      "status": "INVESTIGATING",
+      "title": "Invoke no Navegador selecionou a vista sem abri-la",
+      "severity": "LOW",
+      "nonObvious": true
+    },
+    {
+      "stage": "VIS-003",
+      "category": "automação da interface",
+      "context": "Navegador de projeto do Revit 2026 com WebView2",
+      "createdOn": "2026-12-17",
+      "updatedOn": "2026-12-24",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "uia",
+        "navegador"
+      ],
+      "evidence": [
+        "errors/EBIM-ERR-0017.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0017"
+      ],
+      "relatedLessons": [],
+      "relatedRegressions": [
+        "EBIM-REG-0017"
+      ],
+      "id": "EBIM-LES-0017",
+      "type": "lesson",
+      "path": "lessons/EBIM-LES-0017.md",
+      "status": "DRAFT",
+      "title": "Confirmar a vista ativa após selecionar um item do Navegador"
+    },
+    {
+      "stage": "VIS-003",
+      "category": "automação da interface",
+      "context": "Protocolo de abertura de vista em modelo descartável",
+      "createdOn": "2026-12-17",
+      "updatedOn": "2026-12-24",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "uia",
+        "regressao"
+      ],
+      "evidence": [],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0017"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0017"
+      ],
+      "relatedRegressions": [],
+      "id": "EBIM-REG-0017",
+      "type": "regression",
+      "path": "regressions/EBIM-REG-0017.md",
+      "status": "PLANNED",
+      "title": "Verificar a abertura da vista pelo título do documento",
+      "mode": "MANUAL",
+      "testRef": "Protocolo EBIM-REG-0017"
+    },
+    {
+      "id": "EBIM-SES-0021",
+      "type": "session",
+      "path": "sessions/EBIM-SES-0021.md",
+      "status": "COMPLETED",
+      "title": "Validação dos nomes e do estilo das vistas no Revit",
+      "stage": "VIS-003",
+      "category": "visualização BIM",
+      "context": "Revit 2026.5, cópia descartável do piloto e compilação local",
+      "createdOn": "2026-12-17",
+      "updatedOn": "2026-12-17",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "vis-003",
+        "visualizacao"
+      ],
+      "evidence": [
+        "../../sandbox/VIS-003-validacao-estilo-20261217-01/resultado-validacao.json",
+        "../documentation/Visualizacao-3D.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-SUC-0013",
+        "EBIM-SES-0020"
+      ],
+      "relatedErrors": [
+        "EBIM-ERR-0007"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0007"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0007"
+      ]
+    },
+    {
+      "id": "EBIM-SUC-0013",
+      "type": "success",
+      "path": "successes/EBIM-SUC-0013.md",
+      "status": "DRAFT",
+      "title": "Nomes alternativos e estilo das vistas validados no Revit",
+      "stage": "VIS-003",
+      "category": "visualização BIM",
+      "context": "Revit 2026.5, cópia descartável do piloto e compilação local",
+      "createdOn": "2026-12-17",
+      "updatedOn": "2026-12-24",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "vis-003",
+        "visualizacao"
+      ],
+      "evidence": [
+        "../../sandbox/VIS-003-validacao-estilo-20261217-01/resultado-validacao.json",
+        "sessions/EBIM-SES-0021.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-SES-0021",
+        "EBIM-OBS-0012"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-ERR-0007",
+      "type": "error",
+      "path": "errors/EBIM-ERR-0007.md",
+      "status": "INVESTIGATING",
+      "title": "Referência CAD ausente ao abrir a cópia de validação",
+      "stage": "VIS-003",
+      "category": "visualização BIM",
+      "context": "Revit 2026.5, cópia descartável do piloto e compilação local",
+      "createdOn": "2026-12-17",
+      "updatedOn": "2026-12-17",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "vis-003",
+        "visualizacao"
+      ],
+      "evidence": [
+        "sessions/EBIM-SES-0021.md",
+        "sessions/EBIM-SES-0022.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-SES-0021",
+        "EBIM-SES-0022"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [
+        "EBIM-LES-0007"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0007"
+      ],
+      "severity": "LOW",
+      "nonObvious": true
+    },
+    {
+      "id": "EBIM-LES-0007",
+      "type": "lesson",
+      "path": "lessons/EBIM-LES-0007.md",
+      "status": "DRAFT",
+      "title": "Conferir referências relativas antes de abrir uma cópia",
+      "stage": "VIS-003",
+      "category": "visualização BIM",
+      "context": "Revit 2026.5, cópia descartável do piloto e compilação local",
+      "createdOn": "2026-12-17",
+      "updatedOn": "2026-12-17",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "vis-003",
+        "visualizacao"
+      ],
+      "evidence": [
+        "errors/EBIM-ERR-0007.md",
+        "sessions/EBIM-SES-0022.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-SES-0021",
+        "EBIM-SES-0022"
+      ],
+      "relatedErrors": [
+        "EBIM-ERR-0007"
+      ],
+      "relatedLessons": [],
+      "relatedRegressions": [
+        "EBIM-REG-0007"
+      ]
+    },
+    {
+      "id": "EBIM-REG-0007",
+      "type": "regression",
+      "path": "regressions/EBIM-REG-0007.md",
+      "status": "PLANNED",
+      "title": "Verificar a resolução de referências CAD na cópia",
+      "stage": "VIS-003",
+      "category": "visualização BIM",
+      "context": "Revit 2026.5, cópia descartável do piloto e compilação local",
+      "createdOn": "2026-12-17",
+      "updatedOn": "2026-12-17",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "vis-003",
+        "visualizacao"
+      ],
+      "evidence": [
+        "sessions/EBIM-SES-0022.md",
+        "../../sandbox/VIS-003-validacao-visual-20261217-02/resultado-visual.json"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-SES-0021",
+        "EBIM-SES-0022"
+      ],
+      "relatedErrors": [
+        "EBIM-ERR-0007"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0007"
+      ],
+      "relatedRegressions": [],
+      "mode": "MANUAL",
+      "testRef": "Protocolo EBIM-REG-0007"
+    },
+    {
+      "id": "EBIM-SES-0022",
+      "type": "session",
+      "path": "sessions/EBIM-SES-0022.md",
+      "status": "COMPLETED",
+      "title": "Inspeção visual de V01 e V02 com DWG carregado",
+      "stage": "VIS-003",
+      "category": "visualização BIM",
+      "context": "Inspeção visual no Revit 2026.5 com DWG na cópia descartável",
+      "createdOn": "2026-12-17",
+      "updatedOn": "2026-12-24",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "vis-003",
+        "visualizacao"
+      ],
+      "evidence": [
+        "../../sandbox/VIS-003-validacao-visual-20261217-02/inspecao-visual.md",
+        "../../sandbox/VIS-003-validacao-visual-20261217-02/resultado-visual.json"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-SUC-0014",
+        "EBIM-OBS-0013",
+        "EBIM-SES-0021"
+      ],
+      "relatedErrors": [
+        "EBIM-ERR-0007"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0007"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0007"
+      ]
+    },
+    {
+      "id": "EBIM-SUC-0014",
+      "type": "success",
+      "path": "successes/EBIM-SUC-0014.md",
+      "status": "DRAFT",
+      "title": "V01 e V02 conferidas visualmente com o DWG carregado",
+      "stage": "VIS-003",
+      "category": "visualização BIM",
+      "context": "Inspeção visual no Revit 2026.5 com DWG na cópia descartável",
+      "createdOn": "2026-12-17",
+      "updatedOn": "2026-12-24",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "vis-003",
+        "visualizacao"
+      ],
+      "evidence": [
+        "../../sandbox/VIS-003-validacao-visual-20261217-02/inspecao-visual.md",
+        "../../sandbox/VIS-003-validacao-visual-20261217-02/resultado-visual.json",
+        "sessions/EBIM-SES-0022.md"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-SES-0022",
+        "EBIM-OBS-0013"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-OBS-0013",
+      "type": "observation",
+      "path": "observations/EBIM-OBS-0013.md",
+      "status": "DRAFT",
+      "title": "Duas referências sem caminho na consulta do Revit",
+      "stage": "VIS-003",
+      "category": "visualização BIM",
+      "context": "Inspeção visual no Revit 2026.5 com DWG na cópia descartável",
+      "createdOn": "2026-12-17",
+      "updatedOn": "2026-12-24",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "vis-003",
+        "visualizacao"
+      ],
+      "evidence": [
+        "../../sandbox/VIS-003-validacao-visual-20261217-02/resultado-visual.json",
+        "sessions/EBIM-SES-0022.md",
+        "../../sandbox/VIS-003-diagnostico-referencias-20261217-03/referencias-v3.json",
+        "../../sandbox/VIS-003-diagnostico-referencias-20261217-03/uso-tabelas.txt"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [
+        "EBIM-SES-0022",
+        "EBIM-SUC-0014"
+      ],
+      "relatedErrors": [],
+      "relatedLessons": [],
+      "relatedRegressions": []
+    },
+    {
+      "id": "EBIM-ERR-0008",
+      "type": "error",
+      "path": "errors/EBIM-ERR-0008.md",
+      "status": "INVESTIGATING",
+      "title": "Falha de decodificação ao serializar o diagnóstico no IronPython",
+      "stage": "VIS-003",
+      "category": "diagnóstico Revit",
+      "context": "pyRevit, IronPython 2.7.12 e .NET 10 na sessão de diagnóstico do Revit 2026.5",
+      "createdOn": "2026-12-17",
+      "updatedOn": "2026-12-17",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "vis-003",
+        "pyrevit",
+        "ironpython",
+        "json",
+        "serializacao"
+      ],
+      "evidence": [
+        "../../sandbox/VIS-003-diagnostico-referencias-20261217-03/diagnostico.py",
+        "../../sandbox/VIS-003-diagnostico-referencias-20261217-03/referencias.json",
+        "../../sandbox/VIS-003-diagnostico-referencias-20261217-03/diagnostico-v2.py",
+        "../../sandbox/VIS-003-diagnostico-referencias-20261217-03/diagnostico-v3.py",
+        "../../sandbox/VIS-003-diagnostico-referencias-20261217-03/referencias-v3.json"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [],
+      "relatedLessons": [
+        "EBIM-LES-0008"
+      ],
+      "relatedRegressions": [
+        "EBIM-REG-0008"
+      ],
+      "severity": "LOW",
+      "nonObvious": true
+    },
+    {
+      "id": "EBIM-LES-0008",
+      "type": "lesson",
+      "path": "lessons/EBIM-LES-0008.md",
+      "status": "DRAFT",
+      "title": "Validar a codificação de textos antes de gerar JSON no IronPython",
+      "stage": "VIS-003",
+      "category": "diagnóstico Revit",
+      "context": "pyRevit, IronPython 2.7.12 e .NET 10 na sessão de diagnóstico do Revit 2026.5",
+      "createdOn": "2026-12-17",
+      "updatedOn": "2026-12-17",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "vis-003",
+        "pyrevit",
+        "ironpython",
+        "json",
+        "serializacao"
+      ],
+      "evidence": [
+        "errors/EBIM-ERR-0008.md",
+        "../../sandbox/VIS-003-diagnostico-referencias-20261217-03/diagnostico-v3.py",
+        "../../sandbox/VIS-003-diagnostico-referencias-20261217-03/referencias-v3.json"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0008"
+      ],
+      "relatedLessons": [],
+      "relatedRegressions": [
+        "EBIM-REG-0008"
+      ]
+    },
+    {
+      "id": "EBIM-REG-0008",
+      "type": "regression",
+      "path": "regressions/EBIM-REG-0008.md",
+      "status": "PLANNED",
+      "title": "Preservar caracteres no JSON de diagnóstico do IronPython",
+      "stage": "VIS-003",
+      "category": "diagnóstico Revit",
+      "context": "pyRevit, IronPython 2.7.12 e .NET 10 na sessão de diagnóstico do Revit 2026.5",
+      "createdOn": "2026-12-17",
+      "updatedOn": "2026-12-17",
+      "validity": "DRAFT",
+      "tags": [
+        "revit",
+        "vis-003",
+        "pyrevit",
+        "ironpython",
+        "json",
+        "serializacao"
+      ],
+      "evidence": [
+        "errors/EBIM-ERR-0008.md",
+        "../../sandbox/VIS-003-diagnostico-referencias-20261217-03/diagnostico.py",
+        "../../sandbox/VIS-003-diagnostico-referencias-20261217-03/diagnostico-v3.py",
+        "../../sandbox/VIS-003-diagnostico-referencias-20261217-03/referencias-v3.json"
+      ],
+      "relatedDecisions": [],
+      "relatedRecords": [],
+      "relatedErrors": [
+        "EBIM-ERR-0008"
+      ],
+      "relatedLessons": [
+        "EBIM-LES-0008"
+      ],
+      "relatedRegressions": [],
+      "mode": "MANUAL",
+      "testRef": "Protocolo EBIM-REG-0008"
     }
   ]
 }
