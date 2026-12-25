@@ -41,5 +41,9 @@
     { "mark": "P2b", "wall": "C5", "fromLine": "1", "clearMillimeters": 2450, "widthMillimeters": 700, "heightMillimeters": 2100, "sillMillimeters": 0 },
     { "mark": "P3", "wall": "C9", "fromLine": "2", "clearMillimeters": 70, "widthMillimeters": 600, "heightMillimeters": 2100, "sillMillimeters": 0 }
   ],
+  "floors": [
+    { "mark": "L1", "floorType": "Laje 100 mm", "thicknessMillimeters": 100, "outline": "Face externa das paredes", "topOffsetMillimeters": -30 },
+    { "mark": "L2", "floorType": "Contrapiso 30 mm", "thicknessMillimeters": 30, "outline": "Face externa das paredes", "topOffsetMillimeters": 0 }
+  ],
   "checks": { "totalWidthMillimeters": 5990, "totalDepthMillimeters": 6990 }
 }

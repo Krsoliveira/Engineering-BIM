@@ -1,5 +1,6 @@
 using Autodesk.Revit.DB;
 using EngineeringBim.Application.Features.WallPlanning;
+using EngineeringBim.Revit.FloorPlanning;
 
 namespace EngineeringBim.Revit.WallPlanning;
 
@@ -23,7 +24,8 @@ public static class RevitWallPlanReader
             .Where(wall => !wall.IsStackedWallMember && wall.Location is LocationCurve { Curve: Line } && levels.ContainsKey(wall.LevelId))
             .Select(wall => ReadWall(document, wall, levels[wall.LevelId], openings[wall.Id], ManagedWallStorage.ReadKey(wall, schema), phase)).ToArray();
         return new([.. levels.Values.Select(level => new ExistingLevel(level.Name, ToMillimeters(level.ProjectElevation)))],
-            [.. phases.Select(item => item.Name)], types, walls, ToMillimeters(CompoundStructure.GetMinimumLayerThickness()));
+            [.. phases.Select(item => item.Name)], types, walls, ToMillimeters(CompoundStructure.GetMinimumLayerThickness()),
+            RevitFloorPlanReader.Read(document, phase));
     }
 
     private static ExistingWall ReadWall(Document document, Wall wall, Level level, IEnumerable<Opening> openings, string? key, Phase? phase)
@@ -55,12 +57,12 @@ public static class RevitWallPlanReader
         return isReversed ? (second, first) : (first, second);
     }
 
-    private static bool IsDemolished(Wall wall, Phase phase) =>
-        wall.GetPhaseStatus(phase.Id) is ElementOnPhaseStatus.Demolished or ElementOnPhaseStatus.Past or ElementOnPhaseStatus.Temporary;
+    internal static bool IsDemolished(Element element, Phase phase) =>
+        element.GetPhaseStatus(phase.Id) is ElementOnPhaseStatus.Demolished or ElementOnPhaseStatus.Past or ElementOnPhaseStatus.Temporary;
 
     private static double ReadLength(Wall wall, BuiltInParameter parameter) => wall.get_Parameter(parameter)?.AsDouble()
         ?? throw new InvalidOperationException($"A parede {wall.Id.Value} não informa {LabelUtils.GetLabelFor(parameter)}.");
 
     internal static double ToInternal(double millimeters) => UnitUtils.ConvertToInternalUnits(millimeters, UnitTypeId.Millimeters);
-    private static double ToMillimeters(double length) => UnitUtils.ConvertFromInternalUnits(length, UnitTypeId.Millimeters);
+    internal static double ToMillimeters(double length) => UnitUtils.ConvertFromInternalUnits(length, UnitTypeId.Millimeters);
 }

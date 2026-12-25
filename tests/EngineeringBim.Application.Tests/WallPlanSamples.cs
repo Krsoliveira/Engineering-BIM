@@ -1,3 +1,4 @@
+using EngineeringBim.Application.Features.FloorPlanning;
 using EngineeringBim.Application.Features.WallPlanning;
 
 namespace EngineeringBim.Application.Tests;
@@ -6,6 +7,8 @@ namespace EngineeringBim.Application.Tests;
 internal static class WallPlanSamples
 {
     internal const string Block = "Bloco 90 mm";
+    internal static readonly FloorPlanItem Slab = new("L1", "Laje 100 mm", 100, FloorPlanItem.OuterFaceOfWalls, -30);
+    internal static readonly FloorPlanItem Screed = new("L2", "Contrapiso 30 mm", 30, FloorPlanItem.OuterFaceOfWalls, 0);
 
     internal static WallPlanConfiguration House() => new(1, "CASA-42", new(0, 0), "Térreo", "Construção nova", 2600, [new(Block, 90)],
         [new("A", Block), new("B", Block, "A", 1910), new("C", Block, "A", 2860), new("D", Block, "C", 2860)],

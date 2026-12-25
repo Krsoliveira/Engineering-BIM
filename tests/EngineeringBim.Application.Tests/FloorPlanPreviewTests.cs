@@ -7,8 +7,7 @@ namespace EngineeringBim.Application.Tests;
 public sealed class FloorPlanPreviewTests
 {
     private const double Level = 2600; // a base level away from the origin shows mixed elevations
-    private static readonly FloorPlanItem Slab = new("L1", "Laje 100 mm", 100, FloorPlanItem.OuterFaceOfWalls, -30);
-    private static readonly FloorPlanItem Screed = new("L2", "Contrapiso 30 mm", 30, FloorPlanItem.OuterFaceOfWalls, 0);
+    private static readonly FloorPlanItem Slab = WallPlanSamples.Slab, Screed = WallPlanSamples.Screed;
     private static readonly FloorPlanInventory Empty = new([], []);
     private static readonly PlanArea House = new(0, 0, 5990, 6990);
 

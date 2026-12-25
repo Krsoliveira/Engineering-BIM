@@ -1,3 +1,5 @@
+using EngineeringBim.Application.Features.FloorPlanning;
+
 namespace EngineeringBim.Application.Features.WallPlanning;
 
 public sealed record ExistingLevel(string Name, double ProjectElevationMillimeters);
@@ -8,17 +10,21 @@ public sealed record ExistingWall(long Id, string? Key, string TypeName, string 
     double BaseElevationMillimeters, double HeightMillimeters, double StartX, double StartY, double EndX, double EndY,
     IReadOnlyList<LayoutOpening> Openings, bool IsDemolished = false);
 
+/// <summary>Floors is null when they were not read. A file with floors is refused then.</summary>
 public sealed record WallPlanInventory(IReadOnlyList<ExistingLevel> Levels, IReadOnlyList<string> Phases,
-    IReadOnlyList<ExistingWallType> WallTypes, IReadOnlyList<ExistingWall> Walls, double MinimumTypeThicknessMillimeters = 0);
+    IReadOnlyList<ExistingWallType> WallTypes, IReadOnlyList<ExistingWall> Walls, double MinimumTypeThicknessMillimeters = 0,
+    FloorPlanInventory? Floors = null);
 
 public enum WallPlanAction { Create, Reuse, Conflict }
 
 public sealed record WallPlanItem(LayoutWall Wall, string Key, WallPlanAction Action, long? ExistingId, string Explanation);
 
 public sealed record WallPlanPreviewResult(WallLayout? Layout, IReadOnlyList<WallPlanItem> Items,
-    IReadOnlyList<WallPlanType> TypesToCreate, IReadOnlyList<string> Conflicts, IReadOnlyList<string> Warnings)
+    IReadOnlyList<WallPlanType> TypesToCreate, IReadOnlyList<string> Conflicts, IReadOnlyList<string> Warnings,
+    FloorPlanPreviewResult? Floors = null)
 {
-    public bool CanApply => Layout is not null && Conflicts.Count == 0 && Items.All(item => item.Action != WallPlanAction.Conflict);
+    public bool CanApply => Layout is not null && Conflicts.Count == 0 && Items.All(item => item.Action != WallPlanAction.Conflict)
+        && Floors?.CanApply != false;
 }
 
 /// <summary>ADR-030: compares the measures with the model. Existing walls are never changed, only reused or reported.</summary>
@@ -33,17 +39,25 @@ public static class WallPlanPreview
         ArgumentNullException.ThrowIfNull(configuration);
         ArgumentNullException.ThrowIfNull(inventory);
         var (layout, problems) = WallLayoutResolver.Resolve(configuration);
-        if (layout is null) return new(null, [], [], problems, []);
+        if (layout is null) return new(null, [], [], [.. problems, .. FloorPlanValidator.FindProblems(configuration.Floors ?? [])], []);
 
         var conflicts = new List<string>();
         var level = inventory.Levels.FirstOrDefault(item => item.Name == configuration.BaseLevel);
         if (level is null) conflicts.Add($"O nível {configuration.BaseLevel} não existe no projeto.");
         if (!inventory.Phases.Contains(configuration.Phase!)) conflicts.Add($"A fase {configuration.Phase} não existe no projeto.");
         var typesToCreate = CompareTypes(configuration.WallTypes!, inventory, conflicts);
-        if (level is null) return new(layout, [], typesToCreate, conflicts, layout.Warnings);
+        var floors = PreviewFloors(configuration, layout, level?.ProjectElevationMillimeters, inventory.Floors);
+        if (level is null) return new(layout, [], typesToCreate, conflicts, layout.Warnings, floors);
 
         var items = layout.Walls.Select(wall => Evaluate(wall, configuration, level.ProjectElevationMillimeters, inventory.Walls)).ToArray();
-        return new(layout, items, typesToCreate, conflicts, [.. layout.Warnings, .. FindWallsOutOfTheFile(configuration, items, inventory.Walls)]);
+        return new(layout, items, typesToCreate, conflicts, [.. layout.Warnings, .. FindWallsOutOfTheFile(configuration, items, inventory.Walls)], floors);
+    }
+
+    private static FloorPlanPreviewResult? PreviewFloors(WallPlanConfiguration configuration, WallLayout layout, double? baseElevation, FloorPlanInventory? inventory)
+    {
+        var floors = configuration.Floors ?? [];
+        if (inventory is not null) return FloorPlanPreview.Create(configuration, floors, layout, baseElevation, inventory);
+        return floors.Length == 0 ? null : throw new InvalidOperationException("Os pisos do modelo não foram lidos.");
     }
 
     public static string KeyOf(WallPlanConfiguration configuration, string mark) => KeyPrefix(configuration) + mark;

@@ -44,6 +44,38 @@ public sealed class WallPlanSpreadsheetTests
     [Fact]
     public void OpeningsAreOptional() => Assert.Empty(Parse(new(Room) { ["Vãos"] = [Room["Vãos"][0]] }).Openings!);
 
+    private static readonly object?[] FloorTitles = ["Piso", "Tipo de piso", "Espessura (mm)", "Contorno", "Topo em relação ao nível (mm)"];
+
+    private static Dictionary<string, object?[][]> WithFloors(params object?[][] rows) => new(Room) { ["Pisos"] = rows };
+
+    [Fact]
+    public void ReadsTheOptionalFloors()
+    {
+        const string outline = "Face externa das paredes";
+        Assert.Equal([WallPlanSamples.Slab, WallPlanSamples.Screed],
+            Parse(WithFloors(FloorTitles, ["L1", "Laje 100 mm", 100, outline, -30], ["L2", "Contrapiso 30 mm", 30, outline, 0])).Floors!);
+        Assert.Null(Parse(Room).Floors);
+        Assert.Null(Parse(WithFloors(FloorTitles)).Floors);
+        Assert.Null(Parse(WithFloors()).Floors);
+    }
+
+    [Theory]
+    [InlineData(2, "100 mm", "Face externa das paredes", 0, "Pisos!C2: \"100 mm\" está como texto")]
+    [InlineData(2, null, "Face externa das paredes", 0, "Pisos!C2: falta informar")]
+    [InlineData(2, 100, "Ambiente", 0, "Pisos!D2: use Face externa das paredes")]
+    [InlineData(2, 100, null, 0, "Pisos!D2: falta informar")]
+    [InlineData(2, 100, "Face externa das paredes", null, "Pisos!E2: falta informar")]
+    [InlineData(1, 100, "Face externa das paredes", 0, "Pisos!B1: o título deve ser \"Tipo de piso\"")]
+    public void ReportsTheCellOfTheFloorToCorrect(int titleOfTheType, object? thickness, object? outline, object? top, string expected)
+    {
+        object?[] titles = [FloorTitles[0], titleOfTheType == 1 ? "Tipo" : FloorTitles[1], .. FloorTitles[2..]];
+        Assert.Contains(expected, Refusal(WithFloors(titles, ["L1", "Laje 100 mm", thickness, outline, top])), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void ANoteBesideTheFloorsIsRefused() =>
+        Assert.Contains("Pisos!G2: há conteúdo fora", Refusal(WithFloors(FloorTitles, ["L1", "Laje", 100, "Face externa das paredes", 0, null, "ver"])), StringComparison.Ordinal);
+
     [Theory]
     [InlineData("Linhas", 3, 5, "2.860", "Linhas!E3: \"2.860\" está como texto")]
     [InlineData("Linhas", 3, 5, null, "Linhas!E3: falta informar")]

@@ -1,4 +1,5 @@
 using System.Globalization;
+using EngineeringBim.Application.Features.FloorPlanning;
 
 namespace EngineeringBim.Application.Features.WallPlanning;
 
@@ -24,11 +25,12 @@ public static class WallPlanSummary
                 ? $"Criar: {create.Length} parede(s), {create.Sum(item => item.Wall.Openings.Count)} vão(s), {preview.TypesToCreate.Count} tipo(s) de parede"
                 : "Criar: nada enquanto houver conflitos");
             lines.Add($"Reutilizar: {preview.Items.Count(item => item.Action == WallPlanAction.Reuse)} parede(s)");
+            if (preview.Floors is { } floors) AddFloors(lines, configuration, floors, preview.CanApply);
         }
         var conflicts = preview.Conflicts.Concat(preview.Items.Where(item => item.Action == WallPlanAction.Conflict)
-            .Select(item => $"Parede {item.Wall.Mark}: {item.Explanation}")).ToArray();
+            .Select(item => $"Parede {item.Wall.Mark}: {item.Explanation}")).Concat(FindFloorConflicts(preview.Floors)).ToArray();
         AddList(lines, "Conflitos", conflicts);
-        AddList(lines, "Avisos", preview.Warnings);
+        AddList(lines, "Avisos", [.. preview.Warnings, .. preview.Floors?.Warnings ?? []]);
         return string.Join("\n", lines);
     }
 
@@ -39,12 +41,35 @@ public static class WallPlanSummary
             $"{item.Wall.Mark} · {item.Wall.WallType} · {Number(item.Wall.LengthMillimeters)} mm entre eixos · {item.Wall.Openings.Count} vão(s) · {Describe(item.Action, preview.CanApply)}"));
     }
 
+    public static string FormatFloors(WallPlanPreviewResult preview)
+    {
+        ArgumentNullException.ThrowIfNull(preview);
+        return string.Join("\n", (preview.Floors?.Items ?? []).Select(item =>
+            $"{item.Floor.Mark} · {item.Floor.Type.Name} · {Number(item.Floor.Type.ThicknessMillimeters)} mm · topo {Number(item.Floor.TopOffsetMillimeters)} mm · {Describe(item.Action, preview.CanApply)}"));
+    }
+
     public static string Describe(WallPlanAction action, bool canApply) => action switch
     {
         WallPlanAction.Create => canApply ? "Criar" : "Sem conflito",
         WallPlanAction.Reuse => "Reutilizar",
         _ => "Conflito"
     };
+
+    private static void AddFloors(List<string> lines, WallPlanConfiguration configuration, FloorPlanPreviewResult floors, bool canApply)
+    {
+        if (configuration.Floors is null or [])
+        {
+            lines.Add("Pisos: nenhum informado");
+            return;
+        }
+        if (canApply)
+            lines.Add($"Criar: {floors.Items.Count(item => item.Action == WallPlanAction.Create)} piso(s), {floors.TypesToCreate.Count} tipo(s) de piso\nReutilizar: {floors.Items.Count(item => item.Action == WallPlanAction.Reuse)} piso(s)");
+        if (floors.Outline is { } outline)
+            lines.Add($"Contorno dos pisos: {outline.AreaSquareMeters.ToString("#,##0.000", Culture)} m², {outline.EnclosedSpaces} espaço(s) fechado(s). Confira se algum é descoberto: ele também recebe piso");
+    }
+
+    private static IEnumerable<string> FindFloorConflicts(FloorPlanPreviewResult? floors) => floors is null ? []
+        : floors.Conflicts.Concat(floors.Items.Where(item => item.Action == WallPlanAction.Conflict).Select(item => $"Piso {item.Floor.Mark}: {item.Explanation}"));
 
     private static void AddList(List<string> lines, string title, IReadOnlyList<string> items)
     {

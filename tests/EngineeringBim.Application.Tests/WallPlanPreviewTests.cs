@@ -143,6 +143,28 @@ public sealed class WallPlanPreviewTests
     }
 
     [Fact]
+    public void TheFloorsAreMeasuredFromTheBaseLevel()
+    {
+        var project = EmptyProject with { Levels = [new("Térreo", 1500)], Floors = new([], []) };
+        var preview = WallPlanPreview.Create(WallPlanSamples.House() with { Floors = [WallPlanSamples.Slab] }, project);
+        Assert.True(preview.CanApply);
+        Assert.Equal(1470, Assert.Single(preview.Floors!.Items).Floor.TopElevationMillimeters);
+    }
+
+    [Fact]
+    public void RefusesFloorsWhenTheModelFloorsWereNotRead() =>
+        Assert.Throws<InvalidOperationException>(() => WallPlanPreview.Create(WallPlanSamples.House() with { Floors = [WallPlanSamples.Slab] }, EmptyProject));
+
+    [Fact]
+    public void WithoutTheLevelTheFloorsAreNotCompared()
+    {
+        var preview = WallPlanPreview.Create(WallPlanSamples.House() with { Floors = [WallPlanSamples.Slab] }, EmptyProject with { Levels = [], Floors = new([], []) });
+        Assert.NotNull(preview.Floors!.Outline);
+        Assert.Empty(preview.Floors.Items);
+        Assert.False(preview.CanApply);
+    }
+
+    [Fact]
     public void InvalidMeasuresBecomeConflictsWithoutALayout()
     {
         var preview = WallPlanPreview.Create(WallPlanSamples.Room() with { Phase = null }, EmptyProject);
@@ -169,6 +191,17 @@ public sealed class WallPlanPreviewTests
         var layout = WallPlanPreview.Create(configuration, EmptyProject).Layout!;
         Assert.Equal((0d, null), (layout.WidthDifferenceMillimeters, layout.DepthDifferenceMillimeters));
         Assert.Equal(550, Assert.Single(layout.Walls).Openings.Single().StartMillimeters);
+    }
+
+    [Fact]
+    public void ReadsTheOptionalFloors()
+    {
+        const string floor = """{ "mark": "L1", "floorType": "Laje 100 mm", "thicknessMillimeters": 100, "outline": "Face externa das paredes", "topOffsetMillimeters": -30 }""";
+        WallPlanConfiguration ParseWith(string floors) => WallPlanConfiguration.Parse(Change("\"schemaVersion\": 1", $"\"schemaVersion\": 1, \"floors\": [ {floors} ]"));
+        Assert.Null(WallPlanConfiguration.Parse(Json).Floors);
+        Assert.Equal(WallPlanSamples.Slab, Assert.Single(ParseWith(floor).Floors!));
+        Assert.Throws<InvalidOperationException>(() => ParseWith("null"));
+        Assert.Throws<JsonException>(() => ParseWith(floor.Replace("floorType", "wallType", StringComparison.Ordinal)));
     }
 
     [Theory]

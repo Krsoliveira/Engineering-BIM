@@ -1,3 +1,5 @@
+using EngineeringBim.Application.Features.FloorPlanning;
+
 namespace EngineeringBim.Application.Features.WallPlanning;
 
 /// <summary>Area seen from above, in millimeters. Bottom is the lower Y of the model.</summary>
@@ -12,9 +14,9 @@ public sealed record DrawnWall(string Mark, bool IsVertical, WallPlanAction? Act
 
 public sealed record DrawnOpening(string Mark, bool IsVertical, bool ReachesFloor, PlanArea Area);
 
-/// <summary>Floor plan of the preview. It only reads the layout that creates the walls, so both always agree.</summary>
+/// <summary>Floor plan of the preview. FloorOutline is null without floors or when it was refused. It only reads the layout that creates the walls, so both always agree.</summary>
 public sealed record WallPlanDrawing(PlanArea Bounds, IReadOnlyList<DrawnWall> Walls, IReadOnlyList<DrawnOpening> Openings,
-    IReadOnlyList<LayoutLine> Lines, string WidthLabel, string DepthLabel)
+    IReadOnlyList<LayoutLine> Lines, string WidthLabel, string DepthLabel, IReadOnlyList<PlanPoint>? FloorOutline = null)
 {
     /// <summary>Returns null when the measures do not form a layout.</summary>
     public static WallPlanDrawing? Create(WallPlanPreviewResult preview)
@@ -25,7 +27,7 @@ public sealed record WallPlanDrawing(PlanArea Bounds, IReadOnlyList<DrawnWall> W
         return new(FindBounds(layout.Lines),
             [.. layout.Walls.Select(wall => DrawWall(wall, layout.Walls, actions.TryGetValue(wall.Mark, out var action) ? action : null))],
             [.. layout.Walls.SelectMany(wall => wall.Openings.Select(opening => DrawOpening(wall, opening)))],
-            layout.Lines, $"{WallPlanSummary.Number(layout.WidthMillimeters)} mm", $"{WallPlanSummary.Number(layout.DepthMillimeters)} mm");
+            layout.Lines, $"{WallPlanSummary.Number(layout.WidthMillimeters)} mm", $"{WallPlanSummary.Number(layout.DepthMillimeters)} mm", preview.Floors?.Outline?.Corners);
     }
 
     private static PlanArea FindBounds(IReadOnlyList<LayoutLine> lines)
