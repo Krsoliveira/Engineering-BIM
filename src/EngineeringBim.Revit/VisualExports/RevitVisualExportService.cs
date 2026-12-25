@@ -1,9 +1,11 @@
+using System.Globalization;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using Autodesk.Revit.DB;
 using EngineeringBim.Application.Features.VisualExports;
+using EngineeringBim.Application.Features.WallTakeoffs;
 using EngineeringBim.Revit.VisualViews;
 using View = Autodesk.Revit.DB.View;
 
@@ -45,6 +47,7 @@ public sealed class RevitVisualExportService
         try
         {
             var artifacts = new List<VisualExportArtifact>();
+            var wallPhases = new List<WallPhaseAudit>();
             foreach (var (id, view) in views)
             {
                 var stem = VisualExportNames.FileStem(request, id);
@@ -63,6 +66,7 @@ public sealed class RevitVisualExportService
                         throw new InvalidDataException($"O arquivo {stem}.ifc não apresenta cabeçalho IFC4.");
                     artifacts.Add(DescribeFile(id, "IFC4RV", path, null, null));
                     artifacts.Add(DescribeFile(id, "IFC-QTO-AUDIT", Path.ChangeExtension(path, "roof-quantities.json"), null, null));
+                    wallPhases.Add(CheckWallPhases(document, view, id, path));
                 }
             }
 
@@ -74,6 +78,7 @@ public sealed class RevitVisualExportService
                 "Materiais, categorias e propriedades podem variar conforme o exportador IFC.",
                 "A correção de dupla conversão de área em partes extrudadas de cobertura é registrada nos arquivos roof-quantities.json. Outros cenários exigem conferência específica."
             };
+            limitations.AddRange(wallPhases.Select(audit => $"Fases das paredes. {audit.Describe()}"));
             if (artifacts.Any(a => a.Format == "PNG" && a.WidthPixels != configuration.ImageWidthPixels))
                 limitations.Add("A largura real de pelo menos uma imagem difere da largura solicitada.");
             if (configuration.IncludesPng)
@@ -82,7 +87,7 @@ public sealed class RevitVisualExportService
             var units = document.GetUnits().GetFormatOptions(SpecTypeId.Length).GetUnitTypeId().TypeId;
             var manifest = new VisualExportManifest(1, request.ProjectCode, request.Revision, createdUtc,
                 document.Application.VersionNumber, document.Application.VersionBuild, units,
-                "Origem interna do projeto, posições em metros", configuration.IncludesPng ? configuration.ImageWidthPixels : null, descriptions, artifacts, limitations);
+                "Origem interna do projeto, posições em metros", configuration.IncludesPng ? configuration.ImageWidthPixels : null, descriptions, artifacts, limitations, wallPhases);
             WriteNew(Path.Combine(output, "manifest.json"), JsonSerializer.Serialize(manifest,
                 new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase, WriteIndented = true }));
             WriteNew(Path.Combine(output, "relatorio.md"), MakeReport(manifest));
@@ -131,8 +136,44 @@ public sealed class RevitVisualExportService
             throw new InvalidOperationException($"A orientação de {id} difere da orientação salva. Revise a vista antes de exportar.");
         var roof = new ElementId(BuiltInCategory.OST_Roofs);
         bool? roofHidden = view.CanCategoryBeHidden(roof) ? view.GetCategoryHidden(roof) : null;
+        var phase = view.Document.GetElement(ViewPhaseId(view)) as Phase;
+        var filter = view.get_Parameter(BuiltInParameter.VIEW_PHASE_FILTER)?.AsElementId() ?? ElementId.InvalidElementId;
         return new VisualExportView(id, view.Name, view.UniqueId, view.Scale, view.DisplayStyle.ToString(), roofHidden,
-            Position(orientation.EyePosition), Direction(orientation.UpDirection), Direction(orientation.ForwardDirection));
+            Position(orientation.EyePosition), Direction(orientation.UpDirection), Direction(orientation.ForwardDirection),
+            phase?.Name, view.Document.GetElement(filter)?.Name,
+            WallPhaseOmissions.Count(CollectWalls(view.Document).Select(wall => Describe(wall, phase))));
+    }
+
+    private static ElementId ViewPhaseId(View view) =>
+        view.get_Parameter(BuiltInParameter.VIEW_PHASE)?.AsElementId() ?? ElementId.InvalidElementId;
+
+    private static IEnumerable<Element> CollectWalls(Document document) =>
+        new FilteredElementCollector(document).OfCategory(BuiltInCategory.OST_Walls).WhereElementIsNotElementType();
+
+    private static ModelWall Describe(Element wall, Phase? viewPhase)
+    {
+        string? NameOf(ElementId id) => wall.Document.GetElement(id)?.Name;
+        var tag = wall.Id.Value.ToString(CultureInfo.InvariantCulture);
+        if (wall.CreatedPhaseId == ElementId.InvalidElementId) return new(tag, null, null, WallSituation.InPhase);
+        var situation = viewPhase is null ? WallSituation.InPhase : wall.GetPhaseStatus(viewPhase.Id) switch
+        {
+            ElementOnPhaseStatus.Demolished or ElementOnPhaseStatus.Past => WallSituation.Demolished,
+            ElementOnPhaseStatus.Temporary => WallSituation.Temporary,
+            ElementOnPhaseStatus.Future => WallSituation.Future,
+            _ => WallSituation.InPhase
+        };
+        return new(tag, NameOf(wall.CreatedPhaseId), NameOf(wall.DemolishedPhaseId), situation);
+    }
+
+    private static WallPhaseAudit CheckWallPhases(Document document, View3D view, string id, string path)
+    {
+        var phase = document.GetElement(ViewPhaseId(view)) as Phase;
+        var file = IfcWallPhaseReader.Read(File.ReadAllText(path));
+        // Elements of other categories can also be exported as walls, so the file is checked against the element it points to.
+        var exported = file.Select(wall => long.TryParse(wall.Tag, CultureInfo.InvariantCulture, out long value)
+            ? document.GetElement(new ElementId(value)) : null).OfType<Element>();
+        var model = CollectWalls(document).Concat(exported).DistinctBy(wall => wall.Id.Value).Select(wall => Describe(wall, phase)).ToArray();
+        return WallPhaseExport.Check(id, phase?.Name, file, model);
     }
 
     private static ExportVector Position(XYZ value) => new(
@@ -147,6 +188,9 @@ public sealed class RevitVisualExportService
 
     private static string ExportIfc(Document document, View3D view, string directory, string stem)
     {
+        var phaseDefinition = Path.Combine(directory, stem + ".phase-properties.txt");
+        WriteNew(phaseDefinition, WallPhaseExport.Definition(LabelUtils.GetLabelFor(BuiltInParameter.PHASE_CREATED),
+            LabelUtils.GetLabelFor(BuiltInParameter.PHASE_DEMOLISHED)));
         using var transaction = new Transaction(document, "Exportação IFC temporária");
         if (transaction.Start() != TransactionStatus.Started)
             throw new InvalidOperationException("Não foi possível iniciar a transação temporária do IFC.");
@@ -176,6 +220,8 @@ public sealed class RevitVisualExportService
             options.AddOption("VisibleElementsOfCurrentView", "true");
             options.AddOption("StoreIFCGUID", "false");
             options.AddOption("ExportLinkedFiles", "0");
+            options.AddOption("ExportUserDefinedPsets", "true");
+            options.AddOption("ExportUserDefinedPsetsFileName", phaseDefinition);
             if (!document.Export(directory, stem, options))
                 throw new InvalidOperationException("O Revit informou falha na exportação IFC.");
         }
@@ -267,6 +313,7 @@ public sealed class RevitVisualExportService
         {
             lines.Add($"- {view.Id} — {view.Name}, escala da vista 1:{view.ScaleDenominator}, estilo {view.DisplayStyle}, cobertura oculta {view.RoofHidden?.ToString() ?? "indisponível"}.");
             lines.Add($"  Posição em metros {VectorText(view.EyeMeters)}, direção superior {VectorText(view.UpDirection)}, direção frontal {VectorText(view.ForwardDirection)}.");
+            lines.Add($"  Fase {view.Phase ?? "não definida"}, filtro de fase {view.PhaseFilter ?? "não definido"}.");
         }
         if (manifest.RequestedImageWidthPixels is int requestedWidth)
             lines.Add($"Largura PNG solicitada {requestedWidth} pixels.");

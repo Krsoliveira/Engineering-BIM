@@ -13,6 +13,9 @@ public sealed class IfcExportConfigurationTests
     [InlineData("template.ExportIFCBaseQuantities = saved.BaseQuantities;")]
     [InlineData("options.ExportBaseQuantities = true;")]
     [InlineData("options.AddOption(\"ExportIFCCommonPropertySets\", \"true\");")]
+    [InlineData("options.AddOption(\"ExportUserDefinedPsets\", \"true\");")]
+    [InlineData("options.AddOption(\"ExportUserDefinedPsetsFileName\", phaseDefinition);")]
+    [InlineData("WriteNew(phaseDefinition, WallPhaseExport.Definition(LabelUtils.GetLabelFor(BuiltInParameter.PHASE_CREATED),")]
     public void IfcExportExplicitlyRequestsBimData(string expected)
     {
         var sourcePath = Path.Combine(FindRoot(), "src", "EngineeringBim.Revit",
