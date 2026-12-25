@@ -5,9 +5,10 @@ namespace EngineeringBim.Application.Features.FloorPlanning;
 /// <summary>ADR-032: compares the floors with the model. Existing floors are never changed, only reused or reported.</summary>
 public static class FloorPlanPreview
 {
-    /// <param name="baseElevation">Elevation of the base level from the internal origin, in millimeters.</param>
+    /// <param name="baseElevation">Elevation of the base level from the internal origin, in millimeters. Null when the level
+    /// does not exist: the outline is still found, but nothing is compared.</param>
     public static FloorPlanPreviewResult Create(WallPlanConfiguration configuration, IReadOnlyList<FloorPlanItem> floors,
-        WallLayout layout, double baseElevation, FloorPlanInventory inventory)
+        WallLayout layout, double? baseElevation, FloorPlanInventory inventory)
     {
         ArgumentNullException.ThrowIfNull(configuration);
         ArgumentNullException.ThrowIfNull(floors);
@@ -19,8 +20,9 @@ public static class FloorPlanPreview
         var problems = FloorPlanValidator.FindProblems(floors);
         var (outline, outlineProblems) = FloorOutlineResolver.Resolve(layout);
         if (outline is null || problems.Count > 0) return new(outline, [], [], [.. problems, .. outlineProblems], outOfTheFile);
+        if (baseElevation is not double elevation) return new(outline, [], [], [], outOfTheFile);
 
-        var planned = floors.Select(floor => Plan(floor, baseElevation)).ToArray();
+        var planned = floors.Select(floor => Plan(floor, elevation)).ToArray();
         var conflicts = new List<string>();
         var typesToCreate = CompareTypes(planned, inventory, conflicts);
         var items = planned.Select(floor => Evaluate(floor, outline, configuration, inventory.Floors)).ToArray();

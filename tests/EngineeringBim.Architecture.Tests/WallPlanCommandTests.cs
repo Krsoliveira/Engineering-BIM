@@ -33,12 +33,13 @@ public sealed class WallPlanCommandTests
     }
 
     [Theory]
-    [InlineData("RevitWallPlanReader.cs")]
-    [InlineData("RevitWallPlanService.cs")]
-    [InlineData("ManagedWallStorage.cs")]
+    [InlineData("WallPlanning/RevitWallPlanReader.cs")]
+    [InlineData("WallPlanning/RevitWallPlanService.cs")]
+    [InlineData("WallPlanning/ManagedWallStorage.cs")]
+    [InlineData("FloorPlanning/RevitFloorPlanReader.cs")]
     public void ExistingElementsAreNeverDeletedOrMoved(string file)
     {
-        var source = Read("src/EngineeringBim.Revit/WallPlanning/" + file);
+        var source = Read("src/EngineeringBim.Revit/" + file);
         foreach (var forbidden in new[] { ".Delete(", "ElementTransformUtils", ".Curve =", "ChangeTypeId(", ".Save(", ".SaveAs(" })
             Assert.DoesNotContain(forbidden, source, StringComparison.Ordinal);
     }

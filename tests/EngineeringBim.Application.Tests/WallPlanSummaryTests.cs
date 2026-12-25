@@ -58,6 +58,38 @@ public sealed class WallPlanSummaryTests
     }
 
     [Fact]
+    public void ShowsTheFloorsAndTheirArea()
+    {
+        var house = WallPlanSamples.House() with { Floors = [WallPlanSamples.Slab, WallPlanSamples.Screed] };
+        var project = EmptyProject with { Floors = new([], []) };
+        var text = Summary(house, project);
+        Assert.Contains("Criar: 2 piso(s), 2 tipo(s) de piso\nReutilizar: 0 piso(s)\nContorno dos pisos: 41,870 m², 4 espaço(s) fechado(s).", text, StringComparison.Ordinal);
+        Assert.Equal("L1 · Laje 100 mm · 100 mm · topo -30 mm · Criar", WallPlanSummary.FormatFloors(WallPlanPreview.Create(house, project)).Split('\n')[0]);
+        Assert.Contains("Pisos: nenhum informado", Summary(WallPlanSamples.House(), project), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void AFloorInConflictBlocksTheWallsToo()
+    {
+        var house = WallPlanSamples.House() with { Floors = [WallPlanSamples.Slab] };
+        var project = EmptyProject with { Floors = new([], [new(7, null, "Outro", "Construção nova", -100, 0, new(0, 0, 5990, 6990), null)]) };
+        var preview = WallPlanPreview.Create(house, project);
+        Assert.False(preview.CanApply);
+        var text = WallPlanSummary.Format(house, preview);
+        Assert.Contains("Criar: nada enquanto houver conflitos", text, StringComparison.Ordinal);
+        Assert.Contains("Conflitos (1):\n• Piso L1: Já existe outro piso no mesmo lugar.", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("piso(s)", text, StringComparison.Ordinal);
+        Assert.EndsWith("· Sem conflito", WallPlanSummary.FormatWalls(preview), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void ShowsTheProblemsOfWallsAndFloorsTogether()
+    {
+        var room = WallPlanSamples.Room() with { Phase = null, Floors = [WallPlanSamples.Slab with { TopOffsetMillimeters = 5 }] };
+        Assert.Contains("Conflitos (2):", Summary(room), StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void ListsEveryWallWithItsAction()
     {
         var lines = WallPlanSummary.FormatWalls(WallPlanPreview.Create(WallPlanSamples.Room(), EmptyProject)).Split('\n');

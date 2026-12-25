@@ -16,6 +16,9 @@ public sealed class RevitWallPlanService(UIApplication application)
     public WallPlanPreviewResult Preview(Document document, WallPlanConfiguration configuration)
     {
         ValidateDocument(document);
+        // Sem esta recusa, as paredes seriam criadas e os pisos do arquivo ficariam de fora em silêncio.
+        if (configuration.Floors is { Length: > 0 })
+            throw new InvalidOperationException("O arquivo informa pisos, e esta versão ainda não os cria. Nada foi criado.");
         return WallPlanPreview.Create(configuration, RevitWallPlanReader.Read(document, configuration.Phase));
     }
 

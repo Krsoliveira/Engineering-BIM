@@ -22,6 +22,9 @@ internal sealed class WallPlanDrawingView : FrameworkElement
     internal static readonly Brush ConflictBrush = Frozen(0xC6, 0x28, 0x28);
     internal static readonly Brush FloorOpeningBrush = Frozen(0xB4, 0x53, 0x09);
     internal static readonly Brush SillOpeningBrush = Frozen(0x15, 0x65, 0xC0);
+    internal static readonly Brush FloorBrush = Frozen(0xE3, 0xF1, 0xE4);
+    internal static readonly Brush FloorOutlineBrush = Frozen(0x2E, 0x7D, 0x32);
+    internal const double FloorOutlineThickness = 3;
     private static readonly Typeface Regular = new("Segoe UI");
     private static readonly Typeface Bold = new(new System.Windows.Media.FontFamily("Segoe UI"), FontStyles.Normal, FontWeights.SemiBold, FontStretches.Normal);
 
@@ -51,6 +54,10 @@ internal sealed class WallPlanDrawingView : FrameworkElement
         Point At(double x, double y) => new(left + (x - _drawing.Bounds.Left) * scale, top + (_drawing.Bounds.Top - y) * scale);
         Rect RectOf(PlanArea area) => new(At(area.Left, area.Top), At(area.Right, area.Bottom));
 
+        // The outline runs along the outer face, so its inner half is hidden by the walls.
+        if (_drawing.FloorOutline is { } outline)
+            context.DrawGeometry(FloorBrush, new Pen(FloorOutlineBrush, 2 * FloorOutlineThickness), CreateOutline([.. outline.Select(corner => At(corner.X, corner.Y))]));
+
         // Conflicts are drawn last, so another wall never hides them at a corner.
         foreach (var wall in _drawing.Walls.OrderBy(wall => wall.Action == WallPlanAction.Conflict))
             context.DrawRectangle(BrushOf(wall.Action), null, RectOf(wall.Area));
@@ -69,6 +76,18 @@ internal sealed class WallPlanDrawingView : FrameworkElement
             DrawText(context, text, opening.IsVertical ? new(band.Right + TextGap, band.Top + (band.Height - text.Height) / 2) : new(band.Left + (band.Width - text.Width) / 2, band.Bottom + TextGap));
         }
         DrawFrame(context, RectOf(_drawing.Bounds), At);
+    }
+
+    private static StreamGeometry CreateOutline(Point[] corners)
+    {
+        var geometry = new StreamGeometry();
+        using (var path = geometry.Open())
+        {
+            path.BeginFigure(corners[0], isFilled: true, isClosed: true);
+            path.PolyLineTo(corners[1..], isStroked: true, isSmoothJoin: false);
+        }
+        geometry.Freeze();
+        return geometry;
     }
 
     private void DrawFrame(DrawingContext context, Rect house, Func<double, double, Point> at)

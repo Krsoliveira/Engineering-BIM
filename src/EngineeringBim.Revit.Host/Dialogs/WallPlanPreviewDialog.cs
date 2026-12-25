@@ -36,7 +36,8 @@ internal sealed class WallPlanPreviewDialog : Window
         AddDocked(layout, new TextBlock { Text = headline, FontSize = 18, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12) }, Dock.Top);
         AddDocked(layout, CreateButtons(confirmation), Dock.Bottom);
         var walls = WallPlanSummary.FormatWalls(preview);
-        var details = CreateText(walls.Length == 0 ? text.TrimStart() : $"{text}\n\nParedes:\n{walls}");
+        var floors = WallPlanSummary.FormatFloors(preview);
+        var details = CreateText((text + ListOf("Paredes", walls) + ListOf("Pisos", floors)).TrimStart());
         if (WallPlanDrawing.Create(preview) is { } drawing)
         {
             details.Width = TextColumnWidth;
@@ -53,6 +54,8 @@ internal sealed class WallPlanPreviewDialog : Window
         if (owner != IntPtr.Zero) new WindowInteropHelper(this).Owner = owner;
         return ShowDialog() == true;
     }
+
+    private static string ListOf(string title, string items) => items.Length == 0 ? "" : $"\n\n{title}:\n{items}";
 
     private static TextBox CreateText(string text)
     {
@@ -78,6 +81,7 @@ internal sealed class WallPlanPreviewDialog : Window
             AddLegend(legend, WallPlanDrawingView.BrushOf(action), null, action is { } known ? WallPlanSummary.Describe(known, canApply) : "Parede não comparada");
         if (drawing.Openings.Any(opening => opening.ReachesFloor)) AddLegend(legend, Brushes.White, WallPlanDrawingView.FloorOpeningBrush, "Vão até o piso");
         if (drawing.Openings.Any(opening => !opening.ReachesFloor)) AddLegend(legend, Brushes.White, WallPlanDrawingView.SillOpeningBrush, "Vão com peitoril");
+        if (drawing.FloorOutline is not null) AddLegend(legend, WallPlanDrawingView.FloorBrush, WallPlanDrawingView.FloorOutlineBrush, "Contorno dos pisos");
         AddDocked(panel, legend, Dock.Bottom);
         var view = new WallPlanDrawingView(drawing);
         AutomationProperties.SetName(view, "Planta das paredes. O resumo ao lado lista as mesmas paredes em texto.");

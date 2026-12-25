@@ -71,6 +71,17 @@ public sealed class WallPlanDrawingTests
         Assert.All(Draw(WallPlanSamples.Room() with { BaseLevel = "Outro" }).Walls, wall => Assert.Null(wall.Action));
 
     [Fact]
+    public void TheOutlineOfTheFloorsIsDrawnOnlyWhenThereAreFloors()
+    {
+        var project = EmptyProject with { Floors = new([], []) };
+        var house = WallPlanSamples.House();
+        Assert.Null(Draw(house, project).FloorOutline);
+        Assert.Equal([new(0, 0), new(5990, 0), new(5990, 6990), new(0, 6990)], Draw(house with { Floors = [WallPlanSamples.Slab] }, project).FloorOutline!);
+        Assert.NotNull(Draw(house with { Floors = [WallPlanSamples.Slab], BaseLevel = "Outro" }, project).FloorOutline);
+        Assert.Null(Draw(house with { Floors = [WallPlanSamples.Slab], Walls = house.Walls![..2], Openings = [] }, project).FloorOutline);
+    }
+
+    [Fact]
     public void ImpossibleMeasuresHaveNoDrawing()
     {
         var room = WallPlanSamples.Room() with { Openings = [new("J1", "P1", "A", 2900, 1000, 1200, 1000)] };
