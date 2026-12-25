@@ -14,7 +14,9 @@ public sealed record VisualExportView(
     ExportVector ForwardDirection,
     string? Phase = null,
     string? PhaseFilter = null,
-    PhaseOmissions? WallsOutOfPhase = null);
+    PhaseOmissions? WallsOutOfPhase = null,
+    PhaseOmissions? RoofsOutOfPhase = null,
+    PhaseOmissions? FloorsOutOfPhase = null);
 
 public sealed record VisualExportArtifact(
     string ViewId,
@@ -38,6 +40,7 @@ public sealed record VisualExportManifest(
     IReadOnlyList<VisualExportView> Views,
     IReadOnlyList<VisualExportArtifact> Artifacts,
     IReadOnlyList<string> Limitations,
-    IReadOnlyList<WallPhaseAudit>? WallPhases = null);
+    IReadOnlyList<WallPhaseAudit>? WallPhases = null,
+    IReadOnlyList<ElementPhaseAudit>? ElementPhases = null);
 
 public sealed record VisualExportResult(string Directory, VisualExportManifest Manifest);

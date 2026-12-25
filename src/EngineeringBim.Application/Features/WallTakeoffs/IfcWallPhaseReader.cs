@@ -24,9 +24,10 @@ public sealed class IfcWallPhaseReader
     }
 
     /// <summary>Returns an empty list when the file has no walls.</summary>
-    public static IReadOnlyList<IfcWallPhase> Read(string step)
+    public static IReadOnlyList<IfcWallPhase> Read(string step) => Read(IfcStepDocument.Parse(step));
+
+    public static IReadOnlyList<IfcWallPhase> Read(IfcStepDocument document)
     {
-        var document = IfcStepDocument.Parse(step);
         var reader = new IfcWallPhaseReader(document);
         return Walls(document).Select(wall => new IfcWallPhase(Text(wall.Fields[0]), Text(wall.Fields[7]), reader.PhaseOf(wall))).ToArray();
     }
