@@ -8,7 +8,7 @@ public sealed record ModelElement(string Tag, PhaseSituation Situation);
 public sealed record ElementPhaseAudit(string ViewId, string Category, int InModel, int InFile,
     PhaseOmissions OmittedByPhase, IReadOnlyList<string> OmittedByPhaseIds, IReadOnlyList<string> OtherMissingIds)
 {
-    public string Describe() => $"{ViewId}, {Category}: {InFile} de {InModel} no IFC. Fora pela fase: {OmittedByPhase.Describe()}."
+    public string Describe() => $"{ViewId}, {Category}: {InFile} de {InModel} no IFC. Fora pela fase: {OmittedByPhase.Describe(masculine: Category == ElementPhaseExport.Floors)}."
         + (OtherMissingIds.Count == 0 ? "" : $" Fora por outro motivo, como categoria oculta na vista ou recorte: {OtherMissingIds.Count}.");
 }
 
@@ -43,7 +43,8 @@ public static class ElementPhaseExport
 
     /// <summary>One line for each category with elements out of the phase, to show before the export.</summary>
     public static IReadOnlyList<string> DescribeOmissions(VisualExportView view) =>
-        new (string Category, PhaseOmissions? Omissions)[] { ("Paredes", view.WallsOutOfPhase), ("Coberturas", view.RoofsOutOfPhase), ("Pisos", view.FloorsOutOfPhase) }
+        new (string Category, PhaseOmissions? Omissions, bool Masculine)[]
+            { ("Paredes", view.WallsOutOfPhase, false), ("Coberturas", view.RoofsOutOfPhase, false), ("Pisos", view.FloorsOutOfPhase, true) }
             .Where(item => item.Omissions is { Total: > 0 })
-            .Select(item => $"{item.Category} fora do IFC pela fase: {item.Omissions!.Describe()}").ToArray();
+            .Select(item => $"{item.Category} fora do IFC pela fase: {item.Omissions!.Describe(item.Masculine)}").ToArray();
 }

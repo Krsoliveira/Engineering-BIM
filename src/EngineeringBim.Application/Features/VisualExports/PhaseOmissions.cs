@@ -15,5 +15,8 @@ public sealed record PhaseOmissions(int Demolished, int Temporary, int Future)
             counts.GetValueOrDefault(PhaseSituation.Future));
     }
 
-    public string Describe() => $"{Total} ({Demolished} demolida(s), {Temporary} temporária(s), {Future} futura(s))";
+    /// <param name="masculine">Gender of the counted noun in Portuguese: "pisos" is masculine, "paredes" and "coberturas" are not.</param>
+    public string Describe(bool masculine = false) => masculine
+        ? $"{Total} ({Demolished} demolido(s), {Temporary} temporário(s), {Future} futuro(s))"
+        : $"{Total} ({Demolished} demolida(s), {Temporary} temporária(s), {Future} futura(s))";
 }

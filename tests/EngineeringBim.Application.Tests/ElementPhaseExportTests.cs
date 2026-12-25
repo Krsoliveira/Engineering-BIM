@@ -47,6 +47,11 @@ public sealed class ElementPhaseExportTests
     }
 
     [Fact]
+    public void FloorsAreDescribedInTheMasculine() =>
+        Assert.Equal("V02, pisos: 0 de 1 no IFC. Fora pela fase: 1 (1 demolido(s), 0 temporário(s), 0 futuro(s)).",
+            ElementPhaseExport.Check("V02", ElementPhaseExport.Floors, Tags(), [new("1", PhaseSituation.Demolished)]).Describe());
+
+    [Fact]
     public void RoofHiddenInTheViewIsNotReportedAsOutOfPhase()
     {
         var audit = Check(new ModelElement("5", PhaseSituation.InPhase));
@@ -70,7 +75,7 @@ public sealed class ElementPhaseExportTests
     {
         var view = View(new(0, 0, 11), new(0, 0, 0), new(0, 0, 1));
         Assert.Equal(["Paredes fora do IFC pela fase: 11 (0 demolida(s), 0 temporária(s), 11 futura(s))",
-            "Pisos fora do IFC pela fase: 1 (0 demolida(s), 0 temporária(s), 1 futura(s))"], ElementPhaseExport.DescribeOmissions(view));
+            "Pisos fora do IFC pela fase: 1 (0 demolido(s), 0 temporário(s), 1 futuro(s))"], ElementPhaseExport.DescribeOmissions(view));
         Assert.Empty(ElementPhaseExport.DescribeOmissions(View(null, null, null)));
     }
 
