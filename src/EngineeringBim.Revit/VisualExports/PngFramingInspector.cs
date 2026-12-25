@@ -8,12 +8,13 @@ namespace EngineeringBim.Revit.VisualExports;
 
 internal static class PngFramingInspector
 {
-    internal static RasterFramingResult Inspect(string path) => ReadSample(Load(path)).Analysis.Result;
+    internal static RasterFramingResult Inspect(string path, RasterColor? background) =>
+        ReadSample(Load(path), background).Analysis.Result;
 
-    internal static void Normalize(string sourcePath, string destinationPath)
+    internal static void Normalize(string sourcePath, string destinationPath, RasterColor? knownBackground)
     {
         var source = Load(sourcePath);
-        var (analysis, sampleWidth, sampleHeight) = ReadSample(source);
+        var (analysis, sampleWidth, sampleHeight) = ReadSample(source, knownBackground);
         if (analysis.Result == RasterFramingResult.Empty)
             throw new InvalidDataException("O PNG exportado está vazio.");
         if (analysis.Result is RasterFramingResult.Centered or RasterFramingResult.NonUniformBackground)
@@ -35,7 +36,8 @@ internal static class PngFramingInspector
         RenderOptions.SetBitmapScalingMode(visual, BitmapScalingMode.HighQuality);
         using (var drawing = visual.RenderOpen())
         {
-            var background = new SolidColorBrush(System.Windows.Media.Color.FromArgb(analysis.Alpha, analysis.Red, analysis.Green, analysis.Blue));
+            var background = new SolidColorBrush(System.Windows.Media.Color.FromArgb(
+                analysis.Background.Alpha, analysis.Background.Red, analysis.Background.Green, analysis.Background.Blue));
             drawing.DrawRectangle(background, null, new Rect(0, 0, source.PixelWidth, source.PixelHeight));
             drawing.DrawImage(content, new Rect(frame.X, frame.Y, frame.Width, frame.Height));
         }
@@ -46,7 +48,7 @@ internal static class PngFramingInspector
         using (var output = new FileStream(destinationPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
             encoder.Save(output);
 
-        if (Inspect(destinationPath) != RasterFramingResult.Centered)
+        if (Inspect(destinationPath, knownBackground) != RasterFramingResult.Centered)
             throw new InvalidDataException("O PNG normalizado ainda não passou na verificação de enquadramento.");
     }
 
@@ -57,7 +59,8 @@ internal static class PngFramingInspector
         return decoder.Frames[0];
     }
 
-    private static (RasterAnalysis Analysis, int Width, int Height) ReadSample(BitmapSource source)
+    private static (RasterAnalysis Analysis, int Width, int Height) ReadSample(
+        BitmapSource source, RasterColor? knownBackground)
     {
         var scale = Math.Min(1.0, 768.0 / Math.Max(source.PixelWidth, source.PixelHeight));
         BitmapSource sample = scale < 1 ? new TransformedBitmap(source, new ScaleTransform(scale, scale)) : source;
@@ -65,6 +68,6 @@ internal static class PngFramingInspector
         var stride = checked(bgra.PixelWidth * 4);
         var pixels = new byte[checked(stride * bgra.PixelHeight)];
         bgra.CopyPixels(pixels, stride, 0);
-        return (RasterFraming.Analyze(pixels, bgra.PixelWidth, bgra.PixelHeight, stride), bgra.PixelWidth, bgra.PixelHeight);
+        return (RasterFraming.Analyze(pixels, bgra.PixelWidth, bgra.PixelHeight, stride, knownBackground), bgra.PixelWidth, bgra.PixelHeight);
     }
 }

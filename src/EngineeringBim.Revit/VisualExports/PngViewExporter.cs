@@ -1,5 +1,6 @@
 using System.IO;
 using Autodesk.Revit.DB;
+using EngineeringBim.Application.Features.VisualExports;
 
 namespace EngineeringBim.Revit.VisualExports;
 
@@ -26,8 +27,17 @@ internal static class PngViewExporter
         if (files.Length != 1)
             throw new IOException($"O Revit produziu {files.Length} imagens para {id}, era esperada uma.");
         var destination = Path.Combine(directory, stem + ".png");
-        PngFramingInspector.Normalize(files[0], destination);
+        PngFramingInspector.Normalize(files[0], destination, KnownBackground(document, view));
         File.Delete(files[0]);
         return destination;
+    }
+
+    // Sem fundo próprio, a vista usa a cor definida nas Opções do Revit. Nos demais casos, os cantos da imagem decidem.
+    private static RasterColor? KnownBackground(Document document, View3D view)
+    {
+        using var viewBackground = view.GetBackground();
+        if (viewBackground is null || viewBackground.Type != ViewDisplayBackgroundType.None) return null;
+        using var color = document.Application.BackgroundColor;
+        return color.IsValid ? new RasterColor(color.Blue, color.Green, color.Red, byte.MaxValue) : null;
     }
 }

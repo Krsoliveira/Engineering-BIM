@@ -88,6 +88,8 @@ public sealed class RevitVisualExportService
             if (artifacts.Any(a => a.Format == "PNG" && a.WidthPixels != configuration.ImageWidthPixels))
                 limitations.Add("A largura real de pelo menos uma imagem difere da largura solicitada.");
             if (configuration.IncludesPng)
+                limitations.AddRange(descriptions.Select(view => view.DescribeVisibleLevels()).OfType<string>());
+            if (configuration.IncludesPng)
                 limitations.Add("O PNG preserva a proporção exportada pelo Revit e não possui escala métrica garantida.");
 
             var units = document.GetUnits().GetFormatOptions(SpecTypeId.Length).GetUnitTypeId().TypeId;
@@ -142,12 +144,15 @@ public sealed class RevitVisualExportService
             throw new InvalidOperationException($"A orientação de {id} difere da orientação salva. Revise a vista antes de exportar.");
         var roof = new ElementId(BuiltInCategory.OST_Roofs);
         bool? roofHidden = view.CanCategoryBeHidden(roof) ? view.GetCategoryHidden(roof) : null;
+        var levels = new ElementId(BuiltInCategory.OST_Levels);
+        bool? levelsHidden = view.CanCategoryBeHidden(levels) ? view.GetCategoryHidden(levels) : null;
         var phase = view.Document.GetElement(ViewPhaseId(view)) as Phase;
         var filter = view.get_Parameter(BuiltInParameter.VIEW_PHASE_FILTER)?.AsElementId() ?? ElementId.InvalidElementId;
         return new VisualExportView(id, view.Name, view.UniqueId, view.Scale, view.DisplayStyle.ToString(), roofHidden,
             Position(orientation.EyePosition), Direction(orientation.UpDirection), Direction(orientation.ForwardDirection),
             phase?.Name, view.Document.GetElement(filter)?.Name,
-            OutOfPhase(BuiltInCategory.OST_Walls), OutOfPhase(BuiltInCategory.OST_Roofs), OutOfPhase(BuiltInCategory.OST_Floors));
+            OutOfPhase(BuiltInCategory.OST_Walls), OutOfPhase(BuiltInCategory.OST_Roofs), OutOfPhase(BuiltInCategory.OST_Floors),
+            levelsHidden);
 
         PhaseOmissions OutOfPhase(BuiltInCategory category) =>
             PhaseOmissions.Count(Collect(view.Document, category).Select(element => SituationOf(element, phase)));
