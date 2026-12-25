@@ -1,18 +1,22 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Distribuição com a planilha de medidas e a planta instalada
+
+A distribuição `planilha-medidas-d675541`, gerada da main no commit d675541, foi instalada como padrão no Revit 2026, com backup do manifesto e recibo. Ela substitui a `paredes-medidas-7e94eb7`, mantida para restauração. Em cópia de um projeto de teste de 42 m², a prévia listou os quatro erros de uma planilha com a aba e a célula e desenhou a planta de uma planilha correta. Criar paredes criou 9 paredes e 8 vãos sem avisos, com 108,298 m², a repetição da prévia reutilizou as 9 e as paredes antigas ficaram iguais. Vistas V01 / V02 atualizou as duas vistas e Levantar paredes repetiu os 89,842 m² em um IFC já exportado. As DLLs Host, Application, Domain e Revit vieram da pasta nova, com hashes corretos, e a cópia foi fechada sem salvar. Os demais comandos não foram repetidos nessa conferência. Não foi concedida confiança permanente.
+
 ## 25/12/2026 — Medidas das paredes em planilha
 
 Prévia de paredes e Criar paredes passam a aceitar uma planilha `.xlsx`, conforme o [ADR-031](../governance/decisions/ADR-031.md), além do JSON, que não muda. Cada erro de preenchimento informa a aba e a célula. A prévia mostra o nome do arquivo e a hora em que foi salvo. A distribuição passa a levar uma planilha em branco e um exemplo. Nenhuma dependência nova.
 
 Aprovado no Revit 2026.5 com o pacote de teste do commit `cff573c`, em projeto novo e em cópia. Uma casa com paredes de 200 e 120 mm, descrita na planilha, saiu com 9 paredes, 8 vãos, nenhum aviso e os 108,298 m² calculados antes. As mesmas medidas em JSON reutilizaram as 9 paredes. Com a planilha aberta no Excel, valeu a última versão salva. As paredes que já existiam na cópia ficaram iguais.
 
-Não foram testadas planilhas salvas pelo Google Planilhas ou pelo LibreOffice. Ainda não faz parte da versão instalada.
+Não foram testadas planilhas salvas pelo Google Planilhas ou pelo LibreOffice. Nesta entrega, a planilha ainda não fazia parte da versão instalada.
 
 ## 25/12/2026 — Planta na prévia e na confirmação de paredes
 
 Prévia de paredes e Criar paredes passam a mostrar a casa desenhada ao lado do resumo, com linhas, códigos, vãos, medidas totais e as paredes a criar, reutilizadas ou em conflito. O desenho usa a mesma geometria que cria as paredes. As regras do [ADR-030](../governance/decisions/ADR-030.md), o arquivo de medidas e a criação não mudam.
 
-A janela foi aprovada no Revit 2026.5, no mesmo teste da planilha: Não, Enter, Esc e fechar não criaram nada. Não foi testada com zoom de 150% nem com dois monitores. Ainda não faz parte da versão instalada.
+A janela foi aprovada no Revit 2026.5, no mesmo teste da planilha: Não, Enter, Esc e fechar não criaram nada. Não foi testada com zoom de 150% nem com dois monitores. Nesta entrega, a janela ainda não fazia parte da versão instalada.
 
 ## 25/12/2026 — Distribuição com a criação de paredes por medidas instalada
 
