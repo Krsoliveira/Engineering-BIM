@@ -1,10 +1,14 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Distribuição com o aviso de coberturas e pisos instalada
+
+A distribuição `aviso-a5eeb4b`, gerada da main no commit a5eeb4b, foi instalada como padrão no Revit 2026, com backup do manifesto e recibo. Ela substitui a `fase-4b76859`, mantida para restauração. Em cópia do RES-001, a exportação com as fases originais e com fases simuladas mostrou as contagens esperadas, com o texto dos pisos corrigido, e o levantamento da V01 repetiu os 62,318 m². As DLLs Host, Application, Domain e Revit vieram da pasta nova, com hashes corretos, e a cópia foi fechada sem salvar. Os demais comandos não foram repetidos nessa conferência. Não foi concedida confiança permanente.
+
 ## 25/12/2026 — Aviso de coberturas e pisos fora do IFC pela fase
 
 A exportação passa a informar, antes e depois, as coberturas e os pisos que a fase da vista deixa fora do IFC. O manifesto ganha o campo `elementPhases`; os campos existentes não mudam. O conteúdo do IFC é o mesmo. Regras e limites no [ADR-029](../governance/decisions/ADR-029.md).
 
-Os 267 testes locais passaram, nenhum ignorado. O aviso foi validado em cópia do RES-001 no Revit 2026.5, com as fases originais e em dois cenários simulados. A cópia foi fechada sem salvar e o manifesto foi restaurado. A concordância do texto dos pisos foi corrigida depois do teste. A mudança não está na versão instalada.
+Os 267 testes locais passaram, nenhum ignorado. O aviso foi validado em cópia do RES-001 no Revit 2026.5, com as fases originais e em dois cenários simulados. A cópia foi fechada sem salvar e o manifesto foi restaurado. A concordância do texto dos pisos foi corrigida depois do teste. A instalação está na entrega acima.
 
 ## 25/12/2026 — Distribuição com a fase das paredes instalada
 
