@@ -1,6 +1,7 @@
 using Autodesk.Revit.DB;
 using View = Autodesk.Revit.DB.View;
 using EngineeringBim.Application.Features.VisualViews;
+using EngineeringBim.Revit.ModelWriting;
 
 namespace EngineeringBim.Revit.VisualViews;
 
@@ -100,8 +101,7 @@ public sealed class RevitVisualViewService
 
     private static void ValidateDocument(Document document)
     {
-        if (document is null || !document.IsValidObject || document.IsFamilyDocument || document.IsLinked || document.IsReadOnly)
-            throw new InvalidOperationException("Abra um projeto válido e editável para gerenciar as vistas.");
+        RevitModelWriting.EnsureWritable(document);
         if (new FilteredElementCollector(document).OfClass(typeof(RevitLinkInstance)).Any())
             throw new InvalidOperationException("O projeto contém vínculos RVT. A visibilidade de coberturas vinculadas exige validação específica.");
     }

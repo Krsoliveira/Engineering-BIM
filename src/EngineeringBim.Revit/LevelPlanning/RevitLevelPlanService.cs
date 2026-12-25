@@ -1,6 +1,7 @@
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using EngineeringBim.Application.Features.LevelPlanning;
+using EngineeringBim.Revit.ModelWriting;
 using EngineeringBim.Revit.Readers;
 using EngineeringBim.Revit.VisualViews;
 
@@ -96,9 +97,8 @@ public sealed class RevitLevelPlanService(UIApplication application)
 
     private void ValidateDocument(Document document)
     {
-        if (document is null || !document.IsValidObject || document.IsFamilyDocument
-            || document.IsLinked || document.IsReadOnly
-            || !document.Equals(application.ActiveUIDocument?.Document))
-            throw new InvalidOperationException("Abra um projeto válido e editável.");
+        RevitModelWriting.EnsureWritable(document);
+        if (!document.Equals(application.ActiveUIDocument?.Document))
+            throw new InvalidOperationException("O documento ativo mudou. Execute o comando novamente.");
     }
 }
