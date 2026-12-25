@@ -2,13 +2,15 @@
 
 [Estado atual](PROJECT-STATUS.md) · [Visão geral](PROJECT-OVERVIEW.md) · [Histórico](CHANGELOG.md)
 
-## Situação atual em 24/12/2026
+## Situação atual em 25/12/2026
 
-- A issue #9 foi encerrada. O [PR #44](https://github.com/Krsoliveira/Engineering-BIM/pull/44) passou a gravar os quantitativos IFC corrigidos com ponto decimal; a mudança ainda não está na distribuição instalada.
+- A issue #9 foi encerrada. O [PR #44](https://github.com/Krsoliveira/Engineering-BIM/pull/44) passou a gravar os quantitativos IFC corrigidos com ponto decimal; a mudança está na distribuição `vis-004-decimal-d35b62b`, instalada como padrão em 25/12/2026. Pendente a leitura em validador IFC rigoroso.
 - O IA Memory tem 112 registros após o [PR #46](https://github.com/Krsoliveira/Engineering-BIM/pull/46). Os números 87 e 65 citados abaixo são das datas de cada seção.
 - As seções marcadas como históricas preservam o estado de cada data.
 
 ## Conferência VIS-004 em 24/12/2026
+
+Nota de 25/12/2026: a distribuição padrão citada nesta seção foi substituída por `vis-004-decimal-d35b62b`. A anterior foi mantida para restauração.
 
 A correção dos quantitativos de cobertura foi integrada à main pelo [PR #41](https://github.com/Krsoliveira/Engineering-BIM/pull/41), commit de código 92b8ad4, instalada como plugin padrão e validada em nova sessão Revit, preservando o RVT original. A versão instalada exportou V01/V02: 19,386593306 m² e 2,326391197 m³ por água, total 4,652782393 m³, coerente com geometria IFC e volume nativo. Somente seis Qto da V01 mudaram; V02, geometria e GUIDs preservados.
 
