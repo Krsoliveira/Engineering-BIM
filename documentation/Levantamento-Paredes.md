@@ -52,4 +52,4 @@ Largura e altura do vão são as declaradas no IFC. O programa confere se o sól
 
 ## Validação
 
-O IFC V01 do RES-001 R01 reproduz os valores do ADR-028: 62,318 m² de alvenaria em seis paredes, 6,982 m² de vãos e as paredes 9538 e 9542 sinalizadas. O comando foi validado em cópia no Revit 2026.5 em 25/12/2026, com os limites descritos no ADR. Falta a comparação com um levantamento manual.
+O IFC V01 do RES-001 R01 reproduz os valores do ADR-028: 62,318 m² de alvenaria em seis paredes, 6,982 m² de vãos e as paredes 9538 e 9542 sinalizadas. O comando foi validado em cópia no Revit 2026.5 em 25/12/2026, com os limites descritos no ADR. A separação por fase foi validada na mesma data, com fases simuladas, e os limites estão no [ADR-029](../governance/decisions/ADR-029.md). Falta a comparação com um levantamento manual.
