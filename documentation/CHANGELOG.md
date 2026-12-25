@@ -1,8 +1,14 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Distribuição com as regras de escrita instalada
+
+A distribuição `escrita-adr027-f66d827`, gerada da main no commit f66d827, foi instalada como padrão no Revit 2026, com backup do manifesto e recibo. Ela substitui a `vis-004-decimal-d35b62b`, mantida para restauração. Em cópia do RES-001, o inventário de níveis carregou as DLLs Host, Application e Revit da pasta nova, com hashes corretos, e a cópia foi fechada sem alterações. Não foi concedida confiança permanente.
+
+A criação de níveis e as vistas não foram repetidas com esse pacote: foram validadas no mesmo dia com o pacote da branch, de código-fonte idêntico. Os 167 testes locais passaram, nenhum ignorado.
+
 ## 25/12/2026 — Regras de escrita nos comandos de níveis e vistas
 
-A criação de níveis e a geração de V01 e V02 passaram a recusar modelo com compartilhamento de trabalho ou com transação aberta, a conferir a reversão após falha e a mostrar os avisos do Revit no resultado. A exportação, os contratos JSON e a prévia de níveis não mudaram. Os 167 testes locais passaram, nenhum ignorado. O plugin instalado só recebe a mudança em nova distribuição.
+A criação de níveis e a geração de V01 e V02 passaram a recusar modelo com compartilhamento de trabalho ou com transação aberta, a conferir a reversão após falha e a mostrar os avisos do Revit no resultado. A exportação, os contratos JSON e a prévia de níveis não mudaram. Os 167 testes locais passaram, nenhum ignorado. A instalação está na entrada acima.
 
 Os dois comandos foram validados em cópias do RES-001 no Revit 2026.5: criação, repetição, conflito, reversão após cota extrema e recusa de modelo compartilhado. As cópias foram fechadas sem salvar, o RVT original foi preservado e o manifesto foi restaurado. A recusa com transação aberta, a falha na própria reversão e a lista de avisos foram demonstradas só pelos testes automatizados.
 
