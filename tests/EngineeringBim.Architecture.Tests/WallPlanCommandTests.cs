@@ -1,3 +1,4 @@
+using System.Text.Json;
 using EngineeringBim.Application.Features.WallPlanning;
 using Xunit;
 
@@ -18,7 +19,7 @@ public sealed class WallPlanCommandTests
     public void WallsAreCreatedOnlyAfterThePlanIsConfirmed()
     {
         var source = Read("src/EngineeringBim.Revit.Host/Commands/ApplyWallPlanCommand.cs");
-        int confirmation = source.IndexOf("if (!Confirm(app, document, configuration, preview)) return Result.Cancelled;", StringComparison.Ordinal);
+        int confirmation = source.IndexOf("if (!Confirm(app, document, summary, preview)) return Result.Cancelled;", StringComparison.Ordinal);
         Assert.InRange(confirmation, 0, source.IndexOf("service.Apply(document, configuration)", StringComparison.Ordinal));
     }
 
@@ -58,10 +59,35 @@ public sealed class WallPlanCommandTests
         Assert.Equal((9, 0d, 0d), (result.Layout!.Walls.Count, result.Layout.WidthDifferenceMillimeters, result.Layout.DepthDifferenceMillimeters));
     }
 
-    private static string Read(string relativePath)
+    [Fact]
+    public void TheExampleSpreadsheetIsEqualToTheExampleJson()
+    {
+        using var file = File.OpenRead(Locate("src/EngineeringBim.Revit.Host/Configuration/medidas-exemplo.xlsx"));
+        var json = WallPlanConfiguration.Parse(Read("src/EngineeringBim.Revit.Host/Configuration/wall-plan.example.json"));
+        Assert.Equal(JsonSerializer.Serialize(json), JsonSerializer.Serialize(WallPlanSpreadsheet.Parse(file)));
+    }
+
+    [Fact]
+    public void TheBlankTemplateOnlyLacksTheMeasures()
+    {
+        using var file = File.OpenRead(Locate("src/EngineeringBim.Revit.Host/Configuration/medidas-modelo.xlsx"));
+        var problems = Assert.Throws<InvalidOperationException>(() => WallPlanSpreadsheet.Parse(file)).Message.Split('\n')[1..];
+        Assert.All(problems, problem => Assert.Matches("falta informar|informe pelo menos|preencha pelo menos|não listados", problem));
+    }
+
+    [Fact]
+    public void TheMeasuresFileIsOpenedOnlyForReading()
+    {
+        var source = Read("src/EngineeringBim.Revit.Host/Dialogs/WallPlanFileDialog.cs");
+        Assert.Contains("FileAccess.Read, FileShare.ReadWrite | FileShare.Delete", source, StringComparison.Ordinal);
+    }
+
+    private static string Read(string relativePath) => File.ReadAllText(Locate(relativePath));
+
+    private static string Locate(string relativePath)
     {
         for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
-            if (File.Exists(Path.Combine(directory.FullName, "EngineeringBim.slnx"))) return File.ReadAllText(Path.Combine(directory.FullName, relativePath));
+            if (File.Exists(Path.Combine(directory.FullName, "EngineeringBim.slnx"))) return Path.Combine(directory.FullName, relativePath);
         throw new DirectoryNotFoundException("EngineeringBim.slnx");
     }
 }

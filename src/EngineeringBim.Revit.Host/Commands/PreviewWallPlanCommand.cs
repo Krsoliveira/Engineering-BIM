@@ -23,11 +23,12 @@ public sealed class PreviewWallPlanCommand : IExternalCommand
                 TaskDialog.Show(Title, "Abra um projeto para comparar as paredes.");
                 return Result.Cancelled;
             }
-            if (WallPlanFileDialog.Select() is not { } configuration) return Result.Cancelled;
+            if (WallPlanFileDialog.Select() is not { } file) return Result.Cancelled;
+            var configuration = file.Configuration;
 
             var preview = WallPlanPreview.Create(configuration, RevitWallPlanReader.Read(document, configuration.Phase));
             new WallPlanPreviewDialog(Title, preview.CanApply ? $"{document.Title}: sem conflitos" : $"{document.Title}: há conflitos a resolver",
-                WallPlanSummary.Format(configuration, preview), preview).ShowOver(commandData.Application.MainWindowHandle);
+                $"{file.Description}\n{WallPlanSummary.Format(configuration, preview)}", preview).ShowOver(commandData.Application.MainWindowHandle);
             return Result.Succeeded;
         }
         catch (Autodesk.Revit.Exceptions.OperationCanceledException)
