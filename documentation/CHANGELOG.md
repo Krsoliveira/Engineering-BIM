@@ -1,5 +1,11 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Aviso de coberturas e pisos fora do IFC pela fase
+
+A exportação passa a informar, antes e depois, as coberturas e os pisos que a fase da vista deixa fora do IFC. O manifesto ganha o campo `elementPhases`; os campos existentes não mudam. O conteúdo do IFC é o mesmo. Regras e limites no [ADR-029](../governance/decisions/ADR-029.md).
+
+Os 266 testes locais passaram, nenhum ignorado. A regra foi conferida com quatro IFC reais do piloto. Falta validar no Revit, e a mudança não está na versão instalada.
+
 ## 25/12/2026 — Distribuição com a fase das paredes instalada
 
 A distribuição `fase-4b76859`, gerada da main no commit 4b76859, foi instalada como padrão no Revit 2026, com backup do manifesto e recibo. Ela substitui a `paredes-538d6a5`, mantida para restauração. Em cópia do RES-001, a exportação gravou a fase nas 14 paredes de cada IFC, e o levantamento da V01 repetiu os 62,318 m², agora em "Construção nova". As DLLs Host, Application, Domain e Revit vieram da pasta nova, com hashes corretos, e a cópia foi fechada sem alterações. Os demais comandos não foram repetidos nessa conferência. Não foi concedida confiança permanente.

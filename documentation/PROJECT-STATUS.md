@@ -13,7 +13,7 @@
 
 - Conferir a gravação de valor inteiro (`6.`) em um leitor IFC rigoroso, com amostra fictícia.
 - Definir as cotas da próxima obra ([#17](https://github.com/Krsoliveira/Engineering-BIM/issues/17)) e as alturas explícitas por pavimento ([#21](https://github.com/Krsoliveira/Engineering-BIM/issues/21)). Alterações no RVT exigem autorização específica.
-- Decidir se o aviso de elementos fora do IFC pela fase deve cobrir também cobertura, piso e outras categorias. Hoje conta só paredes.
+- Validar em cópia no Revit o aviso de coberturas e pisos fora do IFC pela fase ([ADR-029](../governance/decisions/ADR-029.md)). A versão instalada avisa só paredes. Decidir depois se mobiliário e outras categorias entram.
 - Comparar o [levantamento de paredes](Levantamento-Paredes.md) com um levantamento manual. Antes de usar em orçamento, falta também a conferência do caderno vigente do SINAPI. Ver também a [regra de uso do IFC](Visualizacao-3D.md#volume-das-paredes-no-ifc).
 - Decidir a retomada do validador da memória, a validação do agente de documentação e os cenários adicionais do Model Inspector.
 

@@ -93,7 +93,7 @@ Para cada vista, o comando solicita PNG e/ou IFC4 Reference View conforme a conf
 
 O PNG não garante escala métrica. O IFC usa o filtro da vista e uma transação temporária revertida. A câmera e os materiais podem sofrer perdas. O comando não salva nem sincroniza o RVT. A exportação do piloto foi verificada em VIS-004.C. A normalização do PNG foi validada pelo plugin no Revit.
 
-O IFC leva a fase de criação e a de demolição de cada parede. Paredes demolidas, temporárias ou futuras na fase da vista ficam fora do arquivo; a confirmação e o relatório informam quantas são. O aviso conta só paredes: cobertura, piso e outros elementos também podem ficar fora pela fase, sem mensagem. Se alguma fase não conferir com o modelo, a exportação termina com erro. Regras no [ADR-029](../governance/decisions/ADR-029.md).
+O IFC leva a fase de criação e a de demolição de cada parede. Elementos demolidos, temporários ou futuros na fase da vista ficam fora do arquivo; a confirmação e o relatório informam quantas paredes, coberturas e pisos são. Outras categorias, como mobiliário, portas e janelas, também podem ficar fora, sem mensagem. Se a fase de alguma parede não conferir com o modelo, a exportação termina com erro. Regras no [ADR-029](../governance/decisions/ADR-029.md).
 
 ### Conferência no piloto
 
