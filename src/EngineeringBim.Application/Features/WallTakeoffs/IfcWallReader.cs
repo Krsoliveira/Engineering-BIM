@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using EngineeringBim.Application.Ifc;
 using static EngineeringBim.Application.Ifc.IfcStepValue;
 
@@ -59,7 +60,32 @@ public sealed class IfcWallReader
         if (!(thickness > 0 && area > 0 && volume > 0))
             problem ??= "Espessura, área líquida ou volume líquido ausente ou inválido.";
         return new(Text(wall.Fields[0]), Text(wall.Fields[7]), NameOf(_types[wall.Id]), NameOf(_storeys[wall.Id]), thickness, area, volume,
-            _openings[wall.Id].OrderBy(e => e.Id).Select(opening => ReadOpening(opening, thickness)).ToArray(), problem);
+            _openings[wall.Id].OrderBy(e => e.Id).Select(opening => ReadOpening(opening, thickness)).ToArray(), problem)
+        { Phase = ReadPhase(wall) };
+    }
+
+    /// <summary>A phase problem never removes the wall from the measurement: the area does not depend on it.</summary>
+    private WallPhase ReadPhase(IfcEntity wall)
+    {
+        var sets = _definitions[wall.Id].Where(e => e.Type == "IFCPROPERTYSET" && Text(e.Fields[2]) == WallPhase.PropertySetName).ToArray();
+        if (sets.Length == 0) return WallPhase.NotInformed;
+        if (sets.Length > 1) return WallPhase.Pending($"{WallPhase.PropertySetName} duplicado.");
+        var properties = References(sets[0].Fields[4]).Select(Entity).ToLookup(e => Text(e.Fields[0]));
+        foreach (string name in new[] { WallPhase.CreatedPropertyName, WallPhase.DemolishedPropertyName })
+        {
+            if (properties[name].Count() > 1) return WallPhase.Pending($"{name} duplicada.");
+            if (properties[name].Any(e => PhaseName(e) is null)) return WallPhase.Pending($"{name} vazia ou em formato inesperado.");
+        }
+        return properties[WallPhase.CreatedPropertyName].SingleOrDefault() is { } created
+            ? new(PhaseName(created), properties[WallPhase.DemolishedPropertyName].Select(PhaseName).SingleOrDefault(), null)
+            : WallPhase.Pending($"{WallPhase.CreatedPropertyName} ausente.");
+    }
+
+    private static string? PhaseName(IfcEntity property)
+    {
+        if (property.Type != "IFCPROPERTYSINGLEVALUE") return null;
+        var value = Regex.Match(property.Fields[2].Trim(), @"^IFC(?:LABEL|TEXT)\(('.*')\)$", RegexOptions.Singleline);
+        return value.Success && Text(value.Groups[1].Value) is { } name && !string.IsNullOrWhiteSpace(name) ? name : null;
     }
 
     private WallOpening ReadOpening(IfcEntity opening, double? wallThickness)
