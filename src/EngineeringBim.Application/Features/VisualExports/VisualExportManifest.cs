@@ -14,7 +14,7 @@ public sealed record VisualExportView(
     ExportVector ForwardDirection,
     string? Phase = null,
     string? PhaseFilter = null,
-    WallPhaseOmissions? WallsOutOfPhase = null);
+    PhaseOmissions? WallsOutOfPhase = null);
 
 public sealed record VisualExportArtifact(
     string ViewId,

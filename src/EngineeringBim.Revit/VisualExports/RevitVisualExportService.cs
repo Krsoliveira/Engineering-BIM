@@ -141,7 +141,7 @@ public sealed class RevitVisualExportService
         return new VisualExportView(id, view.Name, view.UniqueId, view.Scale, view.DisplayStyle.ToString(), roofHidden,
             Position(orientation.EyePosition), Direction(orientation.UpDirection), Direction(orientation.ForwardDirection),
             phase?.Name, view.Document.GetElement(filter)?.Name,
-            WallPhaseOmissions.Count(CollectWalls(view.Document).Select(wall => Describe(wall, phase))));
+            PhaseOmissions.Count(CollectWalls(view.Document).Select(wall => SituationOf(wall, phase))));
     }
 
     private static ElementId ViewPhaseId(View view) =>
@@ -154,16 +154,18 @@ public sealed class RevitVisualExportService
     {
         string? NameOf(ElementId id) => wall.Document.GetElement(id)?.Name;
         var tag = wall.Id.Value.ToString(CultureInfo.InvariantCulture);
-        if (wall.CreatedPhaseId == ElementId.InvalidElementId) return new(tag, null, null, WallSituation.InPhase);
-        var situation = viewPhase is null ? WallSituation.InPhase : wall.GetPhaseStatus(viewPhase.Id) switch
-        {
-            ElementOnPhaseStatus.Demolished or ElementOnPhaseStatus.Past => WallSituation.Demolished,
-            ElementOnPhaseStatus.Temporary => WallSituation.Temporary,
-            ElementOnPhaseStatus.Future => WallSituation.Future,
-            _ => WallSituation.InPhase
-        };
-        return new(tag, NameOf(wall.CreatedPhaseId), NameOf(wall.DemolishedPhaseId), situation);
+        return wall.CreatedPhaseId == ElementId.InvalidElementId ? new(tag, null, null, PhaseSituation.InPhase)
+            : new(tag, NameOf(wall.CreatedPhaseId), NameOf(wall.DemolishedPhaseId), SituationOf(wall, viewPhase));
     }
+
+    private static PhaseSituation SituationOf(Element element, Phase? viewPhase) =>
+        viewPhase is null || element.CreatedPhaseId == ElementId.InvalidElementId ? PhaseSituation.InPhase : element.GetPhaseStatus(viewPhase.Id) switch
+        {
+            ElementOnPhaseStatus.Demolished or ElementOnPhaseStatus.Past => PhaseSituation.Demolished,
+            ElementOnPhaseStatus.Temporary => PhaseSituation.Temporary,
+            ElementOnPhaseStatus.Future => PhaseSituation.Future,
+            _ => PhaseSituation.InPhase
+        };
 
     private static WallPhaseAudit CheckWallPhases(Document document, View3D view, string id, string path)
     {

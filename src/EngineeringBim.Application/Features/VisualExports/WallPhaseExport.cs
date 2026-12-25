@@ -2,29 +2,11 @@ using EngineeringBim.Application.Features.WallTakeoffs;
 
 namespace EngineeringBim.Application.Features.VisualExports;
 
-/// <summary>Situation of a wall in the phase of the exported view. The exporter leaves out all but the first one.</summary>
-public enum WallSituation { InPhase, Demolished, Temporary, Future }
-
 /// <summary>A wall read from the model. The tag is the element id, as in the IFC.</summary>
-public sealed record ModelWall(string Tag, string? CreatedPhase, string? DemolishedPhase, WallSituation Situation);
-
-/// <summary>Walls that the phase of the view leaves out of the IFC.</summary>
-public sealed record WallPhaseOmissions(int Demolished, int Temporary, int Future)
-{
-    public int Total => Demolished + Temporary + Future;
-
-    public static WallPhaseOmissions Count(IEnumerable<ModelWall> walls)
-    {
-        var counts = walls.CountBy(wall => wall.Situation).ToDictionary();
-        return new(counts.GetValueOrDefault(WallSituation.Demolished), counts.GetValueOrDefault(WallSituation.Temporary),
-            counts.GetValueOrDefault(WallSituation.Future));
-    }
-
-    public string Describe() => $"{Total} ({Demolished} demolida(s), {Temporary} temporária(s), {Future} futura(s))";
-}
+public sealed record ModelWall(string Tag, string? CreatedPhase, string? DemolishedPhase, PhaseSituation Situation);
 
 public sealed record WallPhaseAudit(string ViewId, string? ViewPhase, int WallsInFile, int WallsWithoutPhase,
-    WallPhaseOmissions OmittedByPhase, IReadOnlyList<string> OmittedByPhaseIds, IReadOnlyList<string> OtherMissingIds)
+    PhaseOmissions OmittedByPhase, IReadOnlyList<string> OmittedByPhaseIds, IReadOnlyList<string> OtherMissingIds)
 {
     public string Describe() => $"{ViewId}, fase {ViewPhase ?? "não definida"}: {WallsInFile} parede(s) no IFC. Fora pela fase: {OmittedByPhase.Describe()}."
         + (OtherMissingIds.Count == 0 ? "" : $" Fora por outro motivo, como visibilidade, recorte ou parede cortina: {OtherMissingIds.Count}.")
@@ -63,9 +45,9 @@ public static class WallPhaseExport
 
         var exported = file.Select(wall => wall.Tag!).ToHashSet(StringComparer.Ordinal);
         var missing = model.Where(wall => !exported.Contains(wall.Tag)).ToArray();
-        var byPhase = missing.Where(wall => wall.Situation != WallSituation.InPhase).ToArray();
-        return new(viewId, viewPhase, file.Count, file.Count(wall => wall.Phase.Status != WallPhaseStatus.Informed), WallPhaseOmissions.Count(byPhase),
+        var byPhase = missing.Where(wall => wall.Situation != PhaseSituation.InPhase).ToArray();
+        return new(viewId, viewPhase, file.Count, file.Count(wall => wall.Phase.Status != WallPhaseStatus.Informed), PhaseOmissions.Count(byPhase.Select(wall => wall.Situation)),
             byPhase.Select(wall => wall.Tag).ToArray(),
-            missing.Where(wall => wall.Situation == WallSituation.InPhase).Select(wall => wall.Tag).ToArray());
+            missing.Where(wall => wall.Situation == PhaseSituation.InPhase).Select(wall => wall.Tag).ToArray());
     }
 }
