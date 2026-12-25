@@ -92,6 +92,18 @@ public sealed class WallPlanPreviewTests
     }
 
     [Fact]
+    public void ADemolishedWallFreesItsPlaceButIsNotReused()
+    {
+        var room = WallPlanSamples.Room();
+        var inventory = AfterCreating(room);
+        var demolished = inventory.Walls[0] with { IsDemolished = true };
+        Assert.False(WallPlanPreview.Create(room, EmptyProject with { Walls = [demolished with { Key = null, IsDemolished = false }] }).CanApply);
+        Assert.True(WallPlanPreview.Create(room, EmptyProject with { Walls = [demolished with { Key = null }] }).CanApply);
+        var managed = WallPlanPreview.Create(room, inventory with { Walls = [demolished, .. inventory.Walls.Skip(1)] });
+        Assert.Contains("demolição", managed.Items[0].Explanation, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void ReportsMissingLevelPhaseAndIncompatibleTypes()
     {
         var project = new WallPlanInventory([new("Nível 1", 0)], ["Existente"], [new("grossa", true, 200.2), new("Fina", false, 100)], []);

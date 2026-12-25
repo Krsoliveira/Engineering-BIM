@@ -3,10 +3,10 @@ namespace EngineeringBim.Application.Features.WallPlanning;
 public sealed record ExistingLevel(string Name, double ProjectElevationMillimeters);
 public sealed record ExistingWallType(string Name, bool IsBasic, double ThicknessMillimeters);
 
-/// <summary>Straight wall read from the model, starting at the end with the lowest X, then Y. Curved walls and walls demolished up to the target phase are not listed.</summary>
+/// <summary>Straight wall read from the model, starting at the end with the lowest X, then Y. Curved walls are not listed.</summary>
 public sealed record ExistingWall(long Id, string? Key, string TypeName, string PhaseCreated, double ThicknessMillimeters,
     double BaseElevationMillimeters, double HeightMillimeters, double StartX, double StartY, double EndX, double EndY,
-    IReadOnlyList<LayoutOpening> Openings);
+    IReadOnlyList<LayoutOpening> Openings, bool IsDemolished = false);
 
 public sealed record WallPlanInventory(IReadOnlyList<ExistingLevel> Levels, IReadOnlyList<string> Phases,
     IReadOnlyList<ExistingWallType> WallTypes, IReadOnlyList<ExistingWall> Walls);
@@ -77,7 +77,7 @@ public static class WallPlanPreview
                 ? Item(WallPlanAction.Conflict, managed[0].Id, $"A parede do modelo não confere com o arquivo: {difference}.")
                 : Item(WallPlanAction.Reuse, managed[0].Id, "Parede existente compatível.");
 
-        var occupied = existing.FirstOrDefault(item => SharesPlace(wall, baseElevation, item));
+        var occupied = existing.FirstOrDefault(item => !item.IsDemolished && SharesPlace(wall, baseElevation, item));
         return occupied is null
             ? Item(WallPlanAction.Create, null, "Nova parede proposta.")
             : Item(WallPlanAction.Conflict, occupied.Id, "Já existe outra parede no mesmo lugar.");
@@ -89,6 +89,7 @@ public static class WallPlanPreview
         if (!string.Equals(wall.WallType, existing.TypeName, StringComparison.OrdinalIgnoreCase)) return "tipo";
         if (!IsClose(wall.HeightMillimeters, existing.HeightMillimeters) || !IsClose(baseElevation, existing.BaseElevationMillimeters)) return "altura ou base";
         if (phase != existing.PhaseCreated) return "fase";
+        if (existing.IsDemolished) return "demolição";
         return HasSameOpenings(wall.Openings, existing.Openings) ? null : "vãos";
     }
 
