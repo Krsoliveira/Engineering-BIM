@@ -25,17 +25,19 @@ public sealed class ApplyWallPlanCommand : IExternalCommand
                 TaskDialog.Show(Title, "Abra um projeto para criar as paredes.");
                 return Result.Cancelled;
             }
-            if (WallPlanFileDialog.Select() is not { } configuration) return Result.Cancelled;
+            if (WallPlanFileDialog.Select() is not { } file) return Result.Cancelled;
+            var configuration = file.Configuration;
 
             var service = new RevitWallPlanService(app);
             var preview = service.Preview(document, configuration);
+            var summary = $"{file.Description}\n{WallPlanSummary.Format(configuration, preview)}";
             if (!preview.CanApply)
             {
-                new WallPlanPreviewDialog(Title, "Nada foi criado: há conflitos a resolver", WallPlanSummary.Format(configuration, preview), preview)
+                new WallPlanPreviewDialog(Title, "Nada foi criado: há conflitos a resolver", summary, preview)
                     .ShowOver(app.MainWindowHandle);
                 return Result.Cancelled;
             }
-            if (!Confirm(app, document, configuration, preview)) return Result.Cancelled;
+            if (!Confirm(app, document, summary, preview)) return Result.Cancelled;
             if (!document.IsValidObject || !document.Equals(app.ActiveUIDocument?.Document))
                 throw new InvalidOperationException("O documento ativo mudou. Execute novamente.");
 
@@ -58,7 +60,7 @@ public sealed class ApplyWallPlanCommand : IExternalCommand
         }
     }
 
-    private static bool Confirm(UIApplication app, Document document, WallPlanConfiguration configuration, WallPlanPreviewResult preview) =>
-        new WallPlanPreviewDialog(Title, $"Criar paredes em {document.Title}?", WallPlanSummary.Format(configuration, preview)
-            + "\n\nAs paredes existentes não serão alteradas. O arquivo não será salvo automaticamente.", preview, "Criar paredes").ShowOver(app.MainWindowHandle);
+    private static bool Confirm(UIApplication app, Document document, string summary, WallPlanPreviewResult preview) =>
+        new WallPlanPreviewDialog(Title, $"Criar paredes em {document.Title}?",
+            summary + "\n\nAs paredes existentes não serão alteradas. O arquivo não será salvo automaticamente.", preview, "Criar paredes").ShowOver(app.MainWindowHandle);
 }

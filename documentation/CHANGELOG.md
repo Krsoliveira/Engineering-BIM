@@ -1,10 +1,18 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Medidas das paredes em planilha
+
+Prévia de paredes e Criar paredes passam a aceitar uma planilha `.xlsx`, conforme o [ADR-031](../governance/decisions/ADR-031.md), além do JSON, que não muda. Cada erro de preenchimento informa a aba e a célula. A prévia mostra o nome do arquivo e a hora em que foi salvo. A distribuição passa a levar uma planilha em branco e um exemplo. Nenhuma dependência nova.
+
+Aprovado no Revit 2026.5 com o pacote de teste do commit `cff573c`, em projeto novo e em cópia. Uma casa com paredes de 200 e 120 mm, descrita na planilha, saiu com 9 paredes, 8 vãos, nenhum aviso e os 108,298 m² calculados antes. As mesmas medidas em JSON reutilizaram as 9 paredes. Com a planilha aberta no Excel, valeu a última versão salva. As paredes que já existiam na cópia ficaram iguais.
+
+Não foram testadas planilhas salvas pelo Google Planilhas ou pelo LibreOffice. Ainda não faz parte da versão instalada.
+
 ## 25/12/2026 — Planta na prévia e na confirmação de paredes
 
 Prévia de paredes e Criar paredes passam a mostrar a casa desenhada ao lado do resumo, com linhas, códigos, vãos, medidas totais e as paredes a criar, reutilizadas ou em conflito. O desenho usa a mesma geometria que cria as paredes. As regras do [ADR-030](../governance/decisions/ADR-030.md), o arquivo de medidas e a criação não mudam.
 
-A janela foi conferida fora do Revit. Falta testá-la dentro dele, e ela não faz parte da versão instalada.
+A janela foi aprovada no Revit 2026.5, no mesmo teste da planilha: Não, Enter, Esc e fechar não criaram nada. Não foi testada com zoom de 150% nem com dois monitores. Ainda não faz parte da versão instalada.
 
 ## 25/12/2026 — Distribuição com a criação de paredes por medidas instalada
 

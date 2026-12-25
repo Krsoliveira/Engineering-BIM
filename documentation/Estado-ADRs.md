@@ -33,6 +33,6 @@ Revisão em 24/12/2026, sobre a main `e821dba`. As decisões originais permanece
 | 027 | Implementado no escopo atual | Regras na criação de níveis e na geração de vistas, com testes automatizados e validação em cópia do RES-001. Modelo compartilhado continua recusado |
 | 028 | Parcial | Regras 1, 2, 6, 7 e 8 aplicadas pelo [levantamento de paredes](Levantamento-Paredes.md), com testes automatizados e validação em cópia do RES-001. Faltam vergas, revestimento e comparação manual |
 | 030 | Implementado no escopo atual | Leitura das medidas, cálculo, prévia e comandos Prévia de paredes e Criar paredes, com testes automatizados do núcleo e validação no Revit em 25/12/2026. Fora do escopo: vários pavimentos por arquivo, paredes curvas ou em camadas, portas e janelas de família |
-| 031 | Aceito, não implementado | Medidas em planilha `.xlsx`, conforme o [ADR-031](../governance/decisions/ADR-031.md). Leitura da planilha ainda não implementada |
+| 031 | Implementado no escopo atual | Leitura de `.xlsx`, conversão das abas, planilha em branco e exemplo, conforme o [ADR-031](../governance/decisions/ADR-031.md), com testes automatizados e validação no Revit em 25/12/2026. Sem teste com planilhas salvas por outros programas |
 
 As evidências estão na [solução](../EngineeringBim.slnx), nos [adaptadores](../src/EngineeringBim.Revit), no [Host](../src/EngineeringBim.Revit.Host), nos [testes](../tests) e no [workflow](../.github/workflows/ci.yml). A revisão registra o estado de implementação sem alterar as decisões aprovadas.

@@ -107,7 +107,7 @@ public static class WallLayoutResolver
     private static void CheckLine(WallPlanLine line, WallPlanLine[] sameDirection, Dictionary<string, double> thicknesses, List<string> problems)
     {
         if (line.WallType is null || !thicknesses.ContainsKey(line.WallType))
-            problems.Add($"Linha {line.Id}: tipo de parede não informado em wallTypes.");
+            problems.Add($"Linha {line.Id}: o tipo de parede não está na lista de tipos.");
         if (line.From is null)
         {
             if (line.ClearMillimeters is not null) problems.Add($"Linha {line.Id}: há vão livre, mas falta a linha de referência.");
