@@ -1,5 +1,9 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Distribuição com os pisos instalada
+
+A distribuição `pisos-a2c086b`, gerada da main no commit a2c086b, foi instalada como padrão no Revit 2026, com backup do manifesto e recibo. Ela substitui a `planilha-medidas-d675541`, mantida para restauração. Em cópia de um projeto de teste de 42 m², a prévia listou os três erros de uma planilha na aba Pisos, com a célula, e mostrou o contorno de 41,870 m² de um arquivo correto em JSON. Criar paredes e pisos criou 9 paredes, 10 vãos e 2 pisos sem avisos, a repetição da prévia reutilizou tudo e as paredes antigas ficaram iguais. Vistas V01 / V02 atualizou as duas vistas e Levantar paredes repetiu os 89,842 m² em um IFC já exportado. As DLLs Host, Application, Domain e Revit vieram da pasta nova, com hashes corretos, e a cópia foi fechada sem salvar. Os demais comandos não foram repetidos nessa conferência. Não foi concedida confiança permanente.
+
 ## 25/12/2026 — Pisos a partir das paredes
 
 O botão Criar paredes passa a se chamar Criar paredes e pisos. Com a aba opcional Pisos na planilha, ou o campo `floors` no JSON, ele cria também os pisos pelo contorno externo das paredes, conforme o [ADR-032](../governance/decisions/ADR-032.md). Tipo, espessura e altura são informados no arquivo. A prévia mostra o contorno, a área e o número de espaços fechados. Arquivos sem pisos continuam funcionando como antes. Nenhuma dependência nova.
