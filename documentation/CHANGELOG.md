@@ -1,8 +1,12 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Regras de escrita nos comandos de níveis e vistas
+
+A criação de níveis e a geração de V01 e V02 passaram a recusar modelo com compartilhamento de trabalho ou com transação aberta, a conferir a reversão após falha e a mostrar os avisos do Revit no resultado. A exportação, os contratos JSON e a prévia de níveis não mudaram. Os 167 testes locais passaram, nenhum ignorado. A validação no Revit está pendente, e o plugin instalado só recebe a mudança em nova distribuição.
+
 ## 25/12/2026 — ADRs sobre unidades e escrita no modelo
 
-O ADR-026 define milímetros nos contratos de cotas e metros nos cálculos. O ADR-027 define classes e regras para comandos que gravam no modelo. Os dois foram aceitos. Nenhum código mudou, e os quatro ajustes exigidos pelo ADR-027 continuam pendentes.
+O ADR-026 define milímetros nos contratos de cotas e metros nos cálculos. O ADR-027 define classes e regras para comandos que gravam no modelo. Os dois foram aceitos. Nenhum código mudou nessa entrega; os ajustes exigidos pelo ADR-027 estão na entrada acima.
 
 ## 25/12/2026 — Regra de uso do volume das paredes no IFC
 
