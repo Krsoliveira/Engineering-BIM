@@ -11,7 +11,7 @@ public sealed record WallPlanResult(int CreatedWalls, int CreatedOpenings, int C
 /// <summary>ADR-030: creates the missing walls in one transaction. Existing walls are only read.</summary>
 public sealed class RevitWallPlanService(UIApplication application)
 {
-    private sealed record Target(Level Level, Phase Phase, WallType? TypeToDuplicate);
+    private sealed record Target(Level Level, Phase Phase, WallType? TypeToDuplicate, string ProjectCode);
 
     public WallPlanPreviewResult Preview(Document document, WallPlanConfiguration configuration)
     {
@@ -66,7 +66,7 @@ public sealed class RevitWallPlanService(UIApplication application)
         var basicType = BasicTypes(document).OrderBy(type => type.Id.Value).FirstOrDefault();
         if (plan.TypesToCreate.Count > 0 && basicType is null)
             throw new InvalidOperationException("O projeto não possui um tipo de parede básica para servir de base.");
-        return new(level, phase, basicType);
+        return new(level, phase, basicType, configuration.ProjectCode!);
     }
 
     private static IEnumerable<WallType> BasicTypes(Document document) =>
@@ -104,7 +104,7 @@ public sealed class RevitWallPlanService(UIApplication application)
         using var axis = Line.CreateBound(ToPoint(definition.StartX, definition.StartY, 0) + elevation, ToPoint(definition.EndX, definition.EndY, 0) + elevation);
         var wall = Wall.Create(document, axis, type.Id, target.Level.Id, RevitWallPlanReader.ToInternal(definition.HeightMillimeters), 0, false, false);
         wall.get_Parameter(BuiltInParameter.WALL_KEY_REF_PARAM)?.Set((int)WallLocationLine.WallCenterline);
-        wall.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)?.Set(definition.Mark);
+        wall.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)?.Set(WallPlanPreview.VisibleMarkOf(target.ProjectCode, definition.Mark));
         if (!wall.IsPhaseCreatedValid(target.Phase.Id))
             throw new InvalidOperationException($"A parede {definition.Mark} não aceita a fase {target.Phase.Name}.");
         wall.CreatedPhaseId = target.Phase.Id;

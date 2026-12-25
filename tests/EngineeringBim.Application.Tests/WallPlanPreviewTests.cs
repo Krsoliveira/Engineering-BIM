@@ -30,6 +30,13 @@ public sealed class WallPlanPreviewTests
     }
 
     [Fact]
+    public void TheVisibleMarkSeparatesHousesWithTheSameWallCodes()
+    {
+        Assert.Equal("CASA-42-C1", WallPlanPreview.VisibleMarkOf("CASA-42", "C1"));
+        Assert.NotEqual(WallPlanPreview.VisibleMarkOf("CASA-43", "C1"), WallPlanPreview.VisibleMarkOf("CASA-42", "C1"));
+    }
+
+    [Fact]
     public void RepeatingReusesEveryWall()
     {
         var configuration = RoomWithWindow();

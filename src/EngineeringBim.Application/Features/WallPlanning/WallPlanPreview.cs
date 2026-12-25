@@ -48,6 +48,9 @@ public static class WallPlanPreview
 
     public static string KeyOf(WallPlanConfiguration configuration, string mark) => KeyPrefix(configuration) + mark;
 
+    /// <summary>Text for the Mark parameter, only for people to read. The wall is recognised by its key.</summary>
+    public static string VisibleMarkOf(string projectCode, string mark) => $"{projectCode}-{mark}";
+
     private static string KeyPrefix(WallPlanConfiguration configuration) =>
         $"{configuration.ProjectCode}{KeySeparator}{configuration.BaseLevel}{KeySeparator}";
 
