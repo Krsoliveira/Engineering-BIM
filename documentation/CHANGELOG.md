@@ -1,12 +1,16 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Distribuição com o enquadramento das imagens instalada
+
+A distribuição `enquadramento-74a452e`, gerada da main no commit 74a452e, foi instalada como padrão no Revit 2026, com backup do manifesto e recibo. Ela substitui a `aviso-a5eeb4b`, mantida para restauração. Em cópia do RES-001, Vistas V01 / V02 atualizou as duas vistas e a repetição não alterou nada. A exportação saiu com os níveis ocultos e com PNGs idênticos aos da validação anterior, e o levantamento da V01 repetiu os 62,318 m². As DLLs Host, Application, Domain e Revit vieram da pasta nova, com hashes corretos, e a cópia foi fechada sem salvar. Os demais comandos não foram repetidos nessa conferência. Não foi concedida confiança permanente.
+
 ## 25/12/2026 — Enquadramento das imagens V01 e V02
 
 As vistas V01 e V02 passam a ocultar os níveis. As linhas de nível, maiores que a casa, definiam o tamanho da imagem: em um projeto de teste de 42 m², a casa ocupava 20% x 23% da V02. Vistas gerenciadas já existentes são atualizadas na próxima execução de Vistas V01 / V02; vistas manuais não mudam. O manifesto ganha o campo `levelsHidden`; os campos existentes não mudam.
 
 O verificador passa a tratar conteúdo pequeno demais e a usar a cor de fundo definida no Revit, em vez de supor que os cantos da imagem são fundo.
 
-Os 277 testes locais passaram, nenhum ignorado. Em cópias do projeto de teste e do RES-001 no Revit 2026.5, pelos botões do plugin, a primeira execução de Vistas V01 / V02 atualizou as duas vistas e a segunda não alterou nada. As imagens saíram centradas, com o fundo correto e sem linhas de nível. O conteúdo dos IFCs não mudou e os levantamentos repetiram 96,121 m² e 62,318 m². As cópias foram fechadas sem salvar. Não foram testados a criação das vistas do zero com esta versão, vistas com fundo próprio, eixos, planos de referência e CAD distante. A versão instalada não mudou.
+Os 277 testes locais passaram, nenhum ignorado. Em cópias do projeto de teste e do RES-001 no Revit 2026.5, pelos botões do plugin, a primeira execução de Vistas V01 / V02 atualizou as duas vistas e a segunda não alterou nada. As imagens saíram centradas, com o fundo correto e sem linhas de nível. O conteúdo dos IFCs não mudou e os levantamentos repetiram 96,121 m² e 62,318 m². As cópias foram fechadas sem salvar. Não foram testados a criação das vistas do zero com esta versão, vistas com fundo próprio, eixos, planos de referência e CAD distante. A instalação está na entrega acima.
 
 ## 25/12/2026 — Distribuição com o aviso de coberturas e pisos instalada
 
