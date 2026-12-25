@@ -7,7 +7,7 @@ namespace EngineeringBim.Application.Tests;
 public sealed class WallTakeoffTests
 {
     // Fictitious 5 x 3 m wall, 0.15 m thick, with a 2 x 1.5 m window: net area 12 m². Gross values are wrong on purpose.
-    private const string Sample = """
+    internal const string Sample = """
         DATA;
         #1=IFCPROJECT('p',$,'Projeto',$,$,$,$,$,#2);
         #2=IFCUNITASSIGNMENT((#3,#4,#5));
