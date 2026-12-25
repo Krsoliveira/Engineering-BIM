@@ -1,6 +1,6 @@
 # Estado de implementação dos ADRs
 
-Revisão em 24/12/2026, sobre a main `e821dba`. As decisões originais permanecem nos [ADRs 001 a 015](../governance/decisions/ADR-001-015.md) e [016 a 025](../governance/decisions/ADR-016-025.md). As decisões 026 e 027, aceitas em 25/12/2026, estão em [arquivo próprio](../governance/decisions/ADR-026-027.md). Os estados abaixo descrevem a implementação observada nessa revisão.
+Revisão em 24/12/2026, sobre a main `e821dba`. As decisões originais permanecem nos [ADRs 001 a 015](../governance/decisions/ADR-001-015.md) e [016 a 025](../governance/decisions/ADR-016-025.md). As decisões 026 e 027, aceitas em 25/12/2026, estão em [arquivo próprio](../governance/decisions/ADR-026-027.md). A decisão 028, da mesma data, está em [ADR-028](../governance/decisions/ADR-028.md). Os estados abaixo descrevem a implementação observada nessa revisão.
 
 | ADR | Estado | Evidência ou limite |
 |---|---|---|
@@ -31,5 +31,6 @@ Revisão em 24/12/2026, sobre a main `e821dba`. As decisões originais permanece
 | 025 | Implementado | Testes portáteis e SBOM no CI. Build Autodesk permanece local |
 | 026 | Implementado no escopo atual | Contratos de cotas em milímetros. A conversão para cálculo será feita e testada com o primeiro cálculo que usar cotas |
 | 027 | Implementado no escopo atual | Regras na criação de níveis e na geração de vistas, com testes automatizados e validação em cópia do RES-001. Modelo compartilhado continua recusado |
+| 028 | Planejado | Critério de medição das paredes aceito. Nenhum código o aplica ainda |
 
 As evidências estão na [solução](../EngineeringBim.slnx), nos [adaptadores](../src/EngineeringBim.Revit), no [Host](../src/EngineeringBim.Revit.Host), nos [testes](../tests) e no [workflow](../.github/workflows/ci.yml). A revisão registra o estado de implementação sem alterar as decisões aprovadas.

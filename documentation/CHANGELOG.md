@@ -1,5 +1,9 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Critério de medição das paredes
+
+O ADR-028 define a área líquida, com desconto de todos os vãos, como critério padrão de medição da alvenaria. No piloto, as seis paredes de 150 mm somam 62,318 m². Nenhum código mudou, e os quantitativos continuam sem liberação para orçamento. O caderno vigente do SINAPI ainda precisa ser conferido.
+
 ## 25/12/2026 — Distribuição com as regras de escrita instalada
 
 A distribuição `escrita-adr027-f66d827`, gerada da main no commit f66d827, foi instalada como padrão no Revit 2026, com backup do manifesto e recibo. Ela substitui a `vis-004-decimal-d35b62b`, mantida para restauração. Em cópia do RES-001, o inventário de níveis carregou as DLLs Host, Application e Revit da pasta nova, com hashes corretos, e a cópia foi fechada sem alterações. Não foi concedida confiança permanente.

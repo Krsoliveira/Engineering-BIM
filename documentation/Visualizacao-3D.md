@@ -136,6 +136,7 @@ No piloto RES-001, `GrossVolume` e `GrossSideArea` das paredes já descontam os 
 - Para volume líquido, usar `NetVolume`, depois de compará-lo com a geometria do arquivo.
 - Não usar `GrossVolume` nem `GrossSideArea` como parede sem desconto de vãos.
 - Não subtrair os vãos do bruto, porque os vãos até o piso seriam descontados duas vezes.
-- Se o critério de medição pedir a parede cheia, somar os vãos ao líquido.
+- O critério padrão é a área líquida, com desconto de todos os vãos, conforme o [ADR-028](../governance/decisions/ADR-028.md).
+- Se o contrato pedir a parede cheia, somar os vãos ao líquido.
 
 A amostra tem cinco paredes com vão, em um único projeto. Repetir a conferência em cada obra. Medidas e limites em [EBIM-OBS-0014](../memory/observations/EBIM-OBS-0014.md).
