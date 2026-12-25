@@ -1,10 +1,14 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Distribuição com o levantamento de paredes instalada
+
+A distribuição `paredes-538d6a5`, gerada da main no commit 538d6a5, foi instalada como padrão no Revit 2026, com backup do manifesto e recibo. Ela substitui a `escrita-adr027-f66d827`, mantida para restauração. Em cópia do RES-001, o levantamento de paredes repetiu os 62,318 m² e o inventário de níveis funcionou. As DLLs Host, Application, Domain e Revit vieram da pasta nova, com hashes corretos, e a cópia foi fechada sem alterações. Os demais comandos não foram repetidos nessa conferência. Não foi concedida confiança permanente.
+
 ## 25/12/2026 — Levantamento de paredes pelo IFC
 
 O comando [Levantar paredes](Levantamento-Paredes.md) aplica o ADR-028 a um IFC exportado e grava a memória de cálculo em JSON e CSV. No piloto, reproduz os 62,318 m² de alvenaria e sinaliza as paredes 9538 e 9542. O leitor de IFC da correção da cobertura foi separado para uso comum, e o IFC corrigido continua idêntico byte a byte.
 
-Os 230 testes locais passaram, nenhum ignorado. O comando ainda não está instalado. O IFC não informa a fase, e os resultados saem como não liberados para orçamento.
+Os 230 testes locais passaram, nenhum ignorado. O IFC não informa a fase, e os resultados saem como não liberados para orçamento.
 
 O comando foi validado em cópia do RES-001 no Revit 2026.5: medição, repetição, cancelamento, tipo sem classificação, entradas inválidas e IFC exportado na mesma sessão. A cópia foi fechada sem alterações, o RVT original foi preservado e o manifesto foi restaurado. Os limites estão no [ADR-028](../governance/decisions/ADR-028.md).
 
