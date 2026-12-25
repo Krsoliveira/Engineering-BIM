@@ -1,12 +1,16 @@
 # Engineering-BIM | Histórico de entregas
 
+## 25/12/2026 — Distribuição com a criação de paredes por medidas instalada
+
+A distribuição `paredes-medidas-7e94eb7`, gerada da main no commit 7e94eb7, foi instalada como padrão no Revit 2026, com backup do manifesto e recibo. Ela substitui a `enquadramento-74a452e`, mantida para restauração. Em cópia de um projeto de teste de 42 m², Criar paredes criou 9 paredes e 10 vãos sem avisos, a repetição reutilizou as 9 e as paredes antigas ficaram iguais. A prévia explicou os conflitos de um arquivo com erros, Vistas V01 / V02 atualizou as duas vistas e Levantar paredes repetiu os 89,842 m² em um IFC já exportado. As DLLs Host, Application, Domain e Revit vieram da pasta nova, com hashes corretos, e a cópia foi fechada sem salvar. Os demais comandos não foram repetidos nessa conferência. Não foi concedida confiança permanente.
+
 ## 25/12/2026 — Teste no Revit e ajustes de Prévia de paredes e Criar paredes
 
 Os dois comandos foram aprovados no Revit 2026.5, com o pacote de teste do commit `a77ecae`. A casa de 42 m² saiu com 9 paredes, 10 vãos e 89,842 m² de alvenaria medidos no IFC. Repetir não duplicou, um só Desfazer removeu tudo, uma falha provocada não deixou nada no modelo e as paredes existentes das cópias ficaram iguais.
 
 O teste gerou três ajustes: a prévia recusa espessura menor que a aceita pelo Revit, o parâmetro Marca recebe obra e código, como `CASA-42-C1`, e a prévia informa que nada é criado enquanto houver conflitos. Os três foram conferidos no Revit em seguida, com o pacote de teste do commit `707eb3b`: 0,5 mm é recusado, 0,8 mm é criado e duas casas com os mesmos códigos não repetem a Marca.
 
-Os comandos ainda não fazem parte da versão instalada.
+Nesta entrega, os comandos ainda não faziam parte da versão instalada.
 
 ## 25/12/2026 — Comandos Prévia de paredes e Criar paredes
 
