@@ -5,7 +5,7 @@
 ## Situação atual em 25/12/2026
 
 - A issue #9 foi encerrada. O [PR #44](https://github.com/Krsoliveira/Engineering-BIM/pull/44) passou a gravar os quantitativos IFC corrigidos com ponto decimal; a mudança está na distribuição `vis-004-decimal-d35b62b`, instalada como padrão em 25/12/2026. Pendente a leitura em validador IFC rigoroso.
-- O IA Memory tem 112 registros após o [PR #46](https://github.com/Krsoliveira/Engineering-BIM/pull/46). Os números 87 e 65 citados abaixo são das datas de cada seção.
+- O IA Memory tem 113 registros, com [EBIM-OBS-0014](../memory/observations/EBIM-OBS-0014.md) sobre o volume bruto das paredes no IFC. Os números 87 e 65 citados abaixo são das datas de cada seção.
 - As seções marcadas como históricas preservam o estado de cada data.
 
 ## Conferência VIS-004 em 24/12/2026
