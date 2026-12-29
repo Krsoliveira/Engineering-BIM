@@ -44,12 +44,14 @@ public static class ProjectProfileValidator
                 .Select(story => story.ProjectElevation!.Value).Order().ToArray();
             if (elevations.Zip(elevations.Skip(1), (a, b) => b - a).Any(distance => distance <= 1))
                 errors.Add("Há cotas de pavimento repetidas ou separadas por até 1 mm.");
+            ProfileHeightValidator.Validate(profile.Stories, errors, warnings);
         }
 
         if (profile.Status == "CONFIRMED" && (warnings.Count > 0
             || profile.VerticalReference?.Status != "CONFIRMED"
-            || profile.Stories?.Any(story => story?.Status != "CONFIRMED") != false))
-            errors.Add("Um perfil confirmado exige identificação, revisão e referências confirmadas.");
+            || profile.Stories?.Any(story => story?.Status != "CONFIRMED"
+                || story.Heights?.Any(height => height?.Status is not ("CONFIRMED" or "NOT_APPLICABLE")) == true) != false))
+            errors.Add("Um perfil confirmado exige identificação, revisão, referências e alturas confirmadas.");
         return new ProfileValidation(errors, warnings);
     }
 }

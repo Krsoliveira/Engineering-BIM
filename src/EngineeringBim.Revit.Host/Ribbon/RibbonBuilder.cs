@@ -27,7 +27,7 @@ internal static class RibbonBuilder
         AddButton<ApplyLevelPlanCommand>(diagnostic, "ApplyLevelPlan", "Criar níveis\ne plantas",
             "Crie níveis e plantas a partir de uma proposta revisada.");
         AddButton<InspectProjectProfileCommand>(diagnostic, "InspectProjectProfile", "Perfil\ndo projeto",
-            "Consulte e valide um perfil JSON do projeto.");
+            "Consulte e valide um perfil JSON do projeto e compare com o modelo, sem alterá-lo.");
         AddButton<InspectMunicipalProfileCommand>(diagnostic, "InspectMunicipalProfile", "Regras\nmunicipais",
             "Consulte fontes e dados de regras municipais do projeto.");
 
