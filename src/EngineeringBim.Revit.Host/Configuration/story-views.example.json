@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "projectCode": "CASA-EXEMPLO",
+  "revision": "R00",
+  "scale": 50,
+  "area": {
+    "originXMillimeters": 0,
+    "originYMillimeters": 0,
+    "widthMillimeters": 5990,
+    "depthMillimeters": 6990,
+    "marginMillimeters": 1500
+  },
+  "heights": { "bottomProjectElevationMillimeters": -500, "topProjectElevationMillimeters": 7500 },
+  "stories": [
+    {
+      "code": "TER",
+      "level": "Térreo",
+      "projectElevationMillimeters": 0,
+      "floorPlanName": "Planta - Térreo",
+      "cutHeightMillimeters": 1200,
+      "view3DName": "3D - Térreo",
+      "belowLevelMillimeters": 200,
+      "clipHeightMillimeters": 2600
+    },
+    {
+      "code": "SUP",
+      "level": "Superior",
+      "projectElevationMillimeters": 3000,
+      "floorPlanName": "Planta - Superior",
+      "cutHeightMillimeters": 1200,
+      "view3DName": "3D - Superior",
+      "belowLevelMillimeters": 200,
+      "clipHeightMillimeters": 2600
+    }
+  ],
+  "sections": [
+    { "code": "AA", "name": "Corte AA", "lookTo": "+Y", "positionMillimeters": 3000 },
+    { "code": "BB", "name": "Corte BB", "lookTo": "-X", "positionMillimeters": 1000 }
+  ],
+  "elevations": [
+    { "code": "FRENTE", "name": "Elevação - Frente", "lookTo": "+Y" },
+    { "code": "FUNDOS", "name": "Elevação - Fundos", "lookTo": "-Y" },
+    { "code": "ESQUERDA", "name": "Elevação - Esquerda", "lookTo": "+X" },
+    { "code": "DIREITA", "name": "Elevação - Direita", "lookTo": "-X" }
+  ]
+}

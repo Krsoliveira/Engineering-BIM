@@ -8,6 +8,7 @@
     <None Update="Configuration/municipal-profile.example.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" TargetPath="municipal-profile.example.json" />
     <None Update="Configuration/wall-classification.example.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" TargetPath="wall-classification.example.json" />
     <None Update="Configuration/wall-plan.example.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" TargetPath="wall-plan.example.json" />
+    <None Update="Configuration/story-views.example.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" TargetPath="story-views.example.json" />
     <None Update="Configuration/medidas-modelo.xlsx" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" TargetPath="medidas-modelo.xlsx" />
     <None Update="Configuration/medidas-exemplo.xlsx" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" TargetPath="medidas-exemplo.xlsx" />
     <None Update="Configuration/visualization-views.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" TargetPath="visualization-views.json" />

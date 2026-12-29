@@ -64,7 +64,7 @@ public static class VisualViewPlanner
         return plan;
     }
 
-    private static string AlternativeName(string preferred, int number) => number == 1
+    internal static string AlternativeName(string preferred, int number) => number == 1
         ? $"{preferred} (Engineering BIM)"
         : $"{preferred} (Engineering BIM {number.ToString(CultureInfo.InvariantCulture)})";
 

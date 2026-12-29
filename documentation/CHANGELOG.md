@@ -1,5 +1,11 @@
 # Engineering-BIM | Histórico de entregas
 
+## 29/12/2026 — Vistas por pavimento
+
+O painel Visualização ganha o botão Vistas por pavimento. A partir de um arquivo JSON, ele cria plantas, vistas 3D recortadas por pavimento, cortes e elevações, com recorte, escala e alturas informados. As vistas que já existem não são alteradas, e repetir o comando cria só o que falta. As regras estão no [ADR-036](../governance/decisions/ADR-036.md), com status Proposta, e o uso no [guia](Vistas-por-Pavimento.md). Nenhuma dependência nova.
+
+Coberto por testes automatizados fora do Revit. O adaptador e o comando ainda não foram compilados com as DLLs do Revit nem executados nele. A entrega não faz parte da versão instalada.
+
 ## 25/12/2026 — Distribuição com os ícones instalada
 
 A distribuição `icones-1115a70`, gerada da main no commit 1115a70, foi instalada como padrão no Revit 2026, com backup do manifesto e recibo. Ela substitui a `pisos-a2c086b`, mantida para restauração. Em cópia de um projeto de teste de 42 m², os onze ícones apareceram no tema escuro, o Model Inspector e o Inventário de níveis abriram e a prévia mostrou 9 paredes, 10 vãos, 2 pisos e o contorno de 41,870 m² sem alterar o modelo. As DLLs Host, Application e Revit vieram da pasta nova, com hashes corretos; a Domain não foi carregada pelos comandos executados. A cópia foi fechada sem salvar. Os demais comandos não foram repetidos nessa conferência. Não foi concedida confiança permanente.
