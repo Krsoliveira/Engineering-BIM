@@ -1,6 +1,6 @@
 # Paredes, pisos, portas e janelas a partir de medidas
 
-Os comandos de Engineering BIM > Modelagem desenham paredes, vãos, pisos, portas e janelas a partir de um arquivo de medidas, pelas regras do [ADR-030](../governance/decisions/ADR-030.md), nos pisos do [ADR-032](../governance/decisions/ADR-032.md) e, nas portas e janelas, do [ADR-035](../governance/decisions/ADR-035.md), ainda proposto. O arquivo pode ser uma planilha do Excel ([ADR-031](../governance/decisions/ADR-031.md)) ou JSON.
+Os comandos de Engineering BIM > Modelagem desenham paredes, vãos, pisos, portas e janelas a partir de um arquivo de medidas, pelas regras do [ADR-030](../governance/decisions/ADR-030.md), nos pisos do [ADR-032](../governance/decisions/ADR-032.md) e, nas portas e janelas, do [ADR-035](../governance/decisions/ADR-035.md). O arquivo pode ser uma planilha do Excel ([ADR-031](../governance/decisions/ADR-031.md)) ou JSON.
 
 Os comandos foram testados no Revit 2026.5 em 25/12/2026, em projeto novo e em cópias, antes da inclusão das portas e janelas de família, que ainda não foram testadas no Revit. As quantidades não estão liberadas para orçamento e nenhuma verificação estrutural é feita.
 

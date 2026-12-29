@@ -2,7 +2,7 @@
 
 ## 29/12/2026 — Portas e janelas de família nos vãos (em revisão)
 
-Com a aba opcional Esquadrias na planilha, ou o campo `inserts` no JSON, Criar paredes e pisos insere a porta ou janela de família informada para cada vão, conforme o [ADR-035](../governance/decisions/ADR-035.md), ainda proposto. A família precisa estar no projeto e ter as medidas do vão. Vão vazio já criado é conflito, e o plugin não o apaga. O sentido de abertura fica para conferência. Arquivos sem esquadrias continuam funcionando como antes. Nenhuma dependência nova.
+Com a aba opcional Esquadrias na planilha, ou o campo `inserts` no JSON, Criar paredes e pisos insere a porta ou janela de família informada para cada vão, conforme o [ADR-035](../governance/decisions/ADR-035.md). A família precisa estar no projeto e ter as medidas do vão. Vão vazio já criado é conflito, e o plugin não o apaga. O sentido de abertura fica para conferência. Arquivos sem esquadrias continuam funcionando como antes. Nenhuma dependência nova.
 
 Conferido por testes automatizados do núcleo. O adaptador ainda não foi compilado com as bibliotecas do Revit nem testado no programa.
 
