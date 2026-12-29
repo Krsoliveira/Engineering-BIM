@@ -9,6 +9,7 @@ internal sealed class ManagedElementStorage
 {
     internal static readonly ManagedElementStorage Walls = new("ac5356c8-5d3d-45e4-bfe3-9be43fb589ee", "EngineeringBimManagedWall", "WallKey", "das paredes");
     internal static readonly ManagedElementStorage Floors = new("83b9187b-a7ce-4c19-9dae-906e30522416", "EngineeringBimManagedFloor", "FloorKey", "dos pisos");
+    internal static readonly ManagedElementStorage Inserts = new("d83e5d4d-44bd-485a-bd4e-58ccabc3b85e", "EngineeringBimManagedInsert", "InsertKey", "das portas e janelas");
     private const string OwnerField = "OwnerUniqueId";
 
     private readonly Guid _schemaId;

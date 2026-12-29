@@ -1,12 +1,13 @@
 using EngineeringBim.Application.Features.FloorPlanning;
+using EngineeringBim.Application.Features.InsertPlanning;
 using EngineeringBim.Application.Features.Spreadsheets;
 
 namespace EngineeringBim.Application.Features.WallPlanning;
 
-/// <summary>ADR-031, version 1: turns the sheets of the template into the same configuration of the JSON file. ADR-032: the sheet of floors is optional.</summary>
+/// <summary>ADR-031, version 1: turns the sheets of the template into the same configuration of the JSON file. ADR-032 and ADR-035: the sheets of floors and of doors and windows are optional.</summary>
 public static class WallPlanSpreadsheet
 {
-    private const string Work = "Obra", Types = "Tipos", Lines = "Linhas", Walls = "Paredes", Openings = "Vãos", Floors = "Pisos";
+    private const string Work = "Obra", Types = "Tipos", Lines = "Linhas", Walls = "Paredes", Openings = "Vãos", Floors = "Pisos", Inserts = "Esquadrias";
     private const string Vertical = "Vertical", Horizontal = "Horizontal";
     private const string Version = "Versão do modelo", ProjectCode = "Código da obra", BaseLevel = "Nível de base", Phase = "Fase",
         Height = "Altura das paredes (mm)", OriginX = "Origem X (mm)", OriginY = "Origem Y (mm)",
@@ -19,7 +20,8 @@ public static class WallPlanSpreadsheet
         [Lines] = ["Direção", "Linha", "Tipo de parede", "A partir da linha", "Vão livre (mm)"],
         [Walls] = ["Parede", "Fica na linha", "Começa na linha", "Termina na linha"],
         [Openings] = ["Vão", "Parede", "A partir da linha", "Distância livre (mm)", "Largura (mm)", "Altura (mm)", "Peitoril (mm)"],
-        [Floors] = ["Piso", "Tipo de piso", "Espessura (mm)", "Contorno", "Topo em relação ao nível (mm)"]
+        [Floors] = ["Piso", "Tipo de piso", "Espessura (mm)", "Contorno", "Topo em relação ao nível (mm)"],
+        [Inserts] = ["Vão", "Família", "Tipo"]
     };
 
     public static WallPlanConfiguration Parse(Stream file)
@@ -58,14 +60,15 @@ public static class WallPlanSpreadsheet
 
         return new(WallPlanConfiguration.SupportedVersion, work[ProjectCode].Text(true), origin, work[BaseLevel].Text(true), work[Phase].Text(true),
             work[Height].Number(true), types, LinesOf(Vertical), LinesOf(Horizontal), walls, openings,
-            new(work[TotalWidth].Number(false), work[TotalDepth].Number(false)), ReadFloors(sheets.GetValueOrDefault(Floors), problems));
+            new(work[TotalWidth].Number(false), work[TotalDepth].Number(false)), ReadOptional(sheets.GetValueOrDefault(Floors), ReadFloor, problems),
+            ReadOptional(sheets.GetValueOrDefault(Inserts), row => new InsertPlanItem(row[0].Text(true), row[1].Text(true), row[2].Text(true)), problems));
     }
 
     // Without rows the result is the same of a file without the sheet.
-    private static FloorPlanItem[]? ReadFloors(SpreadsheetSheet? sheet, List<string> problems)
+    private static T[]? ReadOptional<T>(SpreadsheetSheet? sheet, Func<CellReader[], T> read, List<string> problems) where T : class
     {
         var rows = sheet is null ? [] : ReadRows(sheet, problems);
-        return rows.Length == 0 ? null : [.. rows.Select(ReadFloor)];
+        return rows.Length == 0 ? null : [.. rows.Select(read)];
     }
 
     private static FloorPlanItem ReadFloor(CellReader[] row)
@@ -86,7 +89,7 @@ public static class WallPlanSpreadsheet
 
     private static void CheckTitles(string name, SpreadsheetSheet? sheet, List<string> problems)
     {
-        if (name == Floors && (sheet is null || sheet.Cells.Count == 0)) return;
+        if (name is Floors or Inserts && (sheet is null || sheet.Cells.Count == 0)) return;
         if (sheet is null)
         {
             problems.Add($"A aba {name} não foi encontrada.");

@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using EngineeringBim.Application.Features.FloorPlanning;
+using EngineeringBim.Application.Features.InsertPlanning;
 using EngineeringBim.Application.Features.VisualExports;
 
 namespace EngineeringBim.Application.Features.WallPlanning;
@@ -13,11 +14,12 @@ public sealed record WallPlanOpening(string? Mark, string? Wall, string? FromLin
     double? WidthMillimeters, double? HeightMillimeters, double? SillMillimeters);
 public sealed record WallPlanChecks(double? TotalWidthMillimeters = null, double? TotalDepthMillimeters = null);
 
-/// <summary>ADR-030: walls described by named lines and the clear distance between their faces. ADR-032: floors under them.</summary>
+/// <summary>ADR-030: walls described by named lines and the clear distance between their faces. ADR-032: floors under them. ADR-035: doors and windows in the openings.</summary>
 public sealed record WallPlanConfiguration(int SchemaVersion, string? ProjectCode, WallPlanOrigin? Origin,
     string? BaseLevel, string? Phase, double? WallHeightMillimeters, WallPlanType[]? WallTypes,
     WallPlanLine[]? VerticalLines, WallPlanLine[]? HorizontalLines, WallPlanWall[]? Walls,
-    WallPlanOpening[]? Openings = null, WallPlanChecks? Checks = null, FloorPlanItem[]? Floors = null)
+    WallPlanOpening[]? Openings = null, WallPlanChecks? Checks = null, FloorPlanItem[]? Floors = null,
+    InsertPlanItem[]? Inserts = null)
 {
     public const int SupportedVersion = 1;
 
@@ -47,6 +49,8 @@ public sealed record WallPlanConfiguration(int SchemaVersion, string? ProjectCod
             throw new InvalidOperationException("A lista openings contém um item vazio.");
         if (Floors?.Any(floor => floor is null) == true)
             throw new InvalidOperationException("A lista floors contém um item vazio.");
+        if (Inserts?.Any(insert => insert is null) == true)
+            throw new InvalidOperationException("A lista inserts contém um item vazio.");
     }
 
     private static void RequireItems<T>(T[]? items, string field) where T : class

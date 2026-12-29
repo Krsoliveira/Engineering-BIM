@@ -1,6 +1,7 @@
 using Autodesk.Revit.DB;
 using EngineeringBim.Application.Features.WallPlanning;
 using EngineeringBim.Revit.FloorPlanning;
+using EngineeringBim.Revit.InsertPlanning;
 using EngineeringBim.Revit.ModelWriting;
 
 namespace EngineeringBim.Revit.WallPlanning;
@@ -26,7 +27,7 @@ public static class RevitWallPlanReader
             .Select(wall => ReadWall(document, wall, levels[wall.LevelId], openings[wall.Id], ManagedElementStorage.Walls.ReadKey(wall, schema), phase)).ToArray();
         return new([.. levels.Values.Select(level => new ExistingLevel(level.Name, ToMillimeters(level.ProjectElevation)))],
             [.. phases.Select(item => item.Name)], types, walls, ToMillimeters(CompoundStructure.GetMinimumLayerThickness()),
-            RevitFloorPlanReader.Read(document, phase));
+            RevitFloorPlanReader.Read(document, phase), RevitInsertPlanReader.Read(document, phase, walls));
     }
 
     private static ExistingWall ReadWall(Document document, Wall wall, Level level, IEnumerable<Opening> openings, string? key, Phase? phase)

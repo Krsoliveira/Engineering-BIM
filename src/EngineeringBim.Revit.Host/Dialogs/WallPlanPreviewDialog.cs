@@ -37,7 +37,8 @@ internal sealed class WallPlanPreviewDialog : Window
         AddDocked(layout, CreateButtons(confirmation), Dock.Bottom);
         var walls = WallPlanSummary.FormatWalls(preview);
         var floors = WallPlanSummary.FormatFloors(preview);
-        var details = CreateText((text + ListOf("Paredes", walls) + ListOf("Pisos", floors)).TrimStart());
+        var inserts = WallPlanSummary.FormatInserts(preview);
+        var details = CreateText((text + ListOf("Paredes", walls) + ListOf("Pisos", floors) + ListOf("Portas e janelas", inserts)).TrimStart());
         if (WallPlanDrawing.Create(preview) is { } drawing)
         {
             details.Width = TextColumnWidth;
@@ -81,6 +82,8 @@ internal sealed class WallPlanPreviewDialog : Window
             AddLegend(legend, WallPlanDrawingView.BrushOf(action), null, action is { } known ? WallPlanSummary.Describe(known, canApply) : "Parede não comparada");
         if (drawing.Openings.Any(opening => opening.ReachesFloor)) AddLegend(legend, Brushes.White, WallPlanDrawingView.FloorOpeningBrush, "Vão até o piso");
         if (drawing.Openings.Any(opening => !opening.ReachesFloor)) AddLegend(legend, Brushes.White, WallPlanDrawingView.SillOpeningBrush, "Vão com peitoril");
+        if (drawing.Openings.Any(opening => opening.Insert is not (null or WallPlanAction.Conflict))) AddLegend(legend, WallPlanDrawingView.InsertBrush, null, "Porta ou janela de família");
+        if (drawing.Openings.Any(opening => opening.Insert == WallPlanAction.Conflict)) AddLegend(legend, WallPlanDrawingView.ConflictBrush, null, "Porta ou janela em conflito");
         if (drawing.FloorOutline is not null) AddLegend(legend, WallPlanDrawingView.FloorBrush, WallPlanDrawingView.FloorOutlineBrush, "Contorno dos pisos");
         AddDocked(panel, legend, Dock.Bottom);
         var view = new WallPlanDrawingView(drawing);

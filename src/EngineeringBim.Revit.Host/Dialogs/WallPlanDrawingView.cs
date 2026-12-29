@@ -22,6 +22,7 @@ internal sealed class WallPlanDrawingView : FrameworkElement
     internal static readonly Brush ConflictBrush = Frozen(0xC6, 0x28, 0x28);
     internal static readonly Brush FloorOpeningBrush = Frozen(0xB4, 0x53, 0x09);
     internal static readonly Brush SillOpeningBrush = Frozen(0x15, 0x65, 0xC0);
+    internal static readonly Brush InsertBrush = Frozen(0xFF, 0xD5, 0x4F);
     internal static readonly Brush FloorBrush = Frozen(0xE3, 0xF1, 0xE4);
     internal static readonly Brush FloorOutlineBrush = Frozen(0x2E, 0x7D, 0x32);
     internal const double FloorOutlineThickness = 3;
@@ -62,7 +63,7 @@ internal sealed class WallPlanDrawingView : FrameworkElement
         foreach (var wall in _drawing.Walls.OrderBy(wall => wall.Action == WallPlanAction.Conflict))
             context.DrawRectangle(BrushOf(wall.Action), null, RectOf(wall.Area));
         foreach (var opening in _drawing.Openings)
-            context.DrawRectangle(Brushes.White, new Pen(BrushOf(opening), 1.5), RectOf(opening.Area));
+            context.DrawRectangle(FillOf(opening), new Pen(BrushOf(opening), 1.5), RectOf(opening.Area));
 
         // Wall marks go to one side of the wall and opening marks to the other, so they do not cover each other.
         foreach (var wall in _drawing.Walls)
@@ -102,6 +103,13 @@ internal sealed class WallPlanDrawingView : FrameworkElement
         DrawText(context, width, new(house.Left + (house.Width - width.Width) / 2, house.Bottom + LineNameGap - width.Height / 2));
         DrawText(context, depth, new(house.Right + LineNameGap, house.Top + (house.Height - depth.Height) / 2));
     }
+
+    private static Brush FillOf(DrawnOpening opening) => opening.Insert switch
+    {
+        null => Brushes.White,
+        WallPlanAction.Conflict => ConflictBrush,
+        _ => InsertBrush
+    };
 
     private static Brush BrushOf(DrawnOpening opening) => opening.ReachesFloor ? FloorOpeningBrush : SillOpeningBrush;
 

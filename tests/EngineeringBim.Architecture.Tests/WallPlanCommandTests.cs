@@ -38,6 +38,8 @@ public sealed class WallPlanCommandTests
     [InlineData("ModelWriting/ManagedElementStorage.cs")]
     [InlineData("FloorPlanning/RevitFloorCreator.cs")]
     [InlineData("FloorPlanning/RevitFloorPlanReader.cs")]
+    [InlineData("InsertPlanning/RevitInsertCreator.cs")]
+    [InlineData("InsertPlanning/RevitInsertPlanReader.cs")]
     public void ExistingElementsAreNeverDeletedOrMoved(string file)
     {
         var source = Read("src/EngineeringBim.Revit/" + file);
@@ -63,10 +65,29 @@ public sealed class WallPlanCommandTests
         Assert.DoesNotContain("Transaction(", Read("src/EngineeringBim.Revit/FloorPlanning/RevitFloorCreator.cs"), StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void DoorsAndWindowsShareTheTransactionOfTheWalls()
+    {
+        var source = Read("src/EngineeringBim.Revit/WallPlanning/RevitWallPlanService.cs");
+        int inserts = source.IndexOf("RevitInsertCreator.Create(", StringComparison.Ordinal);
+        Assert.InRange(inserts, source.IndexOf("CreateWalls(document, plan, items, target)", StringComparison.Ordinal), source.IndexOf("EnsureModelMatchesTheFile(document, configuration);", StringComparison.Ordinal));
+        Assert.DoesNotContain("Transaction(", Read("src/EngineeringBim.Revit/InsertPlanning/RevitInsertCreator.cs"), StringComparison.Ordinal);
+    }
+
+    // ADR-035: a família precisa estar no projeto. O plugin não carrega nem substitui.
+    [Fact]
+    public void FamiliesAreNeverLoadedOrDuplicated()
+    {
+        foreach (var file in new[] { "RevitInsertCreator.cs", "RevitInsertPlanReader.cs" })
+            foreach (var forbidden in new[] { "LoadFamily", ".Duplicate(", "flipFacing", "flipHand" })
+                Assert.DoesNotContain(forbidden, Read("src/EngineeringBim.Revit/InsertPlanning/" + file), StringComparison.Ordinal);
+    }
+
     // Os modelos já salvos guardam estes valores.
     [Theory]
     [InlineData("ac5356c8-5d3d-45e4-bfe3-9be43fb589ee", "EngineeringBimManagedWall", "WallKey")]
     [InlineData("83b9187b-a7ce-4c19-9dae-906e30522416", "EngineeringBimManagedFloor", "FloorKey")]
+    [InlineData("d83e5d4d-44bd-485a-bd4e-58ccabc3b85e", "EngineeringBimManagedInsert", "InsertKey")]
     public void TheIdentificationSavedInTheModelsDoesNotChange(string id, string name, string field) =>
         Assert.Contains($"(\"{id}\", \"{name}\", \"{field}\"", Read("src/EngineeringBim.Revit/ModelWriting/ManagedElementStorage.cs"), StringComparison.Ordinal);
 

@@ -46,6 +46,9 @@ public sealed class ApplyWallPlanCommand : IExternalCommand
             TaskDialog.Show(Title,
                 $"Paredes criadas: {result.CreatedWalls}\nVãos criados: {result.CreatedOpenings}\nTipos de parede criados: {result.CreatedTypes}\nParedes reutilizadas: {result.ReusedWalls}"
                 + $"\nPisos criados: {result.CreatedFloors}\nTipos de piso criados: {result.CreatedFloorTypes}\nPisos reutilizados: {result.ReusedFloors}"
+                + $"\nPortas e janelas criadas: {result.CreatedInserts}\nPortas e janelas reutilizadas: {result.ReusedInserts}"
+                + (result.CreatedInserts == 0 ? "" : "\n\nConfira na planta o sentido de abertura das portas e janelas criadas.")
+                + (result.CutDifferences.Count == 0 ? "" : $"\n\nConfira o recorte destas paredes:\n{string.Join("\n", result.CutDifferences)}")
                 + (warnings.Length == 0 ? "" : $"\n\n{warnings}")
                 + "\n\nO arquivo não foi salvo.");
             return Result.Succeeded;
@@ -63,5 +66,13 @@ public sealed class ApplyWallPlanCommand : IExternalCommand
 
     private static bool Confirm(UIApplication app, Document document, string summary, WallPlanPreviewResult preview) =>
         new WallPlanPreviewDialog(Title, $"Criar paredes e pisos em {document.Title}?",
-            summary + "\n\nAs paredes e os pisos existentes não serão alterados. O arquivo não será salvo automaticamente.", preview, Title).ShowOver(app.MainWindowHandle);
+            summary + DescribeEffects(preview) + " O arquivo não será salvo automaticamente.", preview, Title).ShowOver(app.MainWindowHandle);
+
+    // Uma porta ou janela nova recorta a parede que já existe. É o único efeito em um elemento existente.
+    private static string DescribeEffects(WallPlanPreviewResult preview)
+    {
+        var walls = WallPlanSummary.FindExistingWallsToCut(preview);
+        return "\n\nParedes, pisos, portas e janelas existentes não serão movidos, trocados nem apagados."
+            + (walls.Count == 0 ? "" : $" Portas e janelas novas vão recortar paredes já criadas: {string.Join(", ", walls)}.");
+    }
 }

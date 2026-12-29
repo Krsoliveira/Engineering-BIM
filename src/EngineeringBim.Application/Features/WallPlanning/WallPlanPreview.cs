@@ -1,4 +1,5 @@
 using EngineeringBim.Application.Features.FloorPlanning;
+using EngineeringBim.Application.Features.InsertPlanning;
 
 namespace EngineeringBim.Application.Features.WallPlanning;
 
@@ -10,10 +11,10 @@ public sealed record ExistingWall(long Id, string? Key, string TypeName, string 
     double BaseElevationMillimeters, double HeightMillimeters, double StartX, double StartY, double EndX, double EndY,
     IReadOnlyList<LayoutOpening> Openings, bool IsDemolished = false);
 
-/// <summary>Floors is null when they were not read. A file with floors is refused then.</summary>
+/// <summary>Floors and Inserts are null when they were not read. A file that has them is refused then.</summary>
 public sealed record WallPlanInventory(IReadOnlyList<ExistingLevel> Levels, IReadOnlyList<string> Phases,
     IReadOnlyList<ExistingWallType> WallTypes, IReadOnlyList<ExistingWall> Walls, double MinimumTypeThicknessMillimeters = 0,
-    FloorPlanInventory? Floors = null);
+    FloorPlanInventory? Floors = null, InsertPlanInventory? Inserts = null);
 
 public enum WallPlanAction { Create, Reuse, Conflict }
 
@@ -21,14 +22,22 @@ public sealed record WallPlanItem(LayoutWall Wall, string Key, WallPlanAction Ac
 
 public sealed record WallPlanPreviewResult(WallLayout? Layout, IReadOnlyList<WallPlanItem> Items,
     IReadOnlyList<WallPlanType> TypesToCreate, IReadOnlyList<string> Conflicts, IReadOnlyList<string> Warnings,
-    FloorPlanPreviewResult? Floors = null)
+    FloorPlanPreviewResult? Floors = null, InsertPlanPreviewResult? Inserts = null)
 {
     public bool CanApply => Layout is not null && Conflicts.Count == 0 && Items.All(item => item.Action != WallPlanAction.Conflict)
-        && Floors?.CanApply != false;
+        && Floors?.CanApply != false && Inserts?.CanApply != false;
 
     /// <summary>True when applying the file again would create nothing.</summary>
     public bool IsAlreadyInTheModel => CanApply && TypesToCreate.Count == 0 && Items.All(item => item.Action == WallPlanAction.Reuse)
-        && (Floors is null || Floors.TypesToCreate.Count == 0 && Floors.Items.All(item => item.Action == WallPlanAction.Reuse));
+        && (Floors is null || Floors.TypesToCreate.Count == 0 && Floors.Items.All(item => item.Action == WallPlanAction.Reuse))
+        && (Inserts is null || Inserts.Items.All(item => item.Action == WallPlanAction.Reuse));
+
+    /// <summary>Openings that are created or kept without a door or window.</summary>
+    public IEnumerable<LayoutOpening> EmptyOpeningsOf(LayoutWall wall)
+    {
+        ArgumentNullException.ThrowIfNull(wall);
+        return wall.Openings.Where(opening => Inserts?.Items.Any(item => item.Insert.Opening == opening) != true);
+    }
 }
 
 /// <summary>ADR-030: compares the measures with the model. Existing walls are never changed, only reused or reported.</summary>
@@ -43,7 +52,8 @@ public static class WallPlanPreview
         ArgumentNullException.ThrowIfNull(configuration);
         ArgumentNullException.ThrowIfNull(inventory);
         var (layout, problems) = WallLayoutResolver.Resolve(configuration);
-        if (layout is null) return new(null, [], [], [.. problems, .. FloorPlanValidator.FindProblems(configuration.Floors ?? [])], []);
+        if (layout is null) return new(null, [], [], [.. problems, .. FloorPlanValidator.FindProblems(configuration.Floors ?? []),
+            .. InsertPlanValidator.FindProblems(configuration.Inserts ?? [], (configuration.Openings ?? []).Select(opening => opening.Mark))], []);
 
         var conflicts = new List<string>();
         var level = inventory.Levels.FirstOrDefault(item => item.Name == configuration.BaseLevel);
@@ -51,10 +61,17 @@ public static class WallPlanPreview
         if (!inventory.Phases.Contains(configuration.Phase!)) conflicts.Add($"A fase {configuration.Phase} não existe no projeto.");
         var typesToCreate = CompareTypes(configuration.WallTypes!, inventory, conflicts);
         var floors = PreviewFloors(configuration, layout, level?.ProjectElevationMillimeters, inventory.Floors);
-        if (level is null) return new(layout, [], typesToCreate, conflicts, layout.Warnings, floors);
+        if (level is null) return new(layout, [], typesToCreate, conflicts, layout.Warnings, floors, PreviewInserts(configuration, layout, [], inventory));
 
         var items = layout.Walls.Select(wall => Evaluate(wall, configuration, level.ProjectElevationMillimeters, inventory.Walls)).ToArray();
-        return new(layout, items, typesToCreate, conflicts, [.. layout.Warnings, .. FindWallsOutOfTheFile(configuration, items, inventory.Walls)], floors);
+        return new(layout, items, typesToCreate, conflicts, [.. layout.Warnings, .. FindWallsOutOfTheFile(configuration, items, inventory.Walls)], floors,
+            PreviewInserts(configuration, layout, items, inventory));
+    }
+
+    private static InsertPlanPreviewResult? PreviewInserts(WallPlanConfiguration configuration, WallLayout layout, WallPlanItem[] walls, WallPlanInventory inventory)
+    {
+        if (inventory.Inserts is not null) return InsertPlanPreview.Create(configuration, layout, walls, inventory.Walls, inventory.Inserts);
+        return configuration.Inserts is null or [] ? null : throw new InvalidOperationException("As portas e janelas do modelo não foram lidas.");
     }
 
     private static FloorPlanPreviewResult? PreviewFloors(WallPlanConfiguration configuration, WallLayout layout, double? baseElevation, FloorPlanInventory? inventory)
@@ -96,7 +113,7 @@ public static class WallPlanPreview
 
         if (managed.Length > 1) return Item(WallPlanAction.Conflict, null, "Há mais de uma parede com esta marca no modelo.");
         if (managed.Length == 1)
-            return FindDifference(wall, configuration.Phase!, baseElevation, managed[0]) is { } difference
+            return FindDifference(wall, configuration, baseElevation, managed[0]) is { } difference
                 ? Item(WallPlanAction.Conflict, managed[0].Id, $"A parede do modelo não confere com o arquivo: {difference}.")
                 : Item(WallPlanAction.Reuse, managed[0].Id, "Parede existente compatível.");
 
@@ -106,29 +123,29 @@ public static class WallPlanPreview
             : Item(WallPlanAction.Conflict, occupied.Id, "Já existe outra parede no mesmo lugar.");
     }
 
-    private static string? FindDifference(LayoutWall wall, string phase, double baseElevation, ExistingWall existing)
+    private static string? FindDifference(LayoutWall wall, WallPlanConfiguration configuration, double baseElevation, ExistingWall existing)
     {
         if (!IsSameAxis(wall, existing)) return "posição ou comprimento";
         if (!string.Equals(wall.WallType, existing.TypeName, StringComparison.OrdinalIgnoreCase)) return "tipo";
         if (!IsClose(wall.HeightMillimeters, existing.HeightMillimeters) || !IsClose(baseElevation, existing.BaseElevationMillimeters)) return "altura ou base";
-        if (phase != existing.PhaseCreated) return "fase";
+        if (configuration.Phase != existing.PhaseCreated) return "fase";
         if (existing.IsDemolished) return "demolição";
-        return HasSameOpenings(wall.Openings, existing.Openings) ? null : "vãos";
+        return HasSameOpenings(wall.Openings, existing.Openings, configuration.Inserts ?? []) ? null : "vãos";
     }
 
     private static bool IsSameAxis(LayoutWall wall, ExistingWall existing) =>
         IsClose(wall.StartX, existing.StartX) && IsClose(wall.StartY, existing.StartY) && IsClose(wall.EndX, existing.EndX) && IsClose(wall.EndY, existing.EndY);
 
-    // Marks are not compared: a rectangular opening has no mark in the model.
-    private static bool HasSameOpenings(IReadOnlyList<LayoutOpening> planned, IReadOnlyList<LayoutOpening> existing)
+    // Marks are not compared: a rectangular opening has no mark in the model. An opening that receives a door or window may be
+    // missing here, and an empty one left in its place is reported by InsertPlanPreview, which explains what to do.
+    private static bool HasSameOpenings(IReadOnlyList<LayoutOpening> planned, IReadOnlyList<LayoutOpening> existing, InsertPlanItem[] inserts)
     {
         var remaining = existing.ToList();
         foreach (var opening in planned)
         {
-            int index = remaining.FindIndex(item => IsClose(item.StartMillimeters, opening.StartMillimeters) && IsClose(item.WidthMillimeters, opening.WidthMillimeters)
-                && IsClose(item.HeightMillimeters, opening.HeightMillimeters) && IsClose(item.SillMillimeters, opening.SillMillimeters));
-            if (index < 0) return false;
-            remaining.RemoveAt(index);
+            int index = remaining.FindIndex(item => IsSamePlace(opening, item));
+            if (index >= 0) remaining.RemoveAt(index);
+            else if (!inserts.Any(insert => string.Equals(insert.Opening, opening.Mark, StringComparison.OrdinalIgnoreCase))) return false;
         }
         return remaining.Count == 0;
     }
@@ -154,6 +171,10 @@ public static class WallPlanPreview
                 && !items.Any(item => string.Equals(item.Key, wall.Key, StringComparison.OrdinalIgnoreCase)))
             .Select(wall => $"Parede {wall.Key![prefix.Length..]}: está no modelo, mas não está mais no arquivo. Ela não será alterada.");
     }
+
+    internal static bool IsSamePlace(LayoutOpening left, LayoutOpening right) =>
+        IsClose(left.StartMillimeters, right.StartMillimeters) && IsClose(left.WidthMillimeters, right.WidthMillimeters)
+        && IsClose(left.HeightMillimeters, right.HeightMillimeters) && IsClose(left.SillMillimeters, right.SillMillimeters);
 
     internal static double Common(double startA, double endA, double startB, double endB) => Math.Min(endA, endB) - Math.Max(startA, startB);
     internal static bool IsClose(double left, double right) => Math.Abs(left - right) <= ToleranceMillimeters;
