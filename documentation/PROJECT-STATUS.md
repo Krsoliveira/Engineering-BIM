@@ -11,6 +11,7 @@
 
 ## Próximas decisões
 
+- Validar no Revit o comando [Vistas por pavimento](Vistas-por-Pavimento.md) ([#24](https://github.com/Krsoliveira/Engineering-BIM/issues/24)) e decidir sobre o [ADR-036](../governance/decisions/ADR-036.md). O comando não está na versão instalada.
 - Conferir a gravação de valor inteiro (`6.`) em um leitor IFC rigoroso, com amostra fictícia.
 - Definir as cotas da próxima obra ([#17](https://github.com/Krsoliveira/Engineering-BIM/issues/17)) e as alturas explícitas por pavimento ([#21](https://github.com/Krsoliveira/Engineering-BIM/issues/21)). Alterações no RVT exigem autorização específica.
 - Decidir se o aviso de elementos fora do IFC pela fase deve cobrir também mobiliário, portas, janelas e outras categorias. Hoje conta paredes, coberturas e pisos ([ADR-029](../governance/decisions/ADR-029.md)).

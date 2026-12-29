@@ -36,6 +36,8 @@ internal static class RibbonBuilder
             "Crie ou atualize as vistas 3D gerenciadas V01 e V02.");
         AddButton<ExportVisualViewsCommand>(visual, "ExportVisualViews", "Exportar\nV01 / V02",
             "Prepare a exportação das vistas gerenciadas para PNG e IFC.");
+        AddButton<CreateStoryViewsCommand>(visual, "CreateStoryViews", "Vistas por\npavimento",
+            "Crie plantas, recortes 3D, cortes e elevações a partir de um arquivo revisado. As vistas que já existem não são alteradas.");
 
         var modeling = GetOrCreatePanel(app, "Modelagem");
         AddButton<PreviewWallPlanCommand>(modeling, "PreviewWallPlan", "Prévia\nde paredes",

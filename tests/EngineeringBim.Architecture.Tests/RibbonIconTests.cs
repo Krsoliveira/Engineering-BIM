@@ -16,7 +16,7 @@ public sealed class RibbonIconTests
     public void EveryButtonHasExactlyItsIconsForBothThemesAndSizes()
     {
         var buttons = Regex.Matches(Builder, @"AddButton<\w+>\(\w+, ""(\w+)""").Select(match => match.Groups[1].Value).ToArray();
-        Assert.Equal(11, buttons.Length);
+        Assert.Equal(12, buttons.Length);
         var expected = from button in buttons from theme in new[] { "light", "dark" } from size in new[] { 32, 16 } select $"{button}-{theme}-{size}.png";
         var actual = Icons().Select(Path.GetFileName);
         Assert.Equal(expected.Order(StringComparer.Ordinal), actual.Order(StringComparer.Ordinal));
