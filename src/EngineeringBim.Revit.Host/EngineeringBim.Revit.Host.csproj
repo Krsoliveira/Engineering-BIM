@@ -6,6 +6,7 @@
     <EmbeddedResource Include="Ribbon/Icons/*.png" LogicalName="RibbonIcons.%(Filename)%(Extension)" />
     <None Update="Configuration/level-plan.example.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" TargetPath="level-plan.example.json" />
     <None Update="Configuration/municipal-profile.example.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" TargetPath="municipal-profile.example.json" />
+    <None Update="Configuration/project-profile.example.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" TargetPath="project-profile.example.json" />
     <None Update="Configuration/wall-classification.example.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" TargetPath="wall-classification.example.json" />
     <None Update="Configuration/wall-plan.example.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" TargetPath="wall-plan.example.json" />
     <None Update="Configuration/medidas-modelo.xlsx" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" TargetPath="medidas-modelo.xlsx" />

@@ -1,5 +1,11 @@
 # Engineering-BIM | Histórico de entregas
 
+## 29/12/2026 — Alturas por pavimento no perfil do projeto
+
+O [perfil do projeto](Perfil-do-Projeto.md) aceita, em cada pavimento, as alturas de piso acabado, paredes, viga, beiral e cobertura, com forma de medir, origem, revisão e estado, conforme o [ADR-034](../governance/decisions/ADR-034.md), ainda proposto. O comando Perfil do projeto passa a comparar níveis, topo das paredes e topo dos pisos com o modelo, somente leitura. Perfis anteriores continuam válidos. Nenhuma dependência nova.
+
+Conferido só por testes automatizados. O adaptador e o comando ainda não foram compilados com as DLLs do Revit nem executados nele, e a versão instalada não mudou.
+
 ## 25/12/2026 — Distribuição com os ícones instalada
 
 A distribuição `icones-1115a70`, gerada da main no commit 1115a70, foi instalada como padrão no Revit 2026, com backup do manifesto e recibo. Ela substitui a `pisos-a2c086b`, mantida para restauração. Em cópia de um projeto de teste de 42 m², os onze ícones apareceram no tema escuro, o Model Inspector e o Inventário de níveis abriram e a prévia mostrou 9 paredes, 10 vãos, 2 pisos e o contorno de 41,870 m² sem alterar o modelo. As DLLs Host, Application e Revit vieram da pasta nova, com hashes corretos; a Domain não foi carregada pelos comandos executados. A cópia foi fechada sem salvar. Os demais comandos não foram repetidos nessa conferência. Não foi concedida confiança permanente.

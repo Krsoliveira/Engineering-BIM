@@ -43,7 +43,7 @@ O fluxo usa parâmetros por obra e cobre projeto novo e ampliação. As issues r
 
 1. [Níveis e plantas #17](https://github.com/Krsoliveira/Engineering-BIM/issues/17): inventário, prévia e criação integrados pelos PRs #20, #36 e #38. Pendentes as cotas por projeto e a validação no modelo de produção.
 2. Dados do projeto e do terreno:
-   - [Dados iniciais #21](https://github.com/Krsoliveira/Engineering-BIM/issues/21): perfil integrado pelo PR #39. Pendentes as alturas explícitas por pavimento e a comparação com o modelo.
+   - [Dados iniciais #21](https://github.com/Krsoliveira/Engineering-BIM/issues/21): perfil integrado pelo PR #39. Alturas por pavimento e comparação com níveis, paredes e pisos implementadas conforme o [ADR-034](../governance/decisions/ADR-034.md), pendentes de validação no Revit. Falta comparar viga, beiral e cobertura.
    - [Regras municipais #22](https://github.com/Krsoliveira/Engineering-BIM/issues/22): consulta integrada pelo PR #40. Pendentes regras reais, localidade real e cópia de ampliação.
    - [Viabilidade #23](https://github.com/Krsoliveira/Engineering-BIM/issues/23): não iniciada.
 3. [Plantas e cortes #24](https://github.com/Krsoliveira/Engineering-BIM/issues/24) e [quadro de áreas e prancha #25](https://github.com/Krsoliveira/Engineering-BIM/issues/25).

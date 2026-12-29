@@ -4,7 +4,18 @@ using System.Text.Json.Serialization;
 namespace EngineeringBim.Application.Features.ProjectProfiles;
 
 public sealed record ProfileReference(string? Description, double? ProjectElevation, string? Status);
-public sealed record ProfileStory(string? Name, double? ProjectElevation, string? Status);
+public sealed record ProfileStory(string? Name, double? ProjectElevation, string? Status, ProfileHeight[]? Heights = null);
+
+/// <summary>A height of the story. Relative values depend on <see cref="Measure"/>, see ADR-034.</summary>
+public sealed record ProfileHeight(
+    string? Element,
+    string? Measure,
+    double? ValueMillimeters,
+    string? Point,
+    string? Source,
+    string? Revision,
+    string? Status);
+
 public sealed record ProfileSourceModel(string? FileName, string? Sha256);
 
 public sealed record ProjectProfile(

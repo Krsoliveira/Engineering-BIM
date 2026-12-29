@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "status": "DRAFT",
+  "projectCode": "EXEMPLO",
+  "revision": "R00",
+  "intervention": "NEW_CONSTRUCTION",
+  "unit": "mm",
+  "verticalReference": { "description": "EXEMPLO: piso acabado do térreo", "projectElevation": 0, "status": "PROVISIONAL" },
+  "stories": [
+    {
+      "name": "Nível 1 – Térreo",
+      "projectElevation": 0,
+      "status": "PROVISIONAL",
+      "heights": [
+        { "element": "FINISHED_FLOOR", "measure": "ABOVE_LEVEL", "valueMillimeters": 0, "source": "EXEMPLO: valor fictício", "revision": "R00", "status": "PROVISIONAL" },
+        { "element": "WALL_TOP", "measure": "ABOVE_FINISHED_FLOOR", "valueMillimeters": 2500, "source": "EXEMPLO: valor fictício", "revision": "R00", "status": "PROVISIONAL" },
+        { "element": "BEAM_TOP", "measure": "PROJECT_ELEVATION", "valueMillimeters": 2900, "source": "EXEMPLO: valor fictício", "revision": "R00", "status": "PROVISIONAL" },
+        { "element": "EAVES", "status": "NOT_APPLICABLE" },
+        { "element": "ROOF", "status": "NOT_APPLICABLE" }
+      ]
+    },
+    {
+      "name": "Nível 2 – Pavimento superior",
+      "projectElevation": 3000,
+      "status": "PROVISIONAL",
+      "heights": [
+        { "element": "FINISHED_FLOOR", "measure": "ABOVE_LEVEL", "valueMillimeters": 0, "source": "EXEMPLO: valor fictício", "revision": "R00", "status": "PROVISIONAL" },
+        { "element": "WALL_TOP", "measure": "ABOVE_FINISHED_FLOOR", "valueMillimeters": 2500, "source": "EXEMPLO: valor fictício", "revision": "R00", "status": "PROVISIONAL" },
+        { "element": "BEAM_TOP", "measure": "ABOVE_FINISHED_FLOOR", "valueMillimeters": 2700, "source": "EXEMPLO: valor fictício", "revision": "R00", "status": "PROVISIONAL" },
+        { "element": "EAVES", "measure": "ABOVE_FINISHED_FLOOR", "valueMillimeters": 2800, "point": "EXEMPLO: face superior", "source": "EXEMPLO: valor fictício", "revision": "R00", "status": "PROVISIONAL" },
+        { "element": "ROOF", "measure": "ABOVE_FINISHED_FLOOR", "valueMillimeters": 4000, "point": "EXEMPLO: topo da cumeeira", "source": "EXEMPLO: valor fictício", "revision": "R00", "status": "PROVISIONAL" }
+      ]
+    }
+  ],
+  "sourceModel": null,
+  "notes": ["Todos os valores são exemplos fictícios. Substitua pelas medidas da obra."]
+}
