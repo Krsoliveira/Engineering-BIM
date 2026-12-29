@@ -2,15 +2,17 @@ using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using EngineeringBim.Application.Features.WallPlanning;
 using EngineeringBim.Revit.FloorPlanning;
+using EngineeringBim.Revit.InsertPlanning;
 using EngineeringBim.Revit.ModelWriting;
 using EngineeringBim.Revit.VisualViews;
 
 namespace EngineeringBim.Revit.WallPlanning;
 
 public sealed record WallPlanResult(int CreatedWalls, int CreatedOpenings, int CreatedTypes, int ReusedWalls,
-    int CreatedFloors, int CreatedFloorTypes, int ReusedFloors, IReadOnlyList<string> Warnings);
+    int CreatedFloors, int CreatedFloorTypes, int ReusedFloors, int CreatedInserts, int ReusedInserts,
+    IReadOnlyList<string> CutDifferences, IReadOnlyList<string> Warnings);
 
-/// <summary>ADR-030 and ADR-032: creates the missing walls and floors in one transaction. Existing ones are only read.</summary>
+/// <summary>ADR-030, ADR-032 and ADR-035: creates the missing walls, floors, doors and windows in one transaction. Existing ones are only read.</summary>
 public sealed class RevitWallPlanService(UIApplication application)
 {
     private sealed record Target(Level Level, Phase Phase, WallType? TypeToDuplicate, string ProjectCode);
@@ -27,8 +29,10 @@ public sealed class RevitWallPlanService(UIApplication application)
         if (!plan.CanApply) throw new InvalidOperationException("Resolva todos os conflitos antes de criar.");
         var items = plan.Items.Where(item => item.Action == WallPlanAction.Create).ToArray();
         var floors = RevitFloorCreator.FindItemsToCreate(plan.Floors);
-        int reused = plan.Items.Count - items.Length, reusedFloors = (plan.Floors?.Items.Count ?? 0) - floors.Length;
-        if (items.Length == 0 && floors.Length == 0) return new WallPlanResult(0, 0, 0, reused, 0, 0, reusedFloors, []);
+        var inserts = RevitInsertCreator.FindItemsToCreate(plan.Inserts);
+        int reused = plan.Items.Count - items.Length, reusedFloors = (plan.Floors?.Items.Count ?? 0) - floors.Length,
+            reusedInserts = (plan.Inserts?.Items.Count ?? 0) - inserts.Length;
+        if (items.Length == 0 && floors.Length == 0 && inserts.Length == 0) return new WallPlanResult(0, 0, 0, reused, 0, 0, reusedFloors, 0, reusedInserts, [], []);
         var target = FindTarget(document, configuration, plan);
         EnsureWithinRevitLimits(items);
 
@@ -46,7 +50,9 @@ public sealed class RevitWallPlanService(UIApplication application)
             transaction.SetFailureHandlingOptions(options);
 
             foreach (var type in plan.TypesToCreate) CreateType(target.TypeToDuplicate!, type);
-            if (items.Length > 0) CreateWalls(document, items, target);
+            var created = items.Length > 0 ? CreateWalls(document, plan, items, target) : new Dictionary<string, Wall>();
+            IReadOnlyList<string> cutDifferences = inserts.Length == 0 ? [] : RevitInsertCreator.Create(document, inserts,
+                wall => created.GetValueOrDefault(wall.Mark) ?? FindReusedWall(document, plan, wall), target.Level, target.Phase, target.ProjectCode);
             if (floors.Length > 0)
             {
                 RevitFloorCreator.CreateTypes(document, plan.Floors!.TypesToCreate);
@@ -58,8 +64,9 @@ public sealed class RevitWallPlanService(UIApplication application)
             if (status != TransactionStatus.Committed)
                 throw new InvalidOperationException("A transação não foi confirmada. " +
                     (failures.Messages.Count == 0 ? status.ToString() : string.Join(" | ", failures.Messages)));
-            return new WallPlanResult(items.Length, items.Sum(item => item.Wall.Openings.Count), plan.TypesToCreate.Count, reused,
-                floors.Length, plan.Floors?.TypesToCreate.Count ?? 0, reusedFloors, failures.Warnings);
+            return new WallPlanResult(items.Length, items.Sum(item => plan.EmptyOpeningsOf(item.Wall).Count()), plan.TypesToCreate.Count, reused,
+                floors.Length, plan.Floors?.TypesToCreate.Count ?? 0, reusedFloors,
+                inserts.Length, reusedInserts, cutDifferences, failures.Warnings);
         }
         catch (Exception error)
         {
@@ -95,16 +102,20 @@ public sealed class RevitWallPlanService(UIApplication application)
             RevitWallPlanReader.ToInternal(definition.ThicknessMillimeters!.Value), ElementId.InvalidElementId));
     }
 
-    private static void CreateWalls(Document document, WallPlanItem[] items, Target target)
+    private static Dictionary<string, Wall> CreateWalls(Document document, WallPlanPreviewResult plan, WallPlanItem[] items, Target target)
     {
         var types = BasicTypes(document).ToLookup(type => type.Name, StringComparer.OrdinalIgnoreCase);
         var schema = ManagedElementStorage.Walls.GetOrCreateSchema();
         var created = items.Select(item => (Definition: item.Wall, Wall: CreateWall(document, item, types[item.Wall.WallType].First(), target, schema))).ToArray();
         document.Regenerate();
         foreach (var (definition, wall) in created)
-            foreach (var opening in definition.Openings) CreateOpening(document, wall, definition, opening, target.Level.ProjectElevation);
+            foreach (var opening in plan.EmptyOpeningsOf(definition)) CreateOpening(document, wall, definition, opening, target.Level.ProjectElevation);
         document.Regenerate();
+        return created.ToDictionary(item => item.Definition.Mark, item => item.Wall, StringComparer.OrdinalIgnoreCase);
     }
+
+    private static Wall FindReusedWall(Document document, WallPlanPreviewResult plan, LayoutWall wall) =>
+        (Wall)document.GetElement(new ElementId(plan.Items.Single(item => item.Wall == wall).ExistingId!.Value));
 
     private static Wall CreateWall(Document document, WallPlanItem item, WallType type, Target target, Autodesk.Revit.DB.ExtensibleStorage.Schema schema)
     {
@@ -121,18 +132,18 @@ public sealed class RevitWallPlanService(UIApplication application)
         return wall;
     }
 
-    private static void CreateOpening(Document document, Wall wall, LayoutWall definition, LayoutOpening opening, double baseElevation)
+    private static void CreateOpening(Document document, Wall wall, LayoutWall definition, LayoutOpening opening, double baseElevation) =>
+        document.Create.NewOpening(wall, PointAlong(definition, opening.StartMillimeters, opening.SillMillimeters, baseElevation),
+            PointAlong(definition, opening.EndMillimeters, opening.TopMillimeters, baseElevation));
+
+    /// <summary>Point on the axis of the wall. Only the base elevation is already in the internal unit.</summary>
+    internal static XYZ PointAlong(LayoutWall wall, double alongMillimeters, double heightMillimeters, double baseElevation)
     {
-        XYZ Corner(double along, double height)
-        {
-            double ratio = along / definition.LengthMillimeters;
-            return ToPoint(definition.StartX + (definition.EndX - definition.StartX) * ratio,
-                definition.StartY + (definition.EndY - definition.StartY) * ratio, height) + new XYZ(0, 0, baseElevation);
-        }
-        document.Create.NewOpening(wall, Corner(opening.StartMillimeters, opening.SillMillimeters), Corner(opening.EndMillimeters, opening.TopMillimeters));
+        double ratio = alongMillimeters / wall.LengthMillimeters;
+        return ToPoint(wall.StartX + (wall.EndX - wall.StartX) * ratio, wall.StartY + (wall.EndY - wall.StartY) * ratio, heightMillimeters) + new XYZ(0, 0, baseElevation);
     }
 
-    // Relê o modelo e repete a comparação: depois de criar, toda parede e todo piso do arquivo precisam ser reutilizáveis.
+    // Relê o modelo e repete a comparação: depois de criar, tudo o que está no arquivo precisa ser reutilizável.
     private static void EnsureModelMatchesTheFile(Document document, WallPlanConfiguration configuration)
     {
         var check = WallPlanPreview.Create(configuration, RevitWallPlanReader.Read(document, configuration.Phase));

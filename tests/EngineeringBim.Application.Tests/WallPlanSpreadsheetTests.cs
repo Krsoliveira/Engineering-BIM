@@ -76,6 +76,30 @@ public sealed class WallPlanSpreadsheetTests
     public void ANoteBesideTheFloorsIsRefused() =>
         Assert.Contains("Pisos!G2: há conteúdo fora", Refusal(WithFloors(FloorTitles, ["L1", "Laje", 100, "Face externa das paredes", 0, null, "ver"])), StringComparison.Ordinal);
 
+    [Fact]
+    public void ReadsTheOptionalDoorsAndWindows()
+    {
+        object?[] titles = ["Vão", "Família", "Tipo"];
+        Dictionary<string, object?[][]> With(params object?[][] rows) => new(Room) { ["Esquadrias"] = rows };
+        Assert.Equal([new("J1", "Janela", "100 x 120"), new("2", "Porta", "80")], Parse(With(titles, ["J1", "Janela", "100 x 120"], [2, "Porta", 80])).Inserts!);
+        Assert.Null(Parse(Room).Inserts);
+        Assert.Null(Parse(With(titles)).Inserts);
+        Assert.Null(Parse(With()).Inserts);
+        Assert.Contains("Esquadrias!C2: falta informar", Refusal(With(titles, ["J1", "Janela"])), StringComparison.Ordinal);
+        Assert.Contains("Esquadrias!B1: o título deve ser \"Família\"", Refusal(With(["Vão", "Nome", "Tipo"])), StringComparison.Ordinal);
+        Assert.Contains("Esquadrias!D2: há conteúdo fora", Refusal(With(titles, ["J1", "Janela", "100 x 120", "ver"])), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void TheJsonFileAcceptsTheSameDoorsAndWindows()
+    {
+        var room = WallPlanSamples.Room() with { Inserts = [new("J1", "Janela", "100 x 120")] };
+        var json = JsonSerializer.Serialize(room, JsonSerializerOptions.Web);
+        Assert.Contains("\"inserts\":[{\"opening\":\"J1\",\"family\":\"Janela\",\"type\":\"100 x 120\"}]", json, StringComparison.Ordinal);
+        Assert.Equal(room.Inserts, WallPlanConfiguration.Parse(json).Inserts!);
+        Assert.Throws<InvalidOperationException>(() => WallPlanConfiguration.Parse(JsonSerializer.Serialize(room with { Inserts = [null!] }, JsonSerializerOptions.Web)));
+    }
+
     [Theory]
     [InlineData("Linhas", 3, 5, "2.860", "Linhas!E3: \"2.860\" está como texto")]
     [InlineData("Linhas", 3, 5, null, "Linhas!E3: falta informar")]
