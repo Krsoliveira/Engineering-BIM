@@ -37,6 +37,15 @@ Nota de 24/12/2026: depois desta tabela, a VIS-004 foi concluída (#9) e a cria�
 | [Model Inspector / #11](https://github.com/Krsoliveira/Engineering-BIM/issues/11) | Projeto vazio validado | Autorizar testes em famílias, documentos e cópias de modelos compartilhados |
 | [Primeira release / #12](https://github.com/Krsoliveira/Engineering-BIM/issues/12) | Pendente | Definir versão e revisar artefatos antes de autorizar publicação |
 
+## Automação como template (proposta de 29/12/2026)
+
+O [ADR-037](../governance/decisions/ADR-037.md), ainda proposto, descreve como os comandos se juntam em um fluxo reutilizável: perfil da obra, etapas em ordem e modelo base do Revit. Sequência sugerida:
+
+1. Validar no Revit os PRs #118, #119 e #120.
+2. [Modelo base #162](https://github.com/Krsoliveira/Engineering-BIM/issues/162) e parte A do [piloto #164](https://github.com/Krsoliveira/Engineering-BIM/issues/164), com os comandos avulsos.
+3. [Pranchas #121](https://github.com/Krsoliveira/Engineering-BIM/issues/121) e [orquestrador #163](https://github.com/Krsoliveira/Engineering-BIM/issues/163).
+4. Parte B do piloto, com uma segunda casa.
+
 ## Roadmap arquitetônico e de engenharia
 
 O fluxo usa parâmetros por obra e cobre projeto novo e ampliação. As issues registram critérios e dependências.
