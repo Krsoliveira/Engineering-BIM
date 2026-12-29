@@ -1,5 +1,11 @@
 # Engineering-BIM | Histórico de entregas
 
+## 29/12/2026 — Portas e janelas de família nos vãos (em revisão)
+
+Com a aba opcional Esquadrias na planilha, ou o campo `inserts` no JSON, Criar paredes e pisos insere a porta ou janela de família informada para cada vão, conforme o [ADR-035](../governance/decisions/ADR-035.md), ainda proposto. A família precisa estar no projeto e ter as medidas do vão. Vão vazio já criado é conflito, e o plugin não o apaga. O sentido de abertura fica para conferência. Arquivos sem esquadrias continuam funcionando como antes. Nenhuma dependência nova.
+
+Conferido por testes automatizados do núcleo. O adaptador ainda não foi compilado com as bibliotecas do Revit nem testado no programa.
+
 ## 25/12/2026 — Distribuição com os ícones instalada
 
 A distribuição `icones-1115a70`, gerada da main no commit 1115a70, foi instalada como padrão no Revit 2026, com backup do manifesto e recibo. Ela substitui a `pisos-a2c086b`, mantida para restauração. Em cópia de um projeto de teste de 42 m², os onze ícones apareceram no tema escuro, o Model Inspector e o Inventário de níveis abriram e a prévia mostrou 9 paredes, 10 vãos, 2 pisos e o contorno de 41,870 m² sem alterar o modelo. As DLLs Host, Application e Revit vieram da pasta nova, com hashes corretos; a Domain não foi carregada pelos comandos executados. A cópia foi fechada sem salvar. Os demais comandos não foram repetidos nessa conferência. Não foi concedida confiança permanente.
